@@ -1,0 +1,14 @@
+{
+ "model": "qwen2.5:3b",
+ "provider": "ollama",
+ "namespace": "a_parser",
+ "key": "8b2c81374e51289b695f15e4",
+ "repeat": 0,
+ "temperature": 0.0,
+ "prompt_sha256": "60e6727c07b2f9d724b3f5f5cfa96594f7f1db95d4f8b29b067dcb16aa74bdc3",
+ "text": "{\n  \"gross_salary\": null,\n  \"age\": 45,\n  \"basic_da\": null,\n  \"hra_received\": null,\n  \"rent_paid\": 0,\n  \"sec80c\": null,\n  \"sec80ccd1b\": null,\n  \"sec80d_self\": null,\n  \"sec80d_parents\": null,\n  \"home_loan_interest\": null,\n  \"metro\": null,\n  \"parents_senior\": null,\n  \"unquantified\": [\"rent_paid\", \"hra_received\", \"basic_da\"],\n  \"salary_basis\": \"gross\",\n  \"contradiction\": false,\n  \"out_of_scope\": false,\n  \"age_band\": \"senior\",\n  \"llm_action\": \"clarify\",\n  \"llm_question\": \"Could you please specify your gross salary and whether you receive HRA and DA?\"\n}",
+ "input_tokens": 867,
+ "output_tokens": 188,
+ "latency_ms": 8235.2,
+ "recorded_at": "2026-11-28T19:01:37"
+}

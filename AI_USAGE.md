@@ -54,4 +54,10 @@ places where I overrode the AI are below.
   that are genuinely regex's limits were left in, and a held-out set guards against having tuned to the
   test.
 
-LLM_WRONG_NOTES
+**6. The LLMs under test were wrong in ways worth recording** (these are results, not tooling errors):
+- the 7B compiler produced a module that runs cleanly and is 98% wrong;
+- the 3B extractor invented a basic salary and an NPS contribution for users who mentioned neither;
+- the 3B reviewer insisted 18:20 is earlier than 12:11.
+
+Each was caught by the same thing: a deterministic check against ground truth (the test suite, the gold
+extraction, the injected labels). That is the main argument of this submission.

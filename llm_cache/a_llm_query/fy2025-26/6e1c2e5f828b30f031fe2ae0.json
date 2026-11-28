@@ -1,0 +1,14 @@
+{
+ "model": "qwen2.5:3b",
+ "provider": "ollama",
+ "namespace": "a_llm_query/fy2025-26",
+ "key": "6e1c2e5f828b30f031fe2ae0",
+ "repeat": 0,
+ "temperature": 0.0,
+ "prompt_sha256": "36f90e3c0f0234f4b7813b1a9307223ae4dda1b98c95d96177eea4d41c9ff37e",
+ "text": "{ \"old\": { \"steps\": [ { \"clause\": \"[S17]\", \"description\": \"Calculate gross salary\", \"kind\": \"income\", \"amount\": 358000 } ], \"total_income\": 358000, \"total_tax\": 0, \"tax_payable\": 0 }, \"new\": { \"steps\": [ { \"clause\": \"[S17]\", \"description\": \"Calculate gross salary\", \"kind\": \"income\", \"amount\": 358000 }, { \"clause\": \"[S10-13A]\", \"description\": \"Calculate HRA exemption (old regime only)\", \"kind\": \"income\", \"amount\": 150000 }, { \"clause\": \"[S16-ia]\", \"description\": \"Calculate standard deduction\", \"kind\": \"income\", \"amount\": 50000 }, { \"clause\": \"[S24b]\", \"description\": \"Calculate house property loss (old regime only)\", \"kind\": \"income\", \"amount\": -260000 }, { \"clause\": \"[S80C]\", \"description\": \"Calculate Chapter VI-A deduction for investments/payments\", \"kind\": \"income\", \"amount\": -100000 }, { \"clause\": \"[S80CCD1B]\", \"description\": \"Calculate Chapter VI-A deduction for NPS contributions\", \"kind\": \"income\", \"amount\": -50000 }, { \"clause\": \"[S80D-self]\", \"description\": \"Calculate Chapter VI-A deduction for health insurance premium for self\", \"kind\": \"income\", \"amount\": -30000 }, { \"clause\": \"[S80D-parents]\", \"description\": \"Calculate Chapter VI-A deduction for health insurance premium for parents\", \"kind\": \"income\", \"amount\": -25000 }, { \"clause\": \"[S288A]\", \"description\": \"Calculate gross total income (GTI)\", \"kind\": \"income\", \"amount\": 110000 }, { \"clause\": \"[RATES-OLD]\", \"description\": \"Calculate tax under old regime\", \"kind\": \"tax\", \"amount\": -100000 }, { \"clause\": \"[S87A-old]\", \"description\": \"Calculate rebate under old regime\", \"kind\": \"tax\", \"amount\": -12500 }, { \"clause\": \"[SURCHARGE]\", \"description\": \"Calculate surcharge under old regime\", \"kind\": \"tax\", \"amount\": -10000 }, { \"clause\": \"[CESS]\", \"description\": \"Calculate cess under old regime\", \"kind\": \"tax\", \"amount\": -1000 }, { \"clause\": \"[WHOLE-RUPEE]\", \"description\": \"Round total tax to nearest multiple of Rs 10\", \"kind\": \"tax\", \"amount\": -10000 } ], \"total_income\": 110000, \"total_tax\": -100000, \"tax_payable\": -90000 }, \"recommended\": \"old\" }",
+ "input_tokens": 2181,
+ "output_tokens": 689,
+ "latency_ms": 25067.3,
+ "recorded_at": "2026-11-28T18:42:26"
+}

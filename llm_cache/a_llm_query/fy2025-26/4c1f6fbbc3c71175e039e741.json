@@ -1,0 +1,14 @@
+{
+ "model": "qwen2.5:3b",
+ "provider": "ollama",
+ "namespace": "a_llm_query/fy2025-26",
+ "key": "4c1f6fbbc3c71175e039e741",
+ "repeat": 5,
+ "temperature": 0.0,
+ "prompt_sha256": "3ea65eac48b0a113de0cb6e807944ede50d63e40d74a41a7c3437344155c5432",
+ "text": "{ \"old\": { \"steps\": [ { \"clause\": \"[S17]\", \"description\": \"Income from salary calculation\", \"kind\": \"income\", \"amount\": 20075010 }, { \"clause\": \"[S10-13A]\", \"description\": \"HRA exemption calculation\", \"kind\": \"income\", \"amount\": 0 }, { \"clause\": \"[S16-ia]\", \"description\": \"Standard deduction calculation\", \"kind\": \"income\", \"amount\": 50000 }, { \"clause\": \"[S288A]\", \"description\": \"Total income calculation\", \"kind\": \"income\", \"amount\": 19575010 }, { \"clause\": \"[RATES-OLD]\", \"description\": \"Tax calculation\", \"kind\": \"tax\", \"amount\": 10000 }, { \"clause\": \"[S87A-old]\", \"description\": \"Rebate calculation\", \"kind\": \"tax\", \"amount\": 0 }, { \"clause\": \"[SURCHARGE]\", \"description\": \"Surcharge calculation\", \"kind\": \"tax\", \"amount\": 0 }, { \"clause\": \"[CESS]\", \"description\": \"Cess calculation\", \"kind\": \"tax\", \"amount\": 0 }, { \"clause\": \"[S288B]\", \"description\": \"Total tax calculation\", \"kind\": \"tax\", \"amount\": 10000 } ], \"total_income\": 19575010, \"total_tax\": 10000, \"tax_payable\": 10000 }, \"new\": { \"steps\": [ { \"clause\": \"[S17]\", \"description\": \"Income from salary calculation\", \"kind\": \"income\", \"amount\": 20075010 }, { \"clause\": \"[S10-13A]\", \"description\": \"HRA exemption calculation\", \"kind\": \"income\", \"amount\": 0 }, { \"clause\": \"[S16-ia]\", \"description\": \"Standard deduction calculation\", \"kind\": \"income\", \"amount\": 75000 }, { \"clause\": \"[S288A]\", \"description\": \"Total income calculation\", \"kind\": \"income\", \"amount\": 19325010 }, { \"clause\": \"[RATES-NEW]\", \"description\": \"Tax calculation\", \"kind\": \"tax\", \"amount\": 10000 }, { \"clause\": \"[S87A-new]\", \"description\": \"Rebate calculation\", \"kind\": \"tax\", \"amount\": 0 }, { \"clause\": \"[SURCHARGE]\", \"description\": \"Surcharge calculation\", \"kind\": \"tax\", \"amount\": 0 }, { \"clause\": \"[CESS]\", \"description\": \"Cess calculation\", \"kind\": \"tax\", \"amount\": 0 }, { \"clause\": \"[S288B]\", \"description\": \"Total tax calculation\", \"kind\": \"tax\", \"amount\": 10000 } ], \"total_income\": 19325010, \"total_tax\": 10000, \"tax_payable\": 10000 }, \"recommended\": \"either\" }",
+ "input_tokens": 2155,
+ "output_tokens": 718,
+ "latency_ms": 18243.8,
+ "recorded_at": "2026-11-28T18:51:31"
+}

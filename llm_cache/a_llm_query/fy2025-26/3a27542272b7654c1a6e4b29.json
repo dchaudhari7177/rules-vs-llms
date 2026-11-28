@@ -1,0 +1,14 @@
+{
+ "model": "qwen2.5:3b",
+ "provider": "ollama",
+ "namespace": "a_llm_query/fy2025-26",
+ "key": "3a27542272b7654c1a6e4b29",
+ "repeat": 0,
+ "temperature": 0.0,
+ "prompt_sha256": "b2ef5a16a0de70e171f11e8abf5e13dcf7f43b97f0cf413051baff6a8a332f21",
+ "text": "{ \"old\": { \"steps\": [ { \"clause\": \"[S17]\", \"description\": \"Income from salary calculation\", \"kind\": \"income\", \"amount\": 5225000 }, { \"clause\": \"[S10-13A]\", \"description\": \"HRA exemption calculation\", \"kind\": \"income\", \"amount\": 0 }, { \"clause\": \"[S16-ia]\", \"description\": \"Standard deduction calculation\", \"kind\": \"income\", \"amount\": 50000 }, { \"clause\": \"[S288A]\", \"description\": \"Total income calculation\", \"kind\": \"income\", \"amount\": 4775000 }, { \"clause\": \"[RATES-OLD]\", \"description\": \"Tax calculation\", \"kind\": \"tax\", \"amount\": 1432500 }, { \"clause\": \"[S87A-old]\", \"description\": \"Rebate calculation\", \"kind\": \"tax\", \"amount\": 12500 }, { \"clause\": \"[CESS]\", \"description\": \"Cess calculation\", \"kind\": \"tax\", \"amount\": 14325 } ], \"total_income\": 4775000, \"total_tax\": 1432500, \"tax_payable\": 1432500 }, \"new\": { \"steps\": [ { \"clause\": \"[S17]\", \"description\": \"Income from salary calculation\", \"kind\": \"income\", \"amount\": 5225000 }, { \"clause\": \"[S10-13A]\", \"description\": \"HRA exemption calculation\", \"kind\": \"income\", \"amount\": 0 }, { \"clause\": \"[S16-ia]\", \"description\": \"Standard deduction calculation\", \"kind\": \"income\", \"amount\": 75000 }, { \"clause\": \"[S288A]\", \"description\": \"Total income calculation\", \"kind\": \"income\", \"amount\": 4475000 }, { \"clause\": \"[RATES-NEW]\", \"description\": \"Tax calculation\", \"kind\": \"tax\", \"amount\": 1142500 }, { \"clause\": \"[S87A-new]\", \"description\": \"Rebate calculation\", \"kind\": \"tax\", \"amount\": 60000 }, { \"clause\": \"[CESS]\", \"description\": \"Cess calculation\", \"kind\": \"tax\", \"amount\": 11425 } ], \"total_income\": 4475000, \"total_tax\": 1142500, \"tax_payable\": 1142500 }, \"recommended\": \"new\" }",
+ "input_tokens": 2154,
+ "output_tokens": 608,
+ "latency_ms": 18851.9,
+ "recorded_at": "2026-11-28T18:34:11"
+}

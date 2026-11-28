@@ -97,41 +97,41 @@ renamed/dropped column, the date-format switch, and the null spike.
 | Problem | Family | Batch detection | Batch false alarm | Row recall | Row precision | Row FPR (clean) | USD / 1M rows | Rows / s | Explains (0-3) |
 |---|---|---|---|---|---|---|---|---|---|
 | a. renamed_or_dropped_column | llm (batch review) | 0% | 0% | – | – | – | – | – | nan |
-| a. renamed_or_dropped_column | rule | 100% | 0% | – | – | – | $0.00 | 14,723,746 | 1.5 |
-| a. renamed_or_dropped_column | stat | 100% | 0% | – | – | – | $0.00 | 16,443 | 2.0 |
+| a. renamed_or_dropped_column | rule | 100% | 0% | – | – | – | $0.00 | 21,795,990 | 1.5 |
+| a. renamed_or_dropped_column | stat | 100% | 0% | – | – | – | $0.00 | 23,604 | 2.0 |
 | b. column_type_change | llm (row review) | 0% | 0% | 0.0% | – | 0.000% | $88.14 | 0 | nan |
-| b. column_type_change | rule | 100% | 0% | 100.0% | 100.0% | 0.000% | $0.00 | 867,651 | 3.0 |
-| b. column_type_change | stat | 100% | 0% | 100.0% | 100.0% | 0.000% | $0.00 | 498,595 | 2.0 |
+| b. column_type_change | rule | 100% | 0% | 100.0% | 100.0% | 0.000% | $0.00 | 1,286,691 | 3.0 |
+| b. column_type_change | stat | 100% | 0% | 100.0% | 100.0% | 0.000% | $0.00 | 648,687 | 2.0 |
 | c. date_format_switch | llm (batch review) | 0% | 0% | – | – | – | – | – | nan |
-| c. date_format_switch | rule | 100% | 0% | – | – | 0.000% | $0.00 | 676,580 | 2.3 |
-| c. date_format_switch | stat | 100% | 0% | – | – | 0.000% | $0.00 | 106,498 | 3.0 |
+| c. date_format_switch | rule | 100% | 0% | – | – | 0.000% | $0.00 | 1,185,287 | 2.3 |
+| c. date_format_switch | stat | 100% | 0% | – | – | 0.000% | $0.00 | 195,672 | 3.0 |
 | d. lat_lon_swapped | llm (row review) | 99% | 100% | 10.0% | 11.8% | 1.500% | $88.14 | 0 | 2.0 |
-| d. lat_lon_swapped | rule | 100% | 0% | 100.0% | 100.0% | 0.000% | $0.00 | 1,321,013 | 3.0 |
-| d. lat_lon_swapped | stat | 100% | 0% | 100.0% | 100.0% | 0.000% | $0.00 | 573,596 | 2.0 |
+| d. lat_lon_swapped | rule | 100% | 0% | 100.0% | 100.0% | 0.000% | $0.00 | 1,904,834 | 3.0 |
+| d. lat_lon_swapped | stat | 100% | 0% | 100.0% | 100.0% | 0.000% | $0.00 | 929,342 | 2.0 |
 | e. exact_duplicates | llm (row review) | 0% | 0% | 0.0% | – | 0.000% | $88.14 | 0 | nan |
-| e. exact_duplicates | rule | 100% | 0% | 100.0% | 100.0% | 0.000% | $0.00 | 34,591 | 2.0 |
-| e. exact_duplicates | stat | 100% | 0% | 100.0% | 100.0% | 0.000% | $0.00 | 125,321 | 1.0 |
+| e. exact_duplicates | rule | 100% | 0% | 100.0% | 100.0% | 0.000% | $0.00 | 52,338 | 2.0 |
+| e. exact_duplicates | stat | 100% | 0% | 100.0% | 100.0% | 0.000% | $0.00 | 187,555 | 1.0 |
 | f. near_duplicates | llm (row review) | 0% | 0% | 0.0% | – | 0.000% | $88.14 | 0 | nan |
-| f. near_duplicates | rule | 100% | 0% | 96.5% | 99.2% | 0.000% | $0.00 | 53,464 | 2.0 |
-| f. near_duplicates | stat | 100% | 10% | 94.5% | 93.3% | 0.005% | $0.01 | 1,032 | 2.0 |
+| f. near_duplicates | rule | 100% | 0% | 96.5% | 99.2% | 0.000% | $0.00 | 81,148 | 2.0 |
+| f. near_duplicates | stat | 100% | 10% | 94.5% | 93.3% | 0.005% | $0.01 | 1,977 | 2.0 |
 | g. null_spike_one_agency | llm (batch review) | 100% | 50% | – | – | – | – | – | 1.5 |
-| g. null_spike_one_agency | rule | 100% | 100% | 100.0% | 89.0% | 1.900% | $0.00 | 148,189 | 2.0 |
-| g. null_spike_one_agency | stat | 100% | 0% | 100.0% | 99.5% | 0.000% | $0.00 | 64,277 | 2.0 |
+| g. null_spike_one_agency | rule | 100% | 100% | 100.0% | 89.0% | 1.900% | $0.00 | 198,444 | 2.0 |
+| g. null_spike_one_agency | stat | 100% | 0% | 100.0% | 99.5% | 0.000% | $0.00 | 220,138 | 2.0 |
 | h. closed_before_created | llm (row review) | 0% | 100% | 0.0% | 0.0% | 3.500% | $88.14 | 0 | 2.0 |
-| h. closed_before_created | rule | 100% | 0% | 100.0% | 100.0% | 0.000% | $0.00 | 420,263 | 3.0 |
-| h. closed_before_created | stat | 100% | 0% | 99.8% | 100.0% | 0.000% | $0.00 | 103,267 | 1.0 |
+| h. closed_before_created | rule | 100% | 0% | 100.0% | 100.0% | 0.000% | $0.00 | 594,544 | 3.0 |
+| h. closed_before_created | stat | 100% | 0% | 99.8% | 100.0% | 0.000% | $0.00 | 531,245 | 1.0 |
 | i. zip_borough_mismatch | llm (row review) | 0% | 0% | 0.0% | – | 0.000% | $88.14 | 0 | nan |
-| i. zip_borough_mismatch | rule | 100% | 0% | 100.0% | 100.0% | 0.000% | $0.00 | 807,099 | 3.0 |
-| i. zip_borough_mismatch | stat | 100% | 0% | 90.5% | 100.0% | 0.000% | $0.00 | 141,997 | 3.0 |
+| i. zip_borough_mismatch | rule | 100% | 0% | 100.0% | 100.0% | 0.000% | $0.00 | 1,069,447 | 3.0 |
+| i. zip_borough_mismatch | stat | 100% | 0% | 90.5% | 100.0% | 0.000% | $0.00 | 356,184 | 3.0 |
 | j. complaint_descriptor_mismatch | llm (row review) | 0% | 0% | 0.0% | – | 0.000% | $88.14 | 0 | nan |
-| j. complaint_descriptor_mismatch | rule | 100% | 0% | 100.0% | 100.0% | 0.000% | $0.00 | 242,217 | 3.0 |
-| j. complaint_descriptor_mismatch | stat | 100% | 0% | 95.8% | 100.0% | 0.000% | $0.00 | 87,898 | 3.0 |
+| j. complaint_descriptor_mismatch | rule | 100% | 0% | 100.0% | 100.0% | 0.000% | $0.00 | 364,737 | 3.0 |
+| j. complaint_descriptor_mismatch | stat | 100% | 0% | 95.8% | 100.0% | 0.000% | $0.00 | 311,113 | 3.0 |
 | k. resolution_contradicts_status | llm (row review) | 0% | 100% | 0.0% | 0.0% | 5.500% | $88.14 | 0 | nan |
-| k. resolution_contradicts_status | rule | 100% | 100% | 68.2% | 73.2% | 0.620% | $0.00 | 452,617 | 3.0 |
-| k. resolution_contradicts_status | stat | 100% | 20% | 60.5% | 98.0% | 0.025% | $0.00 | 14,829 | 3.0 |
+| k. resolution_contradicts_status | rule | 100% | 100% | 68.2% | 73.2% | 0.620% | $0.00 | 534,074 | 3.0 |
+| k. resolution_contradicts_status | stat | 100% | 20% | 60.5% | 98.0% | 0.025% | $0.00 | 28,460 | 3.0 |
 | l. pii_in_free_text | llm (row review) | 0% | 0% | 0.0% | – | 0.000% | $88.14 | 0 | nan |
-| l. pii_in_free_text | rule | 100% | 10% | 66.5% | 100.0% | 0.005% | $0.00 | 19,608 | 2.0 |
-| l. pii_in_free_text | stat | 100% | 30% | 76.0% | 98.7% | 0.015% | $0.00 | 15,346 | 1.7 |
+| l. pii_in_free_text | rule | 100% | 10% | 66.5% | 100.0% | 0.005% | $0.00 | 24,003 | 2.0 |
+| l. pii_in_free_text | stat | 100% | 30% | 76.0% | 98.7% | 0.015% | $0.00 | 19,018 | 1.7 |
 <!-- /AUTO:b_detectors -->
 
 LLM review in detail. "Right label" means the model flagged the row with the injected problem type;
@@ -285,9 +285,9 @@ Without the LLM stage:
 - **llm share of rows**: 0.0
 - **usd total**: 0.0
 - **usd per m rows llm**: 0.0
-- **cpu seconds**: 20.153481100103818
-- **rows per s cpu**: 1196.815571473444
-- **rows per s end to end**: 1196.815571473444
+- **cpu seconds**: 16.212543800007552
+- **rows per s cpu**: 1487.7369213330214
+- **rows per s end to end**: 1487.7369213330214
 <!-- /AUTO:pipeline_no_llm -->
 
 With the LLM stage (confirming status/text candidates and name-PII candidates only):
@@ -317,9 +317,9 @@ With the LLM stage (confirming status/text candidates and name-PII candidates on
 - **llm share of rows**: 0.002155887230514096
 - **usd total**: 0.0066774
 - **usd per m rows llm**: 0.2768407960199005
-- **cpu seconds**: -480.2047456999974
-- **rows per s cpu**: 24120000000000.0
-- **rows per s end to end**: 828.6081626498501
+- **cpu seconds**: 17.852491800003918
+- **rows per s cpu**: 1351.0718991056872
+- **rows per s end to end**: 45.75406351882344
 <!-- /AUTO:pipeline -->
 
 **What the end-to-end numbers say.**

@@ -1,0 +1,14 @@
+{
+ "model": "qwen2.5:3b",
+ "provider": "ollama",
+ "namespace": "a_parser",
+ "key": "290229202b68b9e4020832f5",
+ "repeat": 0,
+ "temperature": 0.0,
+ "prompt_sha256": "793f0e4c9db2a6ab5808c2c26202b54a626efc3375dd69c1673f032387fcfe89",
+ "text": "{\n  \"gross_salary\": 5100000,\n  \"age\": 48,\n  \"basic_da\": 5100000,\n  \"hra_received\": 0,\n  \"rent_paid\": 0,\n  \"sec80c\": 0,\n  \"sec80ccd1b\": 0,\n  \"sec80d_self\": 0,\n  \"sec80d_parents\": 0,\n  \"home_loan_interest\": 0,\n  \"metro\": null,\n  \"parents_senior\": null,\n  \"unquantified\": [\"rent_paid\", \"hra_received\", \"basic_da\"],\n  \"salary_basis\": \"gross\",\n  \"contradiction\": false,\n  \"out_of_scope\": false,\n  \"age_band\": \"senior\",\n  \"llm_action\": \"compute\",\n  \"llm_question\": \"\"\n}",
+ "input_tokens": 878,
+ "output_tokens": 191,
+ "latency_ms": 8295.8,
+ "recorded_at": "2026-11-28T19:04:42"
+}

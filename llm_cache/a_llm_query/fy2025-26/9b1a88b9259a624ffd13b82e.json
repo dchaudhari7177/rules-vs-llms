@@ -1,0 +1,14 @@
+{
+ "model": "qwen2.5:3b",
+ "provider": "ollama",
+ "namespace": "a_llm_query/fy2025-26",
+ "key": "9b1a88b9259a624ffd13b82e",
+ "repeat": 0,
+ "temperature": 0.0,
+ "prompt_sha256": "f2db49b8fa7b72a1db3302c5d0ed0aeece8733dd26f8fb8466d37de1acc71112",
+ "text": "{ \"old\": { \"steps\": [ { \"clause\": \"[S17]\", \"description\": \"Income from salary calculation\", \"kind\": \"income\", \"amount\": 5075000 }, { \"clause\": \"[S10-13A]\", \"description\": \"HRA exemption calculation\", \"kind\": \"income\", \"amount\": 0 }, { \"clause\": \"[S16-ia]\", \"description\": \"Standard deduction calculation\", \"kind\": \"income\", \"amount\": 50000 }, { \"clause\": \"[S288A]\", \"description\": \"Total income calculation\", \"kind\": \"income\", \"amount\": 4525000 }, { \"clause\": \"[RATES-OLD]\", \"description\": \"Tax calculation\", \"kind\": \"tax\", \"amount\": 125000 }, { \"clause\": \"[S87A-old]\", \"description\": \"Rebate calculation\", \"kind\": \"tax\", \"amount\": 12500 }, { \"clause\": \"[CESS]\", \"description\": \"Cess calculation\", \"kind\": \"tax\", \"amount\": 1250 }, { \"clause\": \"[S288B]\", \"description\": \"Total tax calculation\", \"kind\": \"tax\", \"amount\": 125000 }, { \"clause\": \"[WHOLE-RUPEE]\", \"description\": \"Total tax rounding\", \"kind\": \"tax\", \"amount\": 125000 } ], \"total_income\": 4525000, \"total_tax\": 125000, \"tax_payable\": 125000 }, \"new\": { \"steps\": [ { \"clause\": \"[S17]\", \"description\": \"Income from salary calculation\", \"kind\": \"income\", \"amount\": 5075000 }, { \"clause\": \"[S10-13A]\", \"description\": \"HRA exemption calculation\", \"kind\": \"income\", \"amount\": 0 }, { \"clause\": \"[S16-ia]\", \"description\": \"Standard deduction calculation\", \"kind\": \"income\", \"amount\": 75000 }, { \"clause\": \"[S288A]\", \"description\": \"Total income calculation\", \"kind\": \"income\", \"amount\": 4325000 }, { \"clause\": \"[RATES-NEW]\", \"description\": \"Tax calculation\", \"kind\": \"tax\", \"amount\": 100000 }, { \"clause\": \"[S87A-new]\", \"description\": \"Rebate calculation\", \"kind\": \"tax\", \"amount\": 60000 }, { \"clause\": \"[CESS]\", \"description\": \"Cess calculation\", \"kind\": \"tax\", \"amount\": 2000 }, { \"clause\": \"[S288B]\", \"description\": \"Total tax calculation\", \"kind\": \"tax\", \"amount\": 100000 }, { \"clause\": \"[WHOLE-RUPEE]\", \"description\": \"Total tax rounding\", \"kind\": \"tax\", \"amount\": 100000 } ], \"total_income\": 4325000, \"total_tax\": 100000, \"tax_payable\": 100000 }, \"recommended\": \"new\" }",
+ "input_tokens": 2154,
+ "output_tokens": 750,
+ "latency_ms": 24448.2,
+ "recorded_at": "2026-11-28T18:33:52"
+}

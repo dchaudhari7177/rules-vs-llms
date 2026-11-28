@@ -1,0 +1,14 @@
+{
+ "model": "qwen2.5:3b",
+ "provider": "ollama",
+ "namespace": "a_llm_query/fy2025-26",
+ "key": "6fb6d53d443d1b98b5e769cc",
+ "repeat": 0,
+ "temperature": 0.0,
+ "prompt_sha256": "113ae30c9769b0250252099fc4e834990b7adc77e17971e37af07f5ee9a5e81f",
+ "text": "{ \"old\": { \"steps\": [ { \"clause\": \"[S17]\", \"description\": \"Income from salary calculation\", \"kind\": \"income\", \"amount\": 50000 } ], \"total_income\": 50000, \"total_tax\": 0, \"tax_payable\": 0 }, \"new\": { \"steps\": [ { \"clause\": \"[S17]\", \"description\": \"Income from salary calculation\", \"kind\": \"income\", \"amount\": 50000 }, { \"clause\": \"[RATES-NEW]\", \"description\": \"Tax rate calculation\", \"kind\": \"tax\", \"amount\": 1250 } ], \"total_income\": 50000, \"total_tax\": 1250, \"tax_payable\": 1250 }, \"recommended\": \"new\" }",
+ "input_tokens": 2152,
+ "output_tokens": 190,
+ "latency_ms": 7731.4,
+ "recorded_at": "2026-11-28T18:41:23"
+}

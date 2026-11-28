@@ -1,0 +1,14 @@
+{
+ "model": "qwen2.5:3b",
+ "provider": "ollama",
+ "namespace": "a_llm_query/fy2024-25",
+ "key": "455a9c7e7c5b3166469adadf",
+ "repeat": 0,
+ "temperature": 0.0,
+ "prompt_sha256": "6f8b3ccfe28e7ee9946c5a82207b3d84b9c668c17ab944d139a836ae2ed9a8bd",
+ "text": "{ \"old\": { \"steps\": [ { \"clause\": \"[S17]\", \"description\": \"Calculate gross salary\", \"kind\": \"income\", \"amount\": 1200000 } ], \"total_income\": 1200000, \"total_tax\": 0, \"tax_payable\": 0 }, \"new\": { \"steps\": [ { \"clause\": \"[S17]\", \"description\": \"Calculate gross salary\", \"kind\": \"income\", \"amount\": 1200000 }, { \"clause\": \"[S10-13A]\", \"description\": \"Calculate HRA exemption (old regime only)\", \"kind\": \"income\", \"amount\": 0 }, { \"clause\": \"[S16-ia]\", \"description\": \"Calculate standard deduction\", \"kind\": \"income\", \"amount\": 50000 }, { \"clause\": \"[S24b]\", \"description\": \"Calculate house property loss (old regime only)\", \"kind\": \"income\", \"amount\": 0 }, { \"clause\": \"[S80C]\", \"description\": \"Calculate Chapter VI-A deductions (old regime only)\", \"kind\": \"income\", \"amount\": 0 }, { \"clause\": \"[S288A]\", \"description\": \"Calculate gross total income (GTI)\", \"kind\": \"income\", \"amount\": 1150000 }, { \"clause\": \"[RATES-OLD]\", \"description\": \"Calculate tax (old regime)\", \"kind\": \"tax\", \"amount\": 30000 }, { \"clause\": \"[S87A-old]\", \"description\": \"Calculate rebate (old regime)\", \"kind\": \"tax\", \"amount\": 0 }, { \"clause\": \"[SURCHARGE]\", \"description\": \"Calculate surcharge (old regime)\", \"kind\": \"tax\", \"amount\": 0 }, { \"clause\": \"[CESS]\", \"description\": \"Calculate cess (old regime)\", \"kind\": \"tax\", \"amount\": 0 }, { \"clause\": \"[S288B]\", \"description\": \"Calculate total tax (old regime)\", \"kind\": \"tax\", \"amount\": 30000 } ], \"total_income\": 1150000, \"total_tax\": 30000, \"tax_payable\": 30000 }, \"recommended\": \"old\" }",
+ "input_tokens": 2141,
+ "output_tokens": 527,
+ "latency_ms": 65886.9,
+ "recorded_at": "2026-11-28T17:55:33"
+}

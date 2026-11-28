@@ -1,0 +1,14 @@
+{
+ "model": "qwen2.5:3b",
+ "provider": "ollama",
+ "namespace": "a_llm_query/fy2024-25",
+ "key": "a18a56fe9d87e9c0f78c4347",
+ "repeat": 0,
+ "temperature": 0.0,
+ "prompt_sha256": "9ef32a1557d01718ea80b557ef51027afb546e2ead12ad49f9093449fc4fe309",
+ "text": "{ \"old\": { \"steps\": [ { \"clause\": \"[S17]\", \"description\": \"Calculate gross salary\", \"kind\": \"income\", \"amount\": 660000 } ], \"total_income\": 660000, \"total_tax\": 0, \"tax_payable\": 0 }, \"new\": { \"steps\": [ { \"clause\": \"[S17]\", \"description\": \"Calculate gross salary\", \"kind\": \"income\", \"amount\": 660000 }, { \"clause\": \"[S10-13A]\", \"description\": \"Calculate HRA exemption (old regime only)\", \"kind\": \"income\", \"amount\": 0 }, { \"clause\": \"[S16-ia]\", \"description\": \"Calculate standard deduction\", \"kind\": \"income\", \"amount\": 50000 }, { \"clause\": \"[S24b]\", \"description\": \"Calculate house property loss (old regime only)\", \"kind\": \"income\", \"amount\": -150000 }, { \"clause\": \"[S80C]\", \"description\": \"Calculate Chapter VI-A deductions (old regime only)\", \"kind\": \"income\", \"amount\": -60000 }, { \"clause\": \"[S288A]\", \"description\": \"Calculate gross total income (GTI)\", \"kind\": \"income\", \"amount\": 360000 }, { \"clause\": \"[RATES-OLD]\", \"description\": \"Calculate tax (old regime)\", \"kind\": \"tax\", \"amount\": 180000 }, { \"clause\": \"[S87A-old]\", \"description\": \"Calculate rebate (old regime)\", \"kind\": \"tax\", \"amount\": 0 }, { \"clause\": \"[SURCHARGE]\", \"description\": \"Calculate surcharge (old regime)\", \"kind\": \"tax\", \"amount\": 0 }, { \"clause\": \"[CESS]\", \"description\": \"Calculate cess (old regime)\", \"kind\": \"tax\", \"amount\": 0 }, { \"clause\": \"[S288B]\", \"description\": \"Calculate total tax (old regime)\", \"kind\": \"tax\", \"amount\": 180000 } ], \"total_income\": 360000, \"total_tax\": 180000, \"tax_payable\": 180000 }, \"recommended\": \"old\" }",
+ "input_tokens": 2148,
+ "output_tokens": 535,
+ "latency_ms": 15700.2,
+ "recorded_at": "2026-11-28T18:57:20"
+}

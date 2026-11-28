@@ -1,0 +1,14 @@
+{
+ "model": "qwen2.5:3b",
+ "provider": "ollama",
+ "namespace": "a_llm_query/fy2025-26",
+ "key": "3952e9d3d9b8ac32de659651",
+ "repeat": 0,
+ "temperature": 0.0,
+ "prompt_sha256": "0e406df5123658cabfd0d64360e7ff2cfe65d25e41c2c38e1284201c285551a6",
+ "text": "{ \"old\": { \"steps\": [ { \"clause\": \"[S17]\", \"description\": \"Income from salary calculation\", \"kind\": \"income\", \"amount\": 49999 }, { \"clause\": \"[S10-13A]\", \"description\": \"HRA exemption calculation\", \"kind\": \"income\", \"amount\": 0 }, { \"clause\": \"[S16-ia]\", \"description\": \"Standard deduction calculation\", \"kind\": \"income\", \"amount\": 50000 }, { \"clause\": \"[S288A]\", \"description\": \"Total income calculation\", \"kind\": \"income\", \"amount\": 44999 } ], \"total_income\": 44999, \"total_tax\": 0, \"tax_payable\": 0 }, \"new\": { \"steps\": [ { \"clause\": \"[S17]\", \"description\": \"Income from salary calculation\", \"kind\": \"income\", \"amount\": 49999 }, { \"clause\": \"[S10-13A]\", \"description\": \"HRA exemption calculation\", \"kind\": \"income\", \"amount\": 0 }, { \"clause\": \"[S16-ia]\", \"description\": \"Standard deduction calculation\", \"kind\": \"income\", \"amount\": 75000 }, { \"clause\": \"[S288A]\", \"description\": \"Total income calculation\", \"kind\": \"income\", \"amount\": 44999 }, { \"clause\": \"[RATES-NEW]\", \"description\": \"Tax calculation\", \"kind\": \"tax\", \"amount\": 2249.95 }, { \"clause\": \"[SURCHARGE]\", \"description\": \"Surcharge calculation\", \"kind\": \"tax\", \"amount\": 0 }, { \"clause\": \"[CESS]\", \"description\": \"Cess calculation\", \"kind\": \"tax\", \"amount\": 0 }, { \"clause\": \"[S288B]\", \"description\": \"Total tax calculation\", \"kind\": \"tax\", \"amount\": 2250 } ], \"total_income\": 44999, \"total_tax\": 2250, \"tax_payable\": 2250 }, \"recommended\": \"new\" }",
+ "input_tokens": 2152,
+ "output_tokens": 497,
+ "latency_ms": 17040.3,
+ "recorded_at": "2026-11-28T18:41:15"
+}

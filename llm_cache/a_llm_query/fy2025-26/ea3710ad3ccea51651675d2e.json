@@ -1,0 +1,14 @@
+{
+ "model": "qwen2.5:3b",
+ "provider": "ollama",
+ "namespace": "a_llm_query/fy2025-26",
+ "key": "ea3710ad3ccea51651675d2e",
+ "repeat": 0,
+ "temperature": 0.0,
+ "prompt_sha256": "96c9edf66ab369dcb4c2927ad233f22c90966e4defc84394085e8f5d59cd9a59",
+ "text": "{ \"old\": { \"steps\": [ { \"clause\": \"[S17]\", \"description\": \"Income from salary calculation\", \"kind\": \"income\", \"amount\": 75000 }, { \"clause\": \"[S10-13A]\", \"description\": \"HRA exemption calculation\", \"kind\": \"income\", \"amount\": 0 }, { \"clause\": \"[S16-ia]\", \"description\": \"Standard deduction calculation\", \"kind\": \"income\", \"amount\": 50000 }, { \"clause\": \"[S288A]\", \"description\": \"Total income calculation\", \"kind\": \"income\", \"amount\": 75000 } ], \"total_income\": 75000, \"total_tax\": 0, \"tax_payable\": 0 }, \"new\": { \"steps\": [ { \"clause\": \"[S17]\", \"description\": \"Income from salary calculation\", \"kind\": \"income\", \"amount\": 75000 }, { \"clause\": \"[S10-13A]\", \"description\": \"HRA exemption calculation\", \"kind\": \"income\", \"amount\": 0 }, { \"clause\": \"[S16-ia]\", \"description\": \"Standard deduction calculation\", \"kind\": \"income\", \"amount\": 75000 }, { \"clause\": \"[S288A]\", \"description\": \"Total income calculation\", \"kind\": \"income\", \"amount\": 75000 } ], \"total_income\": 75000, \"total_tax\": 0, \"tax_payable\": 0 }, \"recommended\": \"either\" }",
+ "input_tokens": 2152,
+ "output_tokens": 364,
+ "latency_ms": 14790.1,
+ "recorded_at": "2026-11-28T18:42:01"
+}

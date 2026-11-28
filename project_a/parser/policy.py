@@ -116,6 +116,15 @@ def decide(ex: Extraction, fy: str = "2024-25") -> Decision:
         return Decision("clarify", ask_about=["gross_salary"], question=QUESTIONS["gross_salary"] + why)
 
     f = ex.fields
+    # Extracted values must form a valid input on their own (e.g. HRA cannot exceed salary). An extractor
+    # can mis-scale a figure ("1.5 lakh" -> 15 lakh); that is a reason to ask, never to compute.
+    try:
+        TaxInput(gross_salary=f["gross_salary"], age=f.get("age") or 30,
+                 **{k: f[k] for k in ("basic_da", "hra_received", "rent_paid", "sec80c", "sec80ccd1b", "sec80d_self",
+                                      "sec80d_parents", "home_loan_interest") if f.get(k) is not None})
+    except (ValueError, TypeError) as exc:
+        return Decision("clarify", ask_about=["invalid_values"],
+                        question=f"Some figures don't fit together ({exc}). Could you confirm your salary, HRA and basic pay?")
     dims: dict[str, list] = {"age": _age_candidates(ex)}
     any_hra = any(f.get(k) for k in HRA_FIELDS) or any(k in ex.unquantified for k in HRA_FIELDS)
     dims["metro"] = [f["metro"]] if f.get("metro") is not None else ([False, True] if any_hra else [False])

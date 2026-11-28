@@ -1,0 +1,14 @@
+{
+ "model": "qwen2.5:3b",
+ "provider": "ollama",
+ "namespace": "a_llm_query/fy2025-26",
+ "key": "d5cc43ec2e31ac18fd4e6ec0",
+ "repeat": 5,
+ "temperature": 0.0,
+ "prompt_sha256": "c24f5fbbc2357186ef6b99bf6c632cec532654e0e30f0a76f58834cfb6e52f23",
+ "text": "{ \"old\": { \"steps\": [ { \"clause\": \"[S17]\", \"description\": \"Income from salary calculation\", \"kind\": \"income\", \"amount\": 20075005 }, { \"clause\": \"[S10-13A]\", \"description\": \"HRA exemption calculation\", \"kind\": \"income\", \"amount\": 0 }, { \"clause\": \"[S16-ia]\", \"description\": \"Standard deduction calculation\", \"kind\": \"income\", \"amount\": 50000 }, { \"clause\": \"[S288A]\", \"description\": \"Total income calculation\", \"kind\": \"income\", \"amount\": 19575005 }, { \"clause\": \"[RATES-OLD]\", \"description\": \"Tax calculation\", \"kind\": \"tax\", \"amount\": 100000 }, { \"clause\": \"[S87A-old]\", \"description\": \"Rebate calculation\", \"kind\": \"tax\", \"amount\": 12500 }, { \"clause\": \"[CESS]\", \"description\": \"Cess calculation\", \"kind\": \"tax\", \"amount\": 4000 }, { \"clause\": \"[S288B]\", \"description\": \"Total tax calculation\", \"kind\": \"tax\", \"amount\": 104000 } ], \"total_income\": 19575005, \"total_tax\": 104000, \"tax_payable\": 104000 }, \"new\": { \"steps\": [ { \"clause\": \"[S17]\", \"description\": \"Income from salary calculation\", \"kind\": \"income\", \"amount\": 20075005 }, { \"clause\": \"[S10-13A]\", \"description\": \"HRA exemption calculation\", \"kind\": \"income\", \"amount\": 0 }, { \"clause\": \"[S16-ia]\", \"description\": \"Standard deduction calculation\", \"kind\": \"income\", \"amount\": 75000 }, { \"clause\": \"[S288A]\", \"description\": \"Total income calculation\", \"kind\": \"income\", \"amount\": 19325005 }, { \"clause\": \"[RATES-NEW]\", \"description\": \"Tax calculation\", \"kind\": \"tax\", \"amount\": 100000 }, { \"clause\": \"[S87A-new]\", \"description\": \"Rebate calculation\", \"kind\": \"tax\", \"amount\": 60000 }, { \"clause\": \"[CESS]\", \"description\": \"Cess calculation\", \"kind\": \"tax\", \"amount\": 4000 }, { \"clause\": \"[S288B]\", \"description\": \"Total tax calculation\", \"kind\": \"tax\", \"amount\": 100000 } ], \"total_income\": 19325005, \"total_tax\": 100000, \"tax_payable\": 100000 }, \"recommended\": \"either\" }",
+ "input_tokens": 2155,
+ "output_tokens": 680,
+ "latency_ms": 17878.9,
+ "recorded_at": "2026-11-28T18:48:47"
+}

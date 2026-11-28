@@ -1,0 +1,14 @@
+{
+ "model": "qwen2.5:3b",
+ "provider": "ollama",
+ "namespace": "a_parser",
+ "key": "195dcb3ecb57daeb3eb06ad8",
+ "repeat": 0,
+ "temperature": 0.0,
+ "prompt_sha256": "bccd64f056fbec538a50f118ed4575273003edb85780ac3d86855f7e4e6a2188",
+ "text": "{\n  \"gross_salary\": null,\n  \"age\": null,\n  \"basic_da\": null,\n  \"hra_received\": null,\n  \"rent_paid\": null,\n  \"sec80c\": null,\n  \"sec80ccd1b\": null,\n  \"sec80d_self\": null,\n  \"sec80d_parents\": null,\n  \"home_loan_interest\": null,\n  \"metro\": null,\n  \"parents_senior\": null,\n  \"unquantified\": [\"rent_paid\", \"hra_received\", \"basic_da\"],\n  \"salary_basis\": \"gross\",\n  \"contradiction\": false,\n  \"out_of_scope\": false,\n  \"age_band\": \"none\",\n  \"llm_action\": \"clarify\",\n  \"llm_question\": \"Could you please provide your gross salary, HRA, and basic pay?\"\n}",
+ "input_tokens": 857,
+ "output_tokens": 183,
+ "latency_ms": 8060.4,
+ "recorded_at": "2026-11-28T18:59:37"
+}

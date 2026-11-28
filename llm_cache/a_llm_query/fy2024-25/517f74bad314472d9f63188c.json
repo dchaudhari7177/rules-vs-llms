@@ -1,0 +1,14 @@
+{
+ "model": "qwen2.5:3b",
+ "provider": "ollama",
+ "namespace": "a_llm_query/fy2024-25",
+ "key": "517f74bad314472d9f63188c",
+ "repeat": 0,
+ "temperature": 0.0,
+ "prompt_sha256": "0eecd4f6439abd6772c699b6586f1a1de8ea9c2f2f6a6870dfd51c0de1d4ab31",
+ "text": "{ \"old\": { \"steps\": [ { \"clause\": \"[S17]\", \"description\": \"Calculate gross salary\", \"kind\": \"income\", \"amount\": 808044 } ], \"total_income\": 808044, \"total_tax\": 0, \"tax_payable\": 0 }, \"new\": { \"steps\": [ { \"clause\": \"[S17]\", \"description\": \"Calculate gross salary\", \"kind\": \"income\", \"amount\": 808044 }, { \"clause\": \"[S10-13A]\", \"description\": \"Calculate HRA exemption (old regime only)\", \"kind\": \"income\", \"amount\": 162798 }, { \"clause\": \"[S16-ia]\", \"description\": \"Calculate standard deduction\", \"kind\": \"income\", \"amount\": 50000 }, { \"clause\": \"[S24b]\", \"description\": \"Calculate house property loss (old regime only)\", \"kind\": \"income\", \"amount\": 200000 }, { \"clause\": \"[S80C]\", \"description\": \"Calculate Chapter VI-A deductions (old regime only)\", \"kind\": \"income\", \"amount\": 180000 }, { \"clause\": \"[S80CCD1B]\", \"description\": \"Calculate Chapter VI-A deductions (old regime only)\", \"kind\": \"income\", \"amount\": 60000 }, { \"clause\": \"[S80D-self]\", \"description\": \"Calculate Chapter VI-A deductions (old regime only)\", \"kind\": \"income\", \"amount\": 0 }, { \"clause\": \"[S80D-parents]\", \"description\": \"Calculate Chapter VI-A deductions (old regime only)\", \"kind\": \"income\", \"amount\": 0 }, { \"clause\": \"[S80A]\", \"description\": \"Calculate total Chapter VI-A deductions\", \"kind\": \"income\", \"amount\": 340000 }, { \"clause\": \"[S288A]\", \"description\": \"Calculate gross total income (GTI)\", \"kind\": \"income\", \"amount\": 268034 }, { \"clause\": \"[RATES-OLD]\", \"description\": \"Calculate tax (old regime)\", \"kind\": \"tax\", \"amount\": 15000 }, { \"clause\": \"[S87A-old]\", \"description\": \"Calculate rebate (old regime)\", \"kind\": \"tax\", \"amount\": 12500 }, { \"clause\": \"[CESS]\", \"description\": \"Calculate cess (old regime)\", \"kind\": \"tax\", \"amount\": 1000 }, { \"clause\": \"[SURCHARGE]\", \"description\": \"Calculate surcharge (old regime)\", \"kind\": \"tax\", \"amount\": 0 }, { \"clause\": \"[S288B]\", \"description\": \"Calculate total tax (old regime)\", \"kind\": \"tax\", \"amount\": 15000 }, { \"clause\": \"[WHOLE-RUPEE]\", \"description\": \"Round total tax to nearest rupee (old regime)\", \"kind\": \"tax\", \"amount\": 15000 } ], \"total_income\": 268034, \"total_tax\": 15000, \"tax_payable\": 15000 }, \"recommended\": \"old\" }",
+ "input_tokens": 2154,
+ "output_tokens": 748,
+ "latency_ms": 72955.4,
+ "recorded_at": "2026-11-28T18:05:38"
+}

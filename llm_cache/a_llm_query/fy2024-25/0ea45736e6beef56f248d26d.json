@@ -1,0 +1,14 @@
+{
+ "model": "qwen2.5:3b",
+ "provider": "ollama",
+ "namespace": "a_llm_query/fy2024-25",
+ "key": "0ea45736e6beef56f248d26d",
+ "repeat": 0,
+ "temperature": 0.0,
+ "prompt_sha256": "290cf12216b3248cbef4424431267f9475e92b5ac0df7be30e5e8fb63a2e5912",
+ "text": "{ \"old\": { \"steps\": [ { \"clause\": \"[S17]\", \"description\": \"Income from salary calculation\", \"kind\": \"income\", \"amount\": 865493 }, { \"clause\": \"[S10-13A]\", \"description\": \"HRA exemption calculation\", \"kind\": \"income\", \"amount\": 0 }, { \"clause\": \"[S16-ia]\", \"description\": \"Standard deduction calculation\", \"kind\": \"income\", \"amount\": 50000 }, { \"clause\": \"[S24b]\", \"description\": \"Interest on self-occupied house calculation\", \"kind\": \"income\", \"amount\": -150000 }, { \"clause\": \"[S288A]\", \"description\": \"Total income calculation\", \"kind\": \"income\", \"amount\": 575493 }, { \"clause\": \"[RATES-OLD]\", \"description\": \"Tax calculation\", \"kind\": \"tax\", \"amount\": 168873 }, { \"clause\": \"[S87A-old]\", \"description\": \"Rebate calculation\", \"kind\": \"tax\", \"amount\": 0 }, { \"clause\": \"[SURCHARGE]\", \"description\": \"Surcharge calculation\", \"kind\": \"tax\", \"amount\": 0 }, { \"clause\": \"[CESS]\", \"description\": \"Cess calculation\", \"kind\": \"tax\", \"amount\": 2287 } ], \"total_income\": 575493, \"total_tax\": 168873, \"tax_payable\": 168870 }, \"new\": { \"steps\": [ { \"clause\": \"[S17]\", \"description\": \"Income from salary calculation\", \"kind\": \"income\", \"amount\": 865493 }, { \"clause\": \"[S10-13A]\", \"description\": \"HRA exemption calculation\", \"kind\": \"income\", \"amount\": 0 }, { \"clause\": \"[S16-ia]\", \"description\": \"Standard deduction calculation\", \"kind\": \"income\", \"amount\": 75000 }, { \"clause\": \"[S24b]\", \"description\": \"Interest on self-occupied house calculation\", \"kind\": \"income\", \"amount\": -150000 }, { \"clause\": \"[S288A]\", \"description\": \"Total income calculation\", \"kind\": \"income\", \"amount\": 575493 }, { \"clause\": \"[RATES-NEW]\", \"description\": \"Tax calculation\", \"kind\": \"tax\", \"amount\": 168873 }, { \"clause\": \"[S87A-new]\", \"description\": \"Rebate calculation\", \"kind\": \"tax\", \"amount\": 0 }, { \"clause\": \"[SURCHARGE]\", \"description\": \"Surcharge calculation\", \"kind\": \"tax\", \"amount\": 0 }, { \"clause\": \"[CESS]\", \"description\": \"Cess calculation\", \"kind\": \"tax\", \"amount\": 2287 } ], \"total_income\": 575493, \"total_tax\": 168873, \"tax_payable\": 168870 }, \"recommended\": \"either\" }",
+ "input_tokens": 2139,
+ "output_tokens": 722,
+ "latency_ms": 75151.1,
+ "recorded_at": "2026-11-28T18:09:31"
+}

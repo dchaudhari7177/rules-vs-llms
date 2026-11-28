@@ -30,21 +30,45 @@ at the same income, which applies the relief.
 
 Official checks, FY 2024-25:
 <!-- AUTO:a_official_2024_25 -->
+| Implementation | Exact match | Explained by calculator limit | Unexplained mismatch |
+|---|---|---|---|
+| (a) hand-coded rules | 94 | 14 | 0 |
+| (c) LLM-compiled, reviewed | 94 | 14 | 0 |
 <!-- /AUTO:a_official_2024_25 -->
 
 Official checks, FY 2025-26:
 <!-- AUTO:a_official_2025_26 -->
+| Implementation | Exact match | Explained by calculator limit | Unexplained mismatch |
+|---|---|---|---|
+| (a) hand-coded rules | 68 | 6 | 0 |
+| (c) LLM-compiled, reviewed | 68 | 6 | 0 |
 <!-- /AUTO:a_official_2025_26 -->
 
 ## 2. Comparison table (Tasks 2 and 4)
 
-FY 2024-25. The first three rows use the full suite; the last three use the same stratified 60-case subset,
+FY 2024-25. The first three rows use the full suite; the last three use the same stratified 30-case subset,
 because the free tier limits the query-time LLM.
 <!-- AUTO:a_comparison_2024_25 -->
+| Implementation | Cases | Rupee-exact (both regimes + recommendation) | Distinct answers in 10 runs | p50 latency | p95 latency | USD / 1,000 requests | Every rupee traced to a clause |
+|---|---|---|---|---|---|---|---|
+| (a) hand-coded rules | 255 | 255/255 (100.0%) | 1 | 0.07 ms | 0.09 ms | $0.0000 | 100% |
+| (c) LLM-compiled, reviewed | 255 | 255/255 (100.0%) | 1 | 0.08 ms | 0.10 ms | $0.0000 | 100% |
+| (c) LLM-compiled, raw (unreviewed) | 255 | 4/255 (1.6%) | 1 | 0.06 ms | 0.07 ms | $0.0000 | 2% |
+| (a) hand-coded rules | 30 | 30/30 (100.0%) | 1 | 0.06 ms | 0.09 ms | $0.0000 | 100% |
+| (c) LLM-compiled, reviewed | 30 | 30/30 (100.0%) | 1 | 0.08 ms | 0.11 ms | $0.0000 | 100% |
+| (b) LLM at query time | 30 | 0/30 (0.0%) | 2 | 84.8 s | 99.3 s | $3.38 | 0% |
 <!-- /AUTO:a_comparison_2024_25 -->
 
 FY 2025-26 (after the Task 5 change):
 <!-- AUTO:a_comparison_2025_26 -->
+| Implementation | Cases | Rupee-exact (both regimes + recommendation) | Distinct answers in 10 runs | p50 latency | p95 latency | USD / 1,000 requests | Every rupee traced to a clause |
+|---|---|---|---|---|---|---|---|
+| (a) hand-coded rules | 255 | 255/255 (100.0%) | 1 | 0.09 ms | 0.14 ms | $0.0000 | 100% |
+| (c) LLM-compiled, reviewed | 255 | 255/255 (100.0%) | 1 | 0.09 ms | 0.12 ms | $0.0000 | 100% |
+| (c) LLM-compiled, raw (unreviewed) | 255 | 0/255 (0.0%) | 1 | 0.06 ms | 0.09 ms | $0.0000 | 0% |
+| (a) hand-coded rules | 30 | 30/30 (100.0%) | 1 | 0.09 ms | 0.12 ms | $0.0000 | 100% |
+| (c) LLM-compiled, reviewed | 30 | 30/30 (100.0%) | 1 | 0.08 ms | 0.12 ms | $0.0000 | 100% |
+| (b) LLM at query time | 30 | 0/30 (0.0%) | 2 | 24.9 s | 38.9 s | $2.62 | 3% |
 <!-- /AUTO:a_comparison_2025_26 -->
 
 How each column is measured:
@@ -55,7 +79,42 @@ How each column is measured:
 - **Traced to a clause:** every step cites a clause that exists in the rule text, and the cited amounts add up
   to total income and total tax.
 
-DISCUSSION_A_COMPARISON
+**What the table shows.**
+
+- **(a) Hand-coded rules: correct, deterministic, instant, auditable.** The engine is exact on every case in
+  both years. It agrees with the official calculator everywhere the calculator applies the full law. It
+  runs in well under a millisecond, and every rupee in every answer traces to a clause, with the trace
+  reconciling to the total.
+- **(b) LLM at query time (qwen2.5:3b, rule text in every prompt): fails on correctness.**
+  - It got 0 of 30 cases fully right in each year. Individually, it got 11/60 (FY 2024-25) and 14/60
+    (FY 2025-26) regime figures exactly right, almost all of them cases whose tax is ₹0.
+  - Typical errors: tax of 0 on a ₹5 Cr salary; the same ₹25,000 regardless of income; deductions applied
+    in the new regime.
+  - At temperature 0 it still gave **2 different answers in 10 runs** for some inputs, so the same user can
+    get two different tax figures.
+  - Its step lists cite clauses but almost never add up to its own totals (traceability ~0%), so even its
+    right answers could not be defended to an assessing officer.
+  - It costs ≈ $3 per 1,000 requests at Gemini 2.5 Flash prices and 25–85 s per request on this laptop.
+  - A frontier model would score far higher on accuracy. It would not become deterministic by design, its
+    trace would still need checking against the arithmetic, and it would still cost roughly 10⁶× more per
+    request than the engine.
+- **(c) LLM-compiled rules: the runtime is perfect only because review turned it into (a).**
+  - The 7B compiler's raw output ran without error and got 4 of 255 cases right (1.6%): the most dangerous
+    kind of failure.
+  - The 3B compiler's output crashed on every case, and the FY 2025-26 re-compile crashed on every case.
+  - The reviewed module is exact, deterministic, sub-millisecond and traceable. It took a rewrite of 117 of
+    122 lines (`impl_llm_compiled/REVIEW.md`).
+  - Compiling keeps the LLM out of the request path, which is the right shape. The value of the LLM step
+    is only as large as the share of generated code that survives review, and here that share was almost
+    nothing.
+
+**Traceability, concretely.**
+- The engine's trace for a ₹15 L salary with HRA, 80C, 80CCD(1B), 80D and a home loan lists every step
+  with its clause: Sec 17, Sec 10(13A) with all three limbs and the binding one, Sec 16(ia), Sec 24(b),
+  each Chapter VI-A deduction with its cap, Sec 288A rounding, each slab, Sec 87A, surcharge with marginal
+  relief, cess, and Sec 288B.
+- `reconcile_trace` proves the income lines sum to total income and the tax lines sum to the tax.
+- That is the bar "every rupee traces to a clause" sets, and only (a) and reviewed (c) meet it.
 
 ## 3. Plain-language input (Task 3)
 
@@ -69,16 +128,61 @@ Design:
 
 On the 50 descriptions:
 <!-- AUTO:a_parser -->
+| Extractor + decision | Correct (of 50) | Silent wrong tax | Guessed instead of asking | Asked unnecessarily | All fields exact | Hinglish correct | Mean latency (ms) | USD / 1,000 |
+|---|---|---|---|---|---|---|---|---|
+| regex + policy | 44 | 4 | 0 | 2 | 39 | 11/12 | 0.27 | 0 |
+| LLM extraction + policy | 21 | 17 | 11 | 1 | 5 | 7/12 | 8.51e+03 | 0.748 |
+| LLM extraction + LLM decides | 19 | 18 | 13 | 0 | 5 | 7/12 | 8.51e+03 | 0.748 |
 <!-- /AUTO:a_parser -->
 
 On the 15 held-out descriptions, written after both extractors were frozen:
 <!-- AUTO:a_parser_heldout -->
+| Extractor + decision | Correct (of 15) | Silent wrong tax | Guessed instead of asking | Asked unnecessarily | All fields exact | Hinglish correct | Mean latency (ms) | USD / 1,000 |
+|---|---|---|---|---|---|---|---|---|
+| regex + policy | 11 | 1 | 2 | 1 | 10 | 2/3 | 0.2 | 0 |
+| LLM + policy | 5 | 4 | 5 | 1 | 0 | 1/3 | 8.7e+03 | 0.749 |
+| LLM decides | 5 | 5 | 5 | 0 | 0 | 1/3 | 8.7e+03 | 0.749 |
 <!-- /AUTO:a_parser_heldout -->
 
 <!-- AUTO:a_parser_det -->
+LLM extraction, 10 repeats at temperature 0 on five descriptions: distinct extractions per description = {'d07': 1, 'd12': 1, 'd29': 1, 'd38': 1, 'd47': 1}.
 <!-- /AUTO:a_parser_det -->
 
-DISCUSSION_A_PARSER
+**What the parser tables show.**
+
+- **With qwen2.5:3b, the regex extractor wins outright,** even on the held-out set it was never tuned on:
+  11/15 against 5/15. It also wins on the main set: 44/50 against 21/50.
+- **The LLM's errors are hallucinated facts, not misread phrasing:**
+  - it fills `basic_da` with the gross salary (26 of 50 descriptions);
+  - it invents an NPS contribution of ₹50,000 (13);
+  - it forgets to multiply monthly figures by 12;
+  - it reads "9.5L" as ₹95 lakh.
+- **That is the dangerous class of error.** The LLM path produced 17 silently wrong taxes and 11 guesses
+  where it should have asked. Regex produced 4 and 0 on the main set, 1 and 2 on the held-out set.
+- **The LLM is deterministic here:** 1 distinct extraction in 10 runs for each of the 5 descriptions tested.
+- **Cost:** ~8.5 s per description on this laptop, ≈ $0.75 per 1,000 at Gemini 2.5 Flash prices. Regex is
+  free and instant.
+
+**Who decides whether to ask matters.** On the same LLM extractions:
+- letting the LLM decide gave 19/50, with 13 guesses;
+- the deterministic policy gave 21/50, with 11 guesses.
+
+The policy also turned an impossible extraction (HRA larger than salary) into a question instead of a
+crash. Validating the extractor's output is part of the design, not an afterthought.
+
+**The held-out set is why the regex number can be trusted.** The regex was debugged on the 50 main
+descriptions and scores 44/50 there. On 15 new descriptions it drops to 11/15: it guessed on two (an
+unseen phrasing of a contradiction, and "dividend and interest" as other income) and got one tax silently
+wrong (age missed in Hinglish). That drop is the real cost of rules on free text: every new phrasing is a
+code change.
+
+**What I would ship.**
+- **Regex extraction first.** It is deterministic, auditable and free.
+- **The LLM only for text the regex cannot parse,** i.e. when salary is missing or a flag is uncertain.
+- **Every LLM extraction validated** and echoed back to the user ("I read: gross ₹22 L, rent ₹35k a month,
+  HRA ₹40k a month, metro: Delhi. Correct?") before computing.
+- **A stronger model** is the obvious lever for the LLM path. The echo-back and the policy are what make
+  any model safe to use.
 
 ## 4. The law changes: FY 2025-26 (Task 5)
 
@@ -107,19 +211,31 @@ law it is applying, and its trace does not reconcile (see the "traced" column).
 Silent-failure probes. These are realistic ways the update goes wrong; each is scored against the FY 2025-26
 suite.
 <!-- AUTO:a_mutations -->
+| Rules config variant | Wrong FY 2025-26 cases | of | Raises an error? |
+|---|---|---|---|
+| stale | 219 | 255 | False |
+| slabs_only | 80 | 255 | False |
+| rebate_only | 190 | 255 | False |
+| no_relief | 6 | 255 | False |
+| full | 0 | 255 | False |
 <!-- /AUTO:a_mutations -->
 
 <!-- AUTO:a_stale -->
+| Stale artefact | Wrong cases | of | Raises an error? |
+|---|---|---|---|
+| (c) FY 2024-25 compiled module asked FY 2025-26 questions | 219 | 255 | False |
+| (b) LLM given FY 2024-25 rule text, FY 2025-26 cases | 30 | 30 | False |
 <!-- /AUTO:a_stale -->
 
 ## 5. Final design for 100,000 users (Task 6)
 
-**Ship (a), with a deterministic decision layer, and use an LLM only to read free text.**
+**Ship (a), with a deterministic decision layer. Use an LLM only as a fallback reader of free text, and
+never trust its output without validation and echo-back.**
 
 ```
-user text ──► [LLM: extraction to a JSON schema]  ──► [RULE: validation + clarification policy] ──┐
-                  (hybrid: schema-constrained,           asks only when an unknown changes          │
-                   output never trusted directly)        the regime or the tax                       ▼
+user text ──► [HYBRID: regex extractor; LLM to a JSON  ──► [RULE: validation + echo-back + clarification ──┐
+                schema only if regex can't find salary         policy] asks only when an unknown changes      │
+                or a flag is uncertain]                        the regime or the tax                           ▼
                                                                                      [RULE: tax engine + law config]
                                                                                        per-FY JSON, clause-cited trace
                                                                                                       │
@@ -131,15 +247,15 @@ user text ──► [LLM: extraction to a JSON schema]  ──► [RULE: validat
 | Tax computation | **rule** | 255/255 rupee-exact and 0 unexplained official mismatches; 1 distinct answer in 10 runs; ~0.07 ms per request; every rupee traced. The query-time LLM: see the comparison table (well below 100%, more than one distinct answer, tens of seconds, untraceable). Getting the number right is the requirement, so this choice is not close. |
 | Law (slabs, caps, rates) | **rule (config)** | the FY 2025-26 change was a 12 s config diff with no code change; a missing year raises an error instead of guessing |
 | Compiling the law with an LLM (c) | **not used in production; possible authoring aid** | the raw output was 1.6% correct (FY 2024-25) or crashed (FY 2025-26), and review meant rewriting 117 of 122 lines. With a stronger model it could draft the config diff for a human to review, never run unreviewed. |
-| Free-text extraction | **hybrid** | see the parser tables: the regex is free and deterministic but brittle on unseen phrasing (held-out set); the LLM extractor handles phrasing but must not decide. Its output is validated, and anything that changes the answer goes back as a question. |
-| Compute-or-ask decision | **rule** | the policy ran the engine over the unknowns and corrected a gold label I had written by hand (d12). Letting the LLM decide guesses and over-asks more; see the parser table. |
+| Free-text extraction | **hybrid (regex first, LLM fallback)** | regex 44/50 (tuned) and 11/15 held out, free, 0.3 ms. The LLM extractor (qwen2.5:3b) scored 21/50 and 5/15, with 17 silently wrong taxes from invented facts (basic = gross, phantom NPS), at 8.5 s and ≈ $0.75 per 1,000. A stronger model is the lever for the fallback; validation plus echo-back is what makes any model safe. |
+| Compute-or-ask decision | **rule** | the policy ran the engine over the unknowns and corrected a gold label I had written by hand (d12). On the same LLM extractions, letting the LLM decide scored 19/50 with 13 guesses, against 21/50 with 11 for the policy. The policy also turned an impossible extraction into a question instead of a crash. |
 | Explanation text | **rule (template from the trace)** | fully auditable; an LLM may rephrase the *template output* for tone, with the numbers locked |
 
 **At 100,000 users.** Tax computation runs on CPU at ~0.07 ms per request: 100,000 users × 5 requests is
-≈ 35 s of CPU a year, effectively free. LLM extraction is the only paid step: ≈ 600 input + 150 output tokens
-per description, about $0.0006 at Gemini 2.5 Flash prices, so ≈ $300 for 500k descriptions. Costing every
-computation through the query-time LLM instead would be ≈ $4 per 1,000 requests at those prices, and wrong
-(the comparison table).
+≈ 35 s of CPU a year, effectively free. LLM extraction is the only paid step, measured at ≈ $0.75 per 1,000
+descriptions at Gemini 2.5 Flash prices. That is ≈ $375 for 500k descriptions if every one went to the LLM,
+and much less with regex first. Running every computation through the query-time LLM instead would cost
+≈ $3 per 1,000 requests and be wrong (the comparison table).
 
 **Keeping it correct through the next Budget.**
 1. When the Finance Bill is published, add `law/fyYYYY_YY.json` and the matching clause text. Nothing runs
