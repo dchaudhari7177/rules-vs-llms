@@ -1,0 +1,1626 @@
+{
+ "source": "https://eportal.incometax.gov.in/iec/foservices/#/TaxCalc/calculator (Income Tax Act 1961; AY 2025-26 = FY 2024-25, AY 2026-27 = FY 2025-26; Individual, Resident)",
+ "checked_on": "2026-11-28",
+ "method": "Basic calculator: taxable income typed in, old-regime exemptions/deductions = 0, so both regimes are taxed on the same taxable income; values read from the Tax Summary. Advanced calculator: 'Net Salary Income', 'Interest on Borrowed Capital' (self-occupied), 80C, 80CCD(1B) and 80D entered for the chosen regime; 'Taxable Income' and 'Total Tax on Income' read back. The Advanced calculator takes one 80D figure; it is split into self/parents here using the senior caps.",
+ "known_calculator_limits": [
+  "Basic calculator does not apply the Sec 87A marginal relief (the page says to use the Advanced calculator for marginal relief).",
+  "Basic calculator applies surcharge marginal relief at Rs 50 lakh but not at Rs 1 crore, 2 crore or 5 crore.",
+  "Basic calculator does not round taxable income under Sec 288A and drops paise from the final tax instead of rounding.",
+  "Advanced calculator rejects (resets to 0) deduction amounts above the statutory cap instead of capping them, so only at-cap or below-cap amounts were entered.",
+  "Neither calculator computes the HRA exemption (the Advanced one takes salary net of Sec 10 exemptions), so HRA is checked only by the oracle and hand-worked tests."
+ ],
+ "checks": [
+  {
+   "fy": "2024-25",
+   "calculator": "Basic",
+   "taxable_income": 250000,
+   "age": 30,
+   "official": {
+    "old_tax": 0,
+    "new_tax": 0
+   }
+  },
+  {
+   "fy": "2024-25",
+   "calculator": "Basic",
+   "taxable_income": 250010,
+   "age": 30,
+   "official": {
+    "old_tax": 0,
+    "new_tax": 0
+   }
+  },
+  {
+   "fy": "2024-25",
+   "calculator": "Basic",
+   "taxable_income": 300000,
+   "age": 30,
+   "official": {
+    "old_tax": 0,
+    "new_tax": 0
+   }
+  },
+  {
+   "fy": "2024-25",
+   "calculator": "Basic",
+   "taxable_income": 300010,
+   "age": 30,
+   "official": {
+    "old_tax": 0,
+    "new_tax": 0
+   }
+  },
+  {
+   "fy": "2024-25",
+   "calculator": "Basic",
+   "taxable_income": 500000,
+   "age": 30,
+   "official": {
+    "old_tax": 0,
+    "new_tax": 0
+   }
+  },
+  {
+   "fy": "2024-25",
+   "calculator": "Basic",
+   "taxable_income": 500010,
+   "age": 30,
+   "official": {
+    "old_tax": 13002,
+    "new_tax": 0
+   }
+  },
+  {
+   "fy": "2024-25",
+   "calculator": "Basic",
+   "taxable_income": 700000,
+   "age": 30,
+   "official": {
+    "old_tax": 54600,
+    "new_tax": 0
+   }
+  },
+  {
+   "fy": "2024-25",
+   "calculator": "Basic",
+   "taxable_income": 700010,
+   "age": 30,
+   "official": {
+    "old_tax": 54602,
+    "new_tax": 20801
+   }
+  },
+  {
+   "fy": "2024-25",
+   "calculator": "Basic",
+   "taxable_income": 705050,
+   "age": 30,
+   "official": {
+    "old_tax": 55650,
+    "new_tax": 21325
+   }
+  },
+  {
+   "fy": "2024-25",
+   "calculator": "Basic",
+   "taxable_income": 999990,
+   "age": 30,
+   "official": {
+    "old_tax": 116997,
+    "new_tax": 51998
+   }
+  },
+  {
+   "fy": "2024-25",
+   "calculator": "Basic",
+   "taxable_income": 1000000,
+   "age": 30,
+   "official": {
+    "old_tax": 117000,
+    "new_tax": 52000
+   }
+  },
+  {
+   "fy": "2024-25",
+   "calculator": "Basic",
+   "taxable_income": 1000010,
+   "age": 30,
+   "official": {
+    "old_tax": 117003,
+    "new_tax": 52001
+   }
+  },
+  {
+   "fy": "2024-25",
+   "calculator": "Basic",
+   "taxable_income": 1200000,
+   "age": 30,
+   "official": {
+    "old_tax": 179400,
+    "new_tax": 83200
+   }
+  },
+  {
+   "fy": "2024-25",
+   "calculator": "Basic",
+   "taxable_income": 1200010,
+   "age": 30,
+   "official": {
+    "old_tax": 179403,
+    "new_tax": 83202
+   }
+  },
+  {
+   "fy": "2024-25",
+   "calculator": "Basic",
+   "taxable_income": 1500000,
+   "age": 30,
+   "official": {
+    "old_tax": 273000,
+    "new_tax": 145600
+   }
+  },
+  {
+   "fy": "2024-25",
+   "calculator": "Basic",
+   "taxable_income": 1500010,
+   "age": 30,
+   "official": {
+    "old_tax": 273003,
+    "new_tax": 145603
+   }
+  },
+  {
+   "fy": "2024-25",
+   "calculator": "Basic",
+   "taxable_income": 1234567,
+   "age": 30,
+   "official": {
+    "old_tax": 190184,
+    "new_tax": 90389
+   }
+  },
+  {
+   "fy": "2024-25",
+   "calculator": "Basic",
+   "taxable_income": 2345675,
+   "age": 30,
+   "official": {
+    "old_tax": 536850,
+    "new_tax": 409450
+   }
+  },
+  {
+   "fy": "2024-25",
+   "calculator": "Basic",
+   "taxable_income": 5000000,
+   "age": 30,
+   "official": {
+    "old_tax": 1365000,
+    "new_tax": 1237600
+   }
+  },
+  {
+   "fy": "2024-25",
+   "calculator": "Basic",
+   "taxable_income": 5025000,
+   "age": 30,
+   "official": {
+    "old_tax": 1391000,
+    "new_tax": 1263600
+   }
+  },
+  {
+   "fy": "2024-25",
+   "calculator": "Basic",
+   "taxable_income": 5400000,
+   "age": 30,
+   "official": {
+    "old_tax": 1638780,
+    "new_tax": 1498640
+   }
+  },
+  {
+   "fy": "2024-25",
+   "calculator": "Basic",
+   "taxable_income": 10000000,
+   "age": 30,
+   "official": {
+    "old_tax": 3217500,
+    "new_tax": 3077360
+   }
+  },
+  {
+   "fy": "2024-25",
+   "calculator": "Basic",
+   "taxable_income": 10150000,
+   "age": 30,
+   "official": {
+    "old_tax": 3417570,
+    "new_tax": 3271060
+   }
+  },
+  {
+   "fy": "2024-25",
+   "calculator": "Basic",
+   "taxable_income": 20000000,
+   "age": 30,
+   "official": {
+    "old_tax": 6951750,
+    "new_tax": 6805240
+   }
+  },
+  {
+   "fy": "2024-25",
+   "calculator": "Basic",
+   "taxable_income": 20400000,
+   "age": 30,
+   "official": {
+    "old_tax": 7712250,
+    "new_tax": 7553000
+   }
+  },
+  {
+   "fy": "2024-25",
+   "calculator": "Basic",
+   "taxable_income": 50000000,
+   "age": 30,
+   "official": {
+    "old_tax": 19256250,
+    "new_tax": 19097000
+   }
+  },
+  {
+   "fy": "2024-25",
+   "calculator": "Basic",
+   "taxable_income": 50150000,
+   "age": 30,
+   "official": {
+    "old_tax": 21168966,
+    "new_tax": 19155500
+   }
+  },
+  {
+   "fy": "2024-25",
+   "calculator": "Basic",
+   "taxable_income": 60000000,
+   "age": 30,
+   "official": {
+    "old_tax": 25379250,
+    "new_tax": 22997000
+   }
+  },
+  {
+   "fy": "2024-25",
+   "calculator": "Basic",
+   "taxable_income": 300000,
+   "age": 65,
+   "official": {
+    "old_tax": 0,
+    "new_tax": 0
+   }
+  },
+  {
+   "fy": "2024-25",
+   "calculator": "Basic",
+   "taxable_income": 300010,
+   "age": 65,
+   "official": {
+    "old_tax": 0,
+    "new_tax": 0
+   }
+  },
+  {
+   "fy": "2024-25",
+   "calculator": "Basic",
+   "taxable_income": 500000,
+   "age": 65,
+   "official": {
+    "old_tax": 0,
+    "new_tax": 0
+   }
+  },
+  {
+   "fy": "2024-25",
+   "calculator": "Basic",
+   "taxable_income": 500010,
+   "age": 65,
+   "official": {
+    "old_tax": 10402,
+    "new_tax": 0
+   }
+  },
+  {
+   "fy": "2024-25",
+   "calculator": "Basic",
+   "taxable_income": 1000010,
+   "age": 65,
+   "official": {
+    "old_tax": 114403,
+    "new_tax": 52001
+   }
+  },
+  {
+   "fy": "2024-25",
+   "calculator": "Basic",
+   "taxable_income": 5150000,
+   "age": 65,
+   "official": {
+    "old_tax": 1518400,
+    "new_tax": 1393600
+   }
+  },
+  {
+   "fy": "2024-25",
+   "calculator": "Basic",
+   "taxable_income": 20400000,
+   "age": 65,
+   "official": {
+    "old_tax": 7709000,
+    "new_tax": 7553000
+   }
+  },
+  {
+   "fy": "2024-25",
+   "calculator": "Basic",
+   "taxable_income": 500000,
+   "age": 85,
+   "official": {
+    "old_tax": 0,
+    "new_tax": 0
+   }
+  },
+  {
+   "fy": "2024-25",
+   "calculator": "Basic",
+   "taxable_income": 500010,
+   "age": 85,
+   "official": {
+    "old_tax": 2,
+    "new_tax": 0
+   }
+  },
+  {
+   "fy": "2024-25",
+   "calculator": "Basic",
+   "taxable_income": 1000000,
+   "age": 85,
+   "official": {
+    "old_tax": 104000,
+    "new_tax": 52000
+   }
+  },
+  {
+   "fy": "2024-25",
+   "calculator": "Basic",
+   "taxable_income": 1000010,
+   "age": 85,
+   "official": {
+    "old_tax": 104003,
+    "new_tax": 52001
+   }
+  },
+  {
+   "fy": "2024-25",
+   "calculator": "Basic",
+   "taxable_income": 875440,
+   "age": 85,
+   "official": {
+    "old_tax": 78091,
+    "new_tax": 39045
+   }
+  },
+  {
+   "fy": "2024-25",
+   "calculator": "Basic",
+   "taxable_income": 10400000,
+   "age": 85,
+   "official": {
+    "old_tax": 3492320,
+    "new_tax": 3360760
+   }
+  },
+  {
+   "fy": "2024-25",
+   "calculator": "Basic",
+   "taxable_income": 50150000,
+   "age": 85,
+   "official": {
+    "old_tax": 21151156,
+    "new_tax": 19155500
+   }
+  },
+  {
+   "fy": "2025-26",
+   "calculator": "Basic",
+   "taxable_income": 400000,
+   "age": 30,
+   "official": {
+    "old_tax": 0,
+    "new_tax": 0
+   }
+  },
+  {
+   "fy": "2025-26",
+   "calculator": "Basic",
+   "taxable_income": 400010,
+   "age": 30,
+   "official": {
+    "old_tax": 0,
+    "new_tax": 0
+   }
+  },
+  {
+   "fy": "2025-26",
+   "calculator": "Basic",
+   "taxable_income": 800000,
+   "age": 30,
+   "official": {
+    "old_tax": 75400,
+    "new_tax": 0
+   }
+  },
+  {
+   "fy": "2025-26",
+   "calculator": "Basic",
+   "taxable_income": 800010,
+   "age": 30,
+   "official": {
+    "old_tax": 75402,
+    "new_tax": 0
+   }
+  },
+  {
+   "fy": "2025-26",
+   "calculator": "Basic",
+   "taxable_income": 1200000,
+   "age": 30,
+   "official": {
+    "old_tax": 179400,
+    "new_tax": 0
+   }
+  },
+  {
+   "fy": "2025-26",
+   "calculator": "Basic",
+   "taxable_income": 1200010,
+   "age": 30,
+   "official": {
+    "old_tax": 179403,
+    "new_tax": 62401
+   }
+  },
+  {
+   "fy": "2025-26",
+   "calculator": "Basic",
+   "taxable_income": 1270590,
+   "age": 30,
+   "official": {
+    "old_tax": 201424,
+    "new_tax": 73411
+   }
+  },
+  {
+   "fy": "2025-26",
+   "calculator": "Basic",
+   "taxable_income": 1300000,
+   "age": 30,
+   "official": {
+    "old_tax": 210600,
+    "new_tax": 78000
+   }
+  },
+  {
+   "fy": "2025-26",
+   "calculator": "Basic",
+   "taxable_income": 1600000,
+   "age": 30,
+   "official": {
+    "old_tax": 304200,
+    "new_tax": 124800
+   }
+  },
+  {
+   "fy": "2025-26",
+   "calculator": "Basic",
+   "taxable_income": 1600010,
+   "age": 30,
+   "official": {
+    "old_tax": 304203,
+    "new_tax": 124802
+   }
+  },
+  {
+   "fy": "2025-26",
+   "calculator": "Basic",
+   "taxable_income": 2000000,
+   "age": 30,
+   "official": {
+    "old_tax": 429000,
+    "new_tax": 208000
+   }
+  },
+  {
+   "fy": "2025-26",
+   "calculator": "Basic",
+   "taxable_income": 2000010,
+   "age": 30,
+   "official": {
+    "old_tax": 429003,
+    "new_tax": 208002
+   }
+  },
+  {
+   "fy": "2025-26",
+   "calculator": "Basic",
+   "taxable_income": 2400000,
+   "age": 30,
+   "official": {
+    "old_tax": 553800,
+    "new_tax": 312000
+   }
+  },
+  {
+   "fy": "2025-26",
+   "calculator": "Basic",
+   "taxable_income": 2400010,
+   "age": 30,
+   "official": {
+    "old_tax": 553803,
+    "new_tax": 312003
+   }
+  },
+  {
+   "fy": "2025-26",
+   "calculator": "Basic",
+   "taxable_income": 3000000,
+   "age": 30,
+   "official": {
+    "old_tax": 741000,
+    "new_tax": 499200
+   }
+  },
+  {
+   "fy": "2025-26",
+   "calculator": "Basic",
+   "taxable_income": 5000000,
+   "age": 30,
+   "official": {
+    "old_tax": 1365000,
+    "new_tax": 1123200
+   }
+  },
+  {
+   "fy": "2025-26",
+   "calculator": "Basic",
+   "taxable_income": 5150000,
+   "age": 30,
+   "official": {
+    "old_tax": 1521000,
+    "new_tax": 1279200
+   }
+  },
+  {
+   "fy": "2025-26",
+   "calculator": "Basic",
+   "taxable_income": 10150000,
+   "age": 30,
+   "official": {
+    "old_tax": 3417570,
+    "new_tax": 3139500
+   }
+  },
+  {
+   "fy": "2025-26",
+   "calculator": "Basic",
+   "taxable_income": 20400000,
+   "age": 30,
+   "official": {
+    "old_tax": 7712250,
+    "new_tax": 7410000
+   }
+  },
+  {
+   "fy": "2025-26",
+   "calculator": "Basic",
+   "taxable_income": 50150000,
+   "age": 30,
+   "official": {
+    "old_tax": 21168966,
+    "new_tax": 19012500
+   }
+  },
+  {
+   "fy": "2025-26",
+   "calculator": "Basic",
+   "taxable_income": 500010,
+   "age": 65,
+   "official": {
+    "old_tax": 10402,
+    "new_tax": 0
+   }
+  },
+  {
+   "fy": "2025-26",
+   "calculator": "Basic",
+   "taxable_income": 1000010,
+   "age": 65,
+   "official": {
+    "old_tax": 114403,
+    "new_tax": 0
+   }
+  },
+  {
+   "fy": "2025-26",
+   "calculator": "Basic",
+   "taxable_income": 500010,
+   "age": 85,
+   "official": {
+    "old_tax": 2,
+    "new_tax": 0
+   }
+  },
+  {
+   "fy": "2025-26",
+   "calculator": "Basic",
+   "taxable_income": 1000010,
+   "age": 85,
+   "official": {
+    "old_tax": 104003,
+    "new_tax": 0
+   }
+  }
+ ],
+ "advanced_checks": [
+  {
+   "fy": "2025-26",
+   "calculator": "Advanced",
+   "regime": "new",
+   "input": {
+    "gross_salary": 1275000,
+    "age": 30,
+    "home_loan_interest": 0,
+    "sec80c": 0,
+    "sec80ccd1b": 0,
+    "sec80d_self": 0,
+    "sec80d_parents": 0,
+    "parents_senior": false
+   },
+   "official": {
+    "total_income": 1200000,
+    "total_tax": 0
+   }
+  },
+  {
+   "fy": "2025-26",
+   "calculator": "Advanced",
+   "regime": "new",
+   "input": {
+    "gross_salary": 1275010,
+    "age": 30,
+    "home_loan_interest": 0,
+    "sec80c": 0,
+    "sec80ccd1b": 0,
+    "sec80d_self": 0,
+    "sec80d_parents": 0,
+    "parents_senior": false
+   },
+   "official": {
+    "total_income": 1200010,
+    "total_tax": 10
+   }
+  },
+  {
+   "fy": "2025-26",
+   "calculator": "Advanced",
+   "regime": "new",
+   "input": {
+    "gross_salary": 1285000,
+    "age": 30,
+    "home_loan_interest": 0,
+    "sec80c": 0,
+    "sec80ccd1b": 0,
+    "sec80d_self": 0,
+    "sec80d_parents": 0,
+    "parents_senior": false
+   },
+   "official": {
+    "total_income": 1210000,
+    "total_tax": 10400
+   }
+  },
+  {
+   "fy": "2025-26",
+   "calculator": "Advanced",
+   "regime": "new",
+   "input": {
+    "gross_salary": 1345590,
+    "age": 30,
+    "home_loan_interest": 0,
+    "sec80c": 0,
+    "sec80ccd1b": 0,
+    "sec80d_self": 0,
+    "sec80d_parents": 0,
+    "parents_senior": false
+   },
+   "official": {
+    "total_income": 1270590,
+    "total_tax": 73411
+   }
+  },
+  {
+   "fy": "2025-26",
+   "calculator": "Advanced",
+   "regime": "new",
+   "input": {
+    "gross_salary": 1350000,
+    "age": 30,
+    "home_loan_interest": 0,
+    "sec80c": 0,
+    "sec80ccd1b": 0,
+    "sec80d_self": 0,
+    "sec80d_parents": 0,
+    "parents_senior": false
+   },
+   "official": {
+    "total_income": 1275000,
+    "total_tax": 74100
+   }
+  },
+  {
+   "fy": "2025-26",
+   "calculator": "Advanced",
+   "regime": "new",
+   "input": {
+    "gross_salary": 5225000,
+    "age": 30,
+    "home_loan_interest": 0,
+    "sec80c": 0,
+    "sec80ccd1b": 0,
+    "sec80d_self": 0,
+    "sec80d_parents": 0,
+    "parents_senior": false
+   },
+   "official": {
+    "total_income": 5150000,
+    "total_tax": 1279200
+   }
+  },
+  {
+   "fy": "2025-26",
+   "calculator": "Advanced",
+   "regime": "new",
+   "input": {
+    "gross_salary": 10225000,
+    "age": 30,
+    "home_loan_interest": 0,
+    "sec80c": 0,
+    "sec80ccd1b": 0,
+    "sec80d_self": 0,
+    "sec80d_parents": 0,
+    "parents_senior": false
+   },
+   "official": {
+    "total_income": 10150000,
+    "total_tax": 3107520
+   }
+  },
+  {
+   "fy": "2025-26",
+   "calculator": "Advanced",
+   "regime": "new",
+   "input": {
+    "gross_salary": 20475000,
+    "age": 30,
+    "home_loan_interest": 0,
+    "sec80c": 0,
+    "sec80ccd1b": 0,
+    "sec80d_self": 0,
+    "sec80d_parents": 0,
+    "parents_senior": false
+   },
+   "official": {
+    "total_income": 20400000,
+    "total_tax": 7089680
+   }
+  },
+  {
+   "fy": "2025-26",
+   "calculator": "Advanced",
+   "regime": "new",
+   "input": {
+    "gross_salary": 50225000,
+    "age": 30,
+    "home_loan_interest": 0,
+    "sec80c": 0,
+    "sec80ccd1b": 0,
+    "sec80d_self": 0,
+    "sec80d_parents": 0,
+    "parents_senior": false
+   },
+   "official": {
+    "total_income": 50150000,
+    "total_tax": 19012500
+   }
+  },
+  {
+   "fy": "2025-26",
+   "calculator": "Advanced",
+   "regime": "old",
+   "input": {
+    "gross_salary": 550000,
+    "age": 30,
+    "home_loan_interest": 0,
+    "sec80c": 0,
+    "sec80ccd1b": 0,
+    "sec80d_self": 0,
+    "sec80d_parents": 0,
+    "parents_senior": false
+   },
+   "official": {
+    "total_income": 500000,
+    "total_tax": 0
+   }
+  },
+  {
+   "fy": "2025-26",
+   "calculator": "Advanced",
+   "regime": "old",
+   "input": {
+    "gross_salary": 550010,
+    "age": 30,
+    "home_loan_interest": 0,
+    "sec80c": 0,
+    "sec80ccd1b": 0,
+    "sec80d_self": 0,
+    "sec80d_parents": 0,
+    "parents_senior": false
+   },
+   "official": {
+    "total_income": 500010,
+    "total_tax": 13002
+   }
+  },
+  {
+   "fy": "2025-26",
+   "calculator": "Advanced",
+   "regime": "old",
+   "input": {
+    "gross_salary": 5200000,
+    "age": 30,
+    "home_loan_interest": 0,
+    "sec80c": 0,
+    "sec80ccd1b": 0,
+    "sec80d_self": 0,
+    "sec80d_parents": 0,
+    "parents_senior": false
+   },
+   "official": {
+    "total_income": 5150000,
+    "total_tax": 1521000
+   }
+  },
+  {
+   "fy": "2025-26",
+   "calculator": "Advanced",
+   "regime": "old",
+   "input": {
+    "gross_salary": 10200000,
+    "age": 30,
+    "home_loan_interest": 0,
+    "sec80c": 0,
+    "sec80ccd1b": 0,
+    "sec80d_self": 0,
+    "sec80d_parents": 0,
+    "parents_senior": false
+   },
+   "official": {
+    "total_income": 10150000,
+    "total_tax": 3373500
+   }
+  },
+  {
+   "fy": "2025-26",
+   "calculator": "Advanced",
+   "regime": "old",
+   "input": {
+    "gross_salary": 20450000,
+    "age": 30,
+    "home_loan_interest": 0,
+    "sec80c": 0,
+    "sec80ccd1b": 0,
+    "sec80d_self": 0,
+    "sec80d_parents": 0,
+    "parents_senior": false
+   },
+   "official": {
+    "total_income": 20400000,
+    "total_tax": 7367750
+   }
+  },
+  {
+   "fy": "2025-26",
+   "calculator": "Advanced",
+   "regime": "old",
+   "input": {
+    "gross_salary": 50200000,
+    "age": 30,
+    "home_loan_interest": 0,
+    "sec80c": 0,
+    "sec80ccd1b": 0,
+    "sec80d_self": 0,
+    "sec80d_parents": 0,
+    "parents_senior": false
+   },
+   "official": {
+    "total_income": 50150000,
+    "total_tax": 19412250
+   }
+  },
+  {
+   "fy": "2025-26",
+   "calculator": "Advanced",
+   "regime": "old",
+   "input": {
+    "gross_salary": 10200000,
+    "age": 65,
+    "home_loan_interest": 0,
+    "sec80c": 0,
+    "sec80ccd1b": 0,
+    "sec80d_self": 0,
+    "sec80d_parents": 0,
+    "parents_senior": true
+   },
+   "official": {
+    "total_income": 10150000,
+    "total_tax": 3370640
+   }
+  },
+  {
+   "fy": "2025-26",
+   "calculator": "Advanced",
+   "regime": "old",
+   "input": {
+    "gross_salary": 50200000,
+    "age": 85,
+    "home_loan_interest": 0,
+    "sec80c": 0,
+    "sec80ccd1b": 0,
+    "sec80d_self": 0,
+    "sec80d_parents": 0,
+    "parents_senior": true
+   },
+   "official": {
+    "total_income": 50150000,
+    "total_tax": 19396000
+   }
+  },
+  {
+   "fy": "2025-26",
+   "calculator": "Advanced",
+   "regime": "old",
+   "input": {
+    "gross_salary": 40000,
+    "age": 30,
+    "home_loan_interest": 0,
+    "sec80c": 0,
+    "sec80ccd1b": 0,
+    "sec80d_self": 0,
+    "sec80d_parents": 0,
+    "parents_senior": false
+   },
+   "official": {
+    "total_income": 0,
+    "total_tax": 0
+   }
+  },
+  {
+   "fy": "2025-26",
+   "calculator": "Advanced",
+   "regime": "old",
+   "input": {
+    "gross_salary": 1200000,
+    "age": 30,
+    "home_loan_interest": 200000,
+    "sec80c": 150000,
+    "sec80ccd1b": 50000,
+    "sec80d_self": 25000,
+    "sec80d_parents": 50000,
+    "parents_senior": true
+   },
+   "official": {
+    "total_income": 675000,
+    "total_tax": 49400
+   }
+  },
+  {
+   "fy": "2025-26",
+   "calculator": "Advanced",
+   "regime": "old",
+   "input": {
+    "gross_salary": 1500000,
+    "age": 30,
+    "home_loan_interest": 0,
+    "sec80c": 150000,
+    "sec80ccd1b": 0,
+    "sec80d_self": 25000,
+    "sec80d_parents": 0,
+    "parents_senior": false
+   },
+   "official": {
+    "total_income": 1275000,
+    "total_tax": 202800
+   }
+  },
+  {
+   "fy": "2025-26",
+   "calculator": "Advanced",
+   "regime": "old",
+   "input": {
+    "gross_salary": 700000,
+    "age": 30,
+    "home_loan_interest": 0,
+    "sec80c": 150000,
+    "sec80ccd1b": 0,
+    "sec80d_self": 0,
+    "sec80d_parents": 0,
+    "parents_senior": false
+   },
+   "official": {
+    "total_income": 500000,
+    "total_tax": 0
+   }
+  },
+  {
+   "fy": "2025-26",
+   "calculator": "Advanced",
+   "regime": "old",
+   "input": {
+    "gross_salary": 710000,
+    "age": 30,
+    "home_loan_interest": 0,
+    "sec80c": 150000,
+    "sec80ccd1b": 0,
+    "sec80d_self": 0,
+    "sec80d_parents": 0,
+    "parents_senior": false
+   },
+   "official": {
+    "total_income": 510000,
+    "total_tax": 15080
+   }
+  },
+  {
+   "fy": "2025-26",
+   "calculator": "Advanced",
+   "regime": "old",
+   "input": {
+    "gross_salary": 300000,
+    "age": 30,
+    "home_loan_interest": 200000,
+    "sec80c": 150000,
+    "sec80ccd1b": 0,
+    "sec80d_self": 0,
+    "sec80d_parents": 0,
+    "parents_senior": false
+   },
+   "official": {
+    "total_income": 0,
+    "total_tax": 0
+   }
+  },
+  {
+   "fy": "2025-26",
+   "calculator": "Advanced",
+   "regime": "old",
+   "input": {
+    "gross_salary": 1000000,
+    "age": 65,
+    "home_loan_interest": 0,
+    "sec80c": 0,
+    "sec80ccd1b": 0,
+    "sec80d_self": 50000,
+    "sec80d_parents": 50000,
+    "parents_senior": true
+   },
+   "official": {
+    "total_income": 850000,
+    "total_tax": 83200
+   }
+  },
+  {
+   "fy": "2025-26",
+   "calculator": "Advanced",
+   "regime": "old",
+   "input": {
+    "gross_salary": 2600000,
+    "age": 30,
+    "home_loan_interest": 200000,
+    "sec80c": 150000,
+    "sec80ccd1b": 50000,
+    "sec80d_self": 25000,
+    "sec80d_parents": 25000,
+    "parents_senior": false
+   },
+   "official": {
+    "total_income": 2100000,
+    "total_tax": 460200
+   }
+  },
+  {
+   "fy": "2025-26",
+   "calculator": "Advanced",
+   "regime": "old",
+   "input": {
+    "gross_salary": 1100000,
+    "age": 85,
+    "home_loan_interest": 150000,
+    "sec80c": 150000,
+    "sec80ccd1b": 0,
+    "sec80d_self": 0,
+    "sec80d_parents": 0,
+    "parents_senior": true
+   },
+   "official": {
+    "total_income": 750000,
+    "total_tax": 52000
+   }
+  },
+  {
+   "fy": "2024-25",
+   "calculator": "Advanced",
+   "regime": "new",
+   "input": {
+    "gross_salary": 775000,
+    "age": 30,
+    "home_loan_interest": 0,
+    "sec80c": 0,
+    "sec80ccd1b": 0,
+    "sec80d_self": 0,
+    "sec80d_parents": 0,
+    "parents_senior": false
+   },
+   "official": {
+    "total_income": 700000,
+    "total_tax": 0
+   }
+  },
+  {
+   "fy": "2024-25",
+   "calculator": "Advanced",
+   "regime": "new",
+   "input": {
+    "gross_salary": 775010,
+    "age": 30,
+    "home_loan_interest": 0,
+    "sec80c": 0,
+    "sec80ccd1b": 0,
+    "sec80d_self": 0,
+    "sec80d_parents": 0,
+    "parents_senior": false
+   },
+   "official": {
+    "total_income": 700010,
+    "total_tax": 10
+   }
+  },
+  {
+   "fy": "2024-25",
+   "calculator": "Advanced",
+   "regime": "new",
+   "input": {
+    "gross_salary": 780000,
+    "age": 30,
+    "home_loan_interest": 0,
+    "sec80c": 0,
+    "sec80ccd1b": 0,
+    "sec80d_self": 0,
+    "sec80d_parents": 0,
+    "parents_senior": false
+   },
+   "official": {
+    "total_income": 705000,
+    "total_tax": 5200
+   }
+  },
+  {
+   "fy": "2024-25",
+   "calculator": "Advanced",
+   "regime": "new",
+   "input": {
+    "gross_salary": 797220,
+    "age": 30,
+    "home_loan_interest": 0,
+    "sec80c": 0,
+    "sec80ccd1b": 0,
+    "sec80d_self": 0,
+    "sec80d_parents": 0,
+    "parents_senior": false
+   },
+   "official": {
+    "total_income": 722220,
+    "total_tax": 23108
+   }
+  },
+  {
+   "fy": "2024-25",
+   "calculator": "Advanced",
+   "regime": "new",
+   "input": {
+    "gross_salary": 800000,
+    "age": 30,
+    "home_loan_interest": 0,
+    "sec80c": 0,
+    "sec80ccd1b": 0,
+    "sec80d_self": 0,
+    "sec80d_parents": 0,
+    "parents_senior": false
+   },
+   "official": {
+    "total_income": 725000,
+    "total_tax": 23400
+   }
+  },
+  {
+   "fy": "2024-25",
+   "calculator": "Advanced",
+   "regime": "new",
+   "input": {
+    "gross_salary": 5225000,
+    "age": 30,
+    "home_loan_interest": 0,
+    "sec80c": 0,
+    "sec80ccd1b": 0,
+    "sec80d_self": 0,
+    "sec80d_parents": 0,
+    "parents_senior": false
+   },
+   "official": {
+    "total_income": 5150000,
+    "total_tax": 1393600
+   }
+  },
+  {
+   "fy": "2024-25",
+   "calculator": "Advanced",
+   "regime": "new",
+   "input": {
+    "gross_salary": 10225000,
+    "age": 30,
+    "home_loan_interest": 0,
+    "sec80c": 0,
+    "sec80ccd1b": 0,
+    "sec80d_self": 0,
+    "sec80d_parents": 0,
+    "parents_senior": false
+   },
+   "official": {
+    "total_income": 10150000,
+    "total_tax": 3233360
+   }
+  },
+  {
+   "fy": "2024-25",
+   "calculator": "Advanced",
+   "regime": "new",
+   "input": {
+    "gross_salary": 20475000,
+    "age": 30,
+    "home_loan_interest": 0,
+    "sec80c": 0,
+    "sec80ccd1b": 0,
+    "sec80d_self": 0,
+    "sec80d_parents": 0,
+    "parents_senior": false
+   },
+   "official": {
+    "total_income": 20400000,
+    "total_tax": 7221240
+   }
+  },
+  {
+   "fy": "2024-25",
+   "calculator": "Advanced",
+   "regime": "new",
+   "input": {
+    "gross_salary": 50225000,
+    "age": 30,
+    "home_loan_interest": 0,
+    "sec80c": 0,
+    "sec80ccd1b": 0,
+    "sec80d_self": 0,
+    "sec80d_parents": 0,
+    "parents_senior": false
+   },
+   "official": {
+    "total_income": 50150000,
+    "total_tax": 19155500
+   }
+  },
+  {
+   "fy": "2024-25",
+   "calculator": "Advanced",
+   "regime": "old",
+   "input": {
+    "gross_salary": 5200000,
+    "age": 30,
+    "home_loan_interest": 0,
+    "sec80c": 0,
+    "sec80ccd1b": 0,
+    "sec80d_self": 0,
+    "sec80d_parents": 0,
+    "parents_senior": false
+   },
+   "official": {
+    "total_income": 5150000,
+    "total_tax": 1521000
+   }
+  },
+  {
+   "fy": "2024-25",
+   "calculator": "Advanced",
+   "regime": "old",
+   "input": {
+    "gross_salary": 10200000,
+    "age": 30,
+    "home_loan_interest": 0,
+    "sec80c": 0,
+    "sec80ccd1b": 0,
+    "sec80d_self": 0,
+    "sec80d_parents": 0,
+    "parents_senior": false
+   },
+   "official": {
+    "total_income": 10150000,
+    "total_tax": 3373500
+   }
+  },
+  {
+   "fy": "2024-25",
+   "calculator": "Advanced",
+   "regime": "old",
+   "input": {
+    "gross_salary": 20450000,
+    "age": 30,
+    "home_loan_interest": 0,
+    "sec80c": 0,
+    "sec80ccd1b": 0,
+    "sec80d_self": 0,
+    "sec80d_parents": 0,
+    "parents_senior": false
+   },
+   "official": {
+    "total_income": 20400000,
+    "total_tax": 7367750
+   }
+  },
+  {
+   "fy": "2024-25",
+   "calculator": "Advanced",
+   "regime": "old",
+   "input": {
+    "gross_salary": 50200000,
+    "age": 30,
+    "home_loan_interest": 0,
+    "sec80c": 0,
+    "sec80ccd1b": 0,
+    "sec80d_self": 0,
+    "sec80d_parents": 0,
+    "parents_senior": false
+   },
+   "official": {
+    "total_income": 50150000,
+    "total_tax": 19412250
+   }
+  },
+  {
+   "fy": "2024-25",
+   "calculator": "Advanced",
+   "regime": "old",
+   "input": {
+    "gross_salary": 10200000,
+    "age": 65,
+    "home_loan_interest": 0,
+    "sec80c": 0,
+    "sec80ccd1b": 0,
+    "sec80d_self": 0,
+    "sec80d_parents": 0,
+    "parents_senior": true
+   },
+   "official": {
+    "total_income": 10150000,
+    "total_tax": 3370640
+   }
+  },
+  {
+   "fy": "2024-25",
+   "calculator": "Advanced",
+   "regime": "old",
+   "input": {
+    "gross_salary": 50200000,
+    "age": 85,
+    "home_loan_interest": 0,
+    "sec80c": 0,
+    "sec80ccd1b": 0,
+    "sec80d_self": 0,
+    "sec80d_parents": 0,
+    "parents_senior": true
+   },
+   "official": {
+    "total_income": 50150000,
+    "total_tax": 19396000
+   }
+  },
+  {
+   "fy": "2024-25",
+   "calculator": "Advanced",
+   "regime": "old",
+   "input": {
+    "gross_salary": 40000,
+    "age": 30,
+    "home_loan_interest": 0,
+    "sec80c": 0,
+    "sec80ccd1b": 0,
+    "sec80d_self": 0,
+    "sec80d_parents": 0,
+    "parents_senior": false
+   },
+   "official": {
+    "total_income": 0,
+    "total_tax": 0
+   }
+  },
+  {
+   "fy": "2024-25",
+   "calculator": "Advanced",
+   "regime": "old",
+   "input": {
+    "gross_salary": 1200000,
+    "age": 30,
+    "home_loan_interest": 200000,
+    "sec80c": 150000,
+    "sec80ccd1b": 50000,
+    "sec80d_self": 25000,
+    "sec80d_parents": 50000,
+    "parents_senior": true
+   },
+   "official": {
+    "total_income": 675000,
+    "total_tax": 49400
+   }
+  },
+  {
+   "fy": "2024-25",
+   "calculator": "Advanced",
+   "regime": "old",
+   "input": {
+    "gross_salary": 1500000,
+    "age": 30,
+    "home_loan_interest": 0,
+    "sec80c": 150000,
+    "sec80ccd1b": 0,
+    "sec80d_self": 25000,
+    "sec80d_parents": 0,
+    "parents_senior": false
+   },
+   "official": {
+    "total_income": 1275000,
+    "total_tax": 202800
+   }
+  },
+  {
+   "fy": "2024-25",
+   "calculator": "Advanced",
+   "regime": "old",
+   "input": {
+    "gross_salary": 700000,
+    "age": 30,
+    "home_loan_interest": 0,
+    "sec80c": 150000,
+    "sec80ccd1b": 0,
+    "sec80d_self": 0,
+    "sec80d_parents": 0,
+    "parents_senior": false
+   },
+   "official": {
+    "total_income": 500000,
+    "total_tax": 0
+   }
+  },
+  {
+   "fy": "2024-25",
+   "calculator": "Advanced",
+   "regime": "old",
+   "input": {
+    "gross_salary": 710000,
+    "age": 30,
+    "home_loan_interest": 0,
+    "sec80c": 150000,
+    "sec80ccd1b": 0,
+    "sec80d_self": 0,
+    "sec80d_parents": 0,
+    "parents_senior": false
+   },
+   "official": {
+    "total_income": 510000,
+    "total_tax": 15080
+   }
+  },
+  {
+   "fy": "2024-25",
+   "calculator": "Advanced",
+   "regime": "old",
+   "input": {
+    "gross_salary": 300000,
+    "age": 30,
+    "home_loan_interest": 200000,
+    "sec80c": 150000,
+    "sec80ccd1b": 0,
+    "sec80d_self": 0,
+    "sec80d_parents": 0,
+    "parents_senior": false
+   },
+   "official": {
+    "total_income": 0,
+    "total_tax": 0
+   }
+  },
+  {
+   "fy": "2024-25",
+   "calculator": "Advanced",
+   "regime": "old",
+   "input": {
+    "gross_salary": 1000000,
+    "age": 65,
+    "home_loan_interest": 0,
+    "sec80c": 0,
+    "sec80ccd1b": 0,
+    "sec80d_self": 50000,
+    "sec80d_parents": 50000,
+    "parents_senior": true
+   },
+   "official": {
+    "total_income": 850000,
+    "total_tax": 83200
+   }
+  },
+  {
+   "fy": "2024-25",
+   "calculator": "Advanced",
+   "regime": "old",
+   "input": {
+    "gross_salary": 2600000,
+    "age": 30,
+    "home_loan_interest": 200000,
+    "sec80c": 150000,
+    "sec80ccd1b": 50000,
+    "sec80d_self": 25000,
+    "sec80d_parents": 25000,
+    "parents_senior": false
+   },
+   "official": {
+    "total_income": 2100000,
+    "total_tax": 460200
+   }
+  },
+  {
+   "fy": "2024-25",
+   "calculator": "Advanced",
+   "regime": "old",
+   "input": {
+    "gross_salary": 1100000,
+    "age": 85,
+    "home_loan_interest": 150000,
+    "sec80c": 150000,
+    "sec80ccd1b": 0,
+    "sec80d_self": 0,
+    "sec80d_parents": 0,
+    "parents_senior": true
+   },
+   "official": {
+    "total_income": 750000,
+    "total_tax": 52000
+   }
+  }
+ ]
+}

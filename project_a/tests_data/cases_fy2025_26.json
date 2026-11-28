@@ -298,7 +298,7 @@
   "expected": {
    "old": {
     "total_income": 824990,
-    "total_tax": 80598,
+    "total_tax": 80597,
     "tax_payable": 80600
    },
    "new": {
@@ -571,7 +571,7 @@
   "expected": {
    "old": {
     "total_income": 1224990,
-    "total_tax": 187197,
+    "total_tax": 187196,
     "tax_payable": 187200
    },
    "new": {
@@ -844,7 +844,7 @@
   "expected": {
    "old": {
     "total_income": 1295580,
-    "total_tax": 209221,
+    "total_tax": 209220,
     "tax_payable": 209220
    },
    "new": {
@@ -888,7 +888,7 @@
    },
    "new": {
     "total_income": 1270590,
-    "total_tax": 73412,
+    "total_tax": 73411,
     "tax_payable": 73410
    },
    "recommended": "new",
@@ -927,7 +927,7 @@
    },
    "new": {
     "total_income": 1270590,
-    "total_tax": 73412,
+    "total_tax": 73411,
     "tax_payable": 73410
    },
    "recommended": "new",
@@ -966,7 +966,7 @@
    },
    "new": {
     "total_income": 1270590,
-    "total_tax": 73412,
+    "total_tax": 73411,
     "tax_payable": 73410
    },
    "recommended": "new",
@@ -1005,7 +1005,7 @@
    },
    "new": {
     "total_income": 1270600,
-    "total_tax": 73414,
+    "total_tax": 73413,
     "tax_payable": 73410
    },
    "recommended": "new",
@@ -1044,7 +1044,7 @@
    },
    "new": {
     "total_income": 1270600,
-    "total_tax": 73414,
+    "total_tax": 73413,
     "tax_payable": 73410
    },
    "recommended": "new",
@@ -1083,7 +1083,7 @@
    },
    "new": {
     "total_income": 1271590,
-    "total_tax": 73568,
+    "total_tax": 73567,
     "tax_payable": 73570
    },
    "recommended": "new",
@@ -1117,12 +1117,12 @@
   "expected": {
    "old": {
     "total_income": 1624990,
-    "total_tax": 311997,
+    "total_tax": 311996,
     "tax_payable": 312000
    },
    "new": {
     "total_income": 1599990,
-    "total_tax": 124798,
+    "total_tax": 124797,
     "tax_payable": 124800
    },
    "recommended": "new",
@@ -1390,12 +1390,12 @@
   "expected": {
    "old": {
     "total_income": 2024990,
-    "total_tax": 436797,
+    "total_tax": 436796,
     "tax_payable": 436800
    },
    "new": {
     "total_income": 1999990,
-    "total_tax": 207998,
+    "total_tax": 207997,
     "tax_payable": 208000
    },
    "recommended": "new",
@@ -1551,7 +1551,7 @@
    },
    "new": {
     "total_income": 2000010,
-    "total_tax": 208003,
+    "total_tax": 208002,
     "tax_payable": 208000
    },
    "recommended": "new",
@@ -1590,7 +1590,7 @@
    },
    "new": {
     "total_income": 2000010,
-    "total_tax": 208003,
+    "total_tax": 208002,
     "tax_payable": 208000
    },
    "recommended": "new",
@@ -1663,12 +1663,12 @@
   "expected": {
    "old": {
     "total_income": 2424990,
-    "total_tax": 561597,
+    "total_tax": 561596,
     "tax_payable": 561600
    },
    "new": {
     "total_income": 2399990,
-    "total_tax": 311997,
+    "total_tax": 311996,
     "tax_payable": 312000
    },
    "recommended": "new",
@@ -1936,12 +1936,12 @@
   "expected": {
    "old": {
     "total_income": 5024990,
-    "total_tax": 1390990,
+    "total_tax": 1390989,
     "tax_payable": 1390990
    },
    "new": {
     "total_income": 4999990,
-    "total_tax": 1123197,
+    "total_tax": 1123196,
     "tax_payable": 1123200
    },
    "recommended": "new",
@@ -2209,12 +2209,12 @@
   "expected": {
    "old": {
     "total_income": 10024990,
-    "total_tax": 3243490,
+    "total_tax": 3243489,
     "tax_payable": 3243490
    },
    "new": {
     "total_income": 9999990,
-    "total_tax": 2951517,
+    "total_tax": 2951515,
     "tax_payable": 2951520
    },
    "recommended": "new",
@@ -2482,12 +2482,12 @@
   "expected": {
    "old": {
     "total_income": 20024990,
-    "total_tax": 6977740,
+    "total_tax": 6977739,
     "tax_payable": 6977740
    },
    "new": {
     "total_income": 19999990,
-    "total_tax": 6673676,
+    "total_tax": 6673675,
     "tax_payable": 6673680
    },
    "recommended": "new",
@@ -2755,12 +2755,12 @@
   "expected": {
    "old": {
     "total_income": 50024990,
-    "total_tax": 19282240,
+    "total_tax": 19282239,
     "tax_payable": 19282240
    },
    "new": {
     "total_income": 49999990,
-    "total_tax": 18953996,
+    "total_tax": 18953995,
     "tax_payable": 18954000
    },
    "recommended": "new",
@@ -2916,7 +2916,7 @@
    },
    "new": {
     "total_income": 50000010,
-    "total_tax": 18954004,
+    "total_tax": 18954003,
     "tax_payable": 18954000
    },
    "recommended": "new",
@@ -2955,7 +2955,7 @@
    },
    "new": {
     "total_income": 50000010,
-    "total_tax": 18954004,
+    "total_tax": 18954003,
     "tax_payable": 18954000
    },
    "recommended": "new",
@@ -3269,7 +3269,7 @@
   "expected": {
    "old": {
     "total_income": 999990,
-    "total_tax": 116998,
+    "total_tax": 116997,
     "tax_payable": 117000
    },
    "new": {
@@ -3389,12 +3389,12 @@
   "expected": {
    "old": {
     "total_income": 4999990,
-    "total_tax": 1364997,
+    "total_tax": 1364996,
     "tax_payable": 1365000
    },
    "new": {
     "total_income": 4974990,
-    "total_tax": 1115397,
+    "total_tax": 1115396,
     "tax_payable": 1115400
    },
    "recommended": "new",
@@ -3509,12 +3509,12 @@
   "expected": {
    "old": {
     "total_income": 9999990,
-    "total_tax": 3217497,
+    "total_tax": 3217495,
     "tax_payable": 3217500
    },
    "new": {
     "total_income": 9974990,
-    "total_tax": 2942937,
+    "total_tax": 2942935,
     "tax_payable": 2942940
    },
    "recommended": "new",
@@ -3629,12 +3629,12 @@
   "expected": {
    "old": {
     "total_income": 19999990,
-    "total_tax": 6951746,
+    "total_tax": 6951745,
     "tax_payable": 6951750
    },
    "new": {
     "total_income": 19974990,
-    "total_tax": 6664706,
+    "total_tax": 6664705,
     "tax_payable": 6664710
    },
    "recommended": "new",
@@ -3714,7 +3714,7 @@
    },
    "new": {
     "total_income": 19975010,
-    "total_tax": 6664714,
+    "total_tax": 6664713,
     "tax_payable": 6664710
    },
    "recommended": "new",
@@ -3749,12 +3749,12 @@
   "expected": {
    "old": {
     "total_income": 49999990,
-    "total_tax": 19256246,
+    "total_tax": 19256245,
     "tax_payable": 19256250
    },
    "new": {
     "total_income": 49974990,
-    "total_tax": 18944246,
+    "total_tax": 18944245,
     "tax_payable": 18944250
    },
    "recommended": "new",
@@ -3834,7 +3834,7 @@
    },
    "new": {
     "total_income": 49975010,
-    "total_tax": 18944254,
+    "total_tax": 18944253,
     "tax_payable": 18944250
    },
    "recommended": "new",
@@ -4109,7 +4109,7 @@
   "expected": {
    "old": {
     "total_income": 999990,
-    "total_tax": 114398,
+    "total_tax": 114397,
     "tax_payable": 114400
    },
    "new": {
@@ -4229,12 +4229,12 @@
   "expected": {
    "old": {
     "total_income": 4999990,
-    "total_tax": 1362397,
+    "total_tax": 1362396,
     "tax_payable": 1362400
    },
    "new": {
     "total_income": 4974990,
-    "total_tax": 1115397,
+    "total_tax": 1115396,
     "tax_payable": 1115400
    },
    "recommended": "new",
@@ -4349,12 +4349,12 @@
   "expected": {
    "old": {
     "total_income": 9999990,
-    "total_tax": 3214637,
+    "total_tax": 3214635,
     "tax_payable": 3214640
    },
    "new": {
     "total_income": 9974990,
-    "total_tax": 2942937,
+    "total_tax": 2942935,
     "tax_payable": 2942940
    },
    "recommended": "new",
@@ -4469,12 +4469,12 @@
   "expected": {
    "old": {
     "total_income": 19999990,
-    "total_tax": 6948756,
+    "total_tax": 6948755,
     "tax_payable": 6948760
    },
    "new": {
     "total_income": 19974990,
-    "total_tax": 6664706,
+    "total_tax": 6664705,
     "tax_payable": 6664710
    },
    "recommended": "new",
@@ -4554,7 +4554,7 @@
    },
    "new": {
     "total_income": 19975010,
-    "total_tax": 6664714,
+    "total_tax": 6664713,
     "tax_payable": 6664710
    },
    "recommended": "new",
@@ -4589,12 +4589,12 @@
   "expected": {
    "old": {
     "total_income": 49999990,
-    "total_tax": 19252996,
+    "total_tax": 19252995,
     "tax_payable": 19253000
    },
    "new": {
     "total_income": 49974990,
-    "total_tax": 18944246,
+    "total_tax": 18944245,
     "tax_payable": 18944250
    },
    "recommended": "new",
@@ -4674,7 +4674,7 @@
    },
    "new": {
     "total_income": 49975010,
-    "total_tax": 18944254,
+    "total_tax": 18944253,
     "tax_payable": 18944250
    },
    "recommended": "new",
@@ -4829,7 +4829,7 @@
   "expected": {
    "old": {
     "total_income": 999990,
-    "total_tax": 103998,
+    "total_tax": 103997,
     "tax_payable": 104000
    },
    "new": {
@@ -4949,12 +4949,12 @@
   "expected": {
    "old": {
     "total_income": 4999990,
-    "total_tax": 1351997,
+    "total_tax": 1351996,
     "tax_payable": 1352000
    },
    "new": {
     "total_income": 4974990,
-    "total_tax": 1115397,
+    "total_tax": 1115396,
     "tax_payable": 1115400
    },
    "recommended": "new",
@@ -5069,12 +5069,12 @@
   "expected": {
    "old": {
     "total_income": 9999990,
-    "total_tax": 3203197,
+    "total_tax": 3203195,
     "tax_payable": 3203200
    },
    "new": {
     "total_income": 9974990,
-    "total_tax": 2942937,
+    "total_tax": 2942935,
     "tax_payable": 2942940
    },
    "recommended": "new",
@@ -5189,12 +5189,12 @@
   "expected": {
    "old": {
     "total_income": 19999990,
-    "total_tax": 6936796,
+    "total_tax": 6936795,
     "tax_payable": 6936800
    },
    "new": {
     "total_income": 19974990,
-    "total_tax": 6664706,
+    "total_tax": 6664705,
     "tax_payable": 6664710
    },
    "recommended": "new",
@@ -5274,7 +5274,7 @@
    },
    "new": {
     "total_income": 19975010,
-    "total_tax": 6664714,
+    "total_tax": 6664713,
     "tax_payable": 6664710
    },
    "recommended": "new",
@@ -5309,12 +5309,12 @@
   "expected": {
    "old": {
     "total_income": 49999990,
-    "total_tax": 19239996,
+    "total_tax": 19239995,
     "tax_payable": 19240000
    },
    "new": {
     "total_income": 49974990,
-    "total_tax": 18944246,
+    "total_tax": 18944245,
     "tax_payable": 18944250
    },
    "recommended": "new",
@@ -5394,7 +5394,7 @@
    },
    "new": {
     "total_income": 49975010,
-    "total_tax": 18944254,
+    "total_tax": 18944253,
     "tax_payable": 18944250
    },
    "recommended": "new",
@@ -8451,7 +8451,7 @@
   "expected": {
    "old": {
     "total_income": 643860,
-    "total_tax": 42923,
+    "total_tax": 42922,
     "tax_payable": 42920
    },
    "new": {
@@ -8488,12 +8488,12 @@
   "expected": {
    "old": {
     "total_income": 1037810,
-    "total_tax": 126197,
+    "total_tax": 126196,
     "tax_payable": 126200
    },
    "new": {
     "total_income": 1406970,
-    "total_tax": 94687,
+    "total_tax": 94686,
     "tax_payable": 94690
    },
    "recommended": "new",
@@ -8710,7 +8710,7 @@
   "expected": {
    "old": {
     "total_income": 10957290,
-    "total_tax": 3707226,
+    "total_tax": 3707225,
     "tax_payable": 3707230
    },
    "new": {
@@ -8895,12 +8895,12 @@
   "expected": {
    "old": {
     "total_income": 1162070,
-    "total_tax": 167566,
+    "total_tax": 167565,
     "tax_payable": 167570
    },
    "new": {
     "total_income": 1357070,
-    "total_tax": 86903,
+    "total_tax": 86902,
     "tax_payable": 86900
    },
    "recommended": "new",
@@ -9381,7 +9381,7 @@
    },
    "new": {
     "total_income": 1215020,
-    "total_tax": 15621,
+    "total_tax": 15620,
     "tax_payable": 15620
    },
    "recommended": "new",
@@ -9413,7 +9413,7 @@
   "expected": {
    "old": {
     "total_income": 925440,
-    "total_tax": 88492,
+    "total_tax": 88491,
     "tax_payable": 88490
    },
    "new": {
@@ -9524,7 +9524,7 @@
   "expected": {
    "old": {
     "total_income": 548080,
-    "total_tax": 23001,
+    "total_tax": 23000,
     "tax_payable": 23000
    },
    "new": {
@@ -9561,7 +9561,7 @@
   "expected": {
    "old": {
     "total_income": 7338000,
-    "total_tax": 2303902,
+    "total_tax": 2303901,
     "tax_payable": 2303900
    },
    "new": {

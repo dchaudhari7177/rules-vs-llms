@@ -58,6 +58,7 @@
   },
   "cess": {"rate": "0.04", "clause": "Finance (No. 2) Act 2024, Sec 2 (Health and Education Cess)"},
   "rounding": {
+    "components": {"mode": "drop_paise", "clause": "Whole-rupee computation of tax, surcharge and cess (e-Filing calculator convention; Sec 288B governs the final figure)"},
     "total_income": {"nearest": 10, "clause": "Sec 288A"},
     "tax": {"nearest": 10, "clause": "Sec 288B"}
   }

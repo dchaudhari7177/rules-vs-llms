@@ -187,22 +187,31 @@ def compute_regime(inp: TaxInput, law: dict, regime: str) -> RegimeResult:
     rebate, why = _rebate(law, regime, total_income, tax)
     if rebate:
         add(law["rebate_87a"][regime]["clause"], f"Rebate u/s 87A ({why})", -rebate, "tax")
-    after_rebate = tax - rebate
+    # Each component is carried in whole rupees, paise dropped, which is what the
+    # official e-Filing calculator does (verified against it, see official_checks.py).
+    whole = law["rounding"]["components"]
+    exact_after_rebate = tax - rebate
+    after_rebate = D(int(exact_after_rebate))
+    if after_rebate != exact_after_rebate:
+        add(whole["clause"], f"Drop paise from tax after rebate ({_fmt(exact_after_rebate)})",
+            after_rebate - exact_after_rebate, "tax")
 
     surcharge, relief, note = _surcharge(law, regime, slabs, total_income, after_rebate)
+    surcharge = D(int(surcharge))
     if surcharge:
-        add(law["surcharge"]["clause"], f"Surcharge: {note}", surcharge, "tax")
+        add(law["surcharge"]["clause"], f"Surcharge: {note} (whole rupees)", surcharge, "tax")
 
     cess_rate = D(law["cess"]["rate"])
-    cess = (after_rebate + surcharge) * cess_rate
+    cess = D(int((after_rebate + surcharge) * cess_rate))
     if cess:
-        add(law["cess"]["clause"], f"Health & education cess @ {cess_rate:.0%} of {_fmt(after_rebate + surcharge)}", cess, "tax")
+        add(law["cess"]["clause"], f"Health & education cess @ {cess_rate:.0%} of {_fmt(after_rebate + surcharge)} "
+            "(whole rupees)", cess, "tax")
 
-    exact = after_rebate + surcharge + cess
-    payable = round_half_up(exact, law["rounding"]["tax"]["nearest"])
-    if payable != exact:
-        add(law["rounding"]["tax"]["clause"], f"Round tax {_fmt(exact)} to nearest {law['rounding']['tax']['nearest']}",
-            D(payable) - exact, "rounding")
+    total = after_rebate + surcharge + cess
+    payable = round_half_up(total, law["rounding"]["tax"]["nearest"])
+    if payable != total:
+        add(law["rounding"]["tax"]["clause"], f"Round tax {_fmt(total)} to nearest {law['rounding']['tax']['nearest']}",
+            D(payable) - total, "rounding")
 
     return RegimeResult(
         regime=regime,
@@ -218,7 +227,7 @@ def compute_regime(inp: TaxInput, law: dict, regime: str) -> RegimeResult:
         rebate_87a=float(rebate),
         surcharge=float(surcharge),
         cess=float(cess),
-        total_tax=round_half_up(exact),
+        total_tax=int(total),
         tax_payable=payable,
         trace=trace,
     )
@@ -267,9 +276,8 @@ def reconcile_trace(result: RegimeResult, tolerance: float = 0.005) -> tuple[boo
     if abs(income - result.total_income) > tolerance:
         return False, f"income lines sum to {income}, total income is {result.total_income}"
     tax = sum(t.amount for t in result.trace if t.kind == "tax")
-    exact = result.tax_on_income - result.rebate_87a + result.surcharge + result.cess
-    if abs(tax - exact) > tolerance:
-        return False, f"tax lines sum to {tax}, exact tax is {exact}"
+    if abs(tax - result.total_tax) > tolerance:
+        return False, f"tax lines sum to {tax}, total tax is {result.total_tax}"
     rounded = sum(t.amount for t in result.trace if t.kind in ("tax", "rounding"))
     if abs(rounded - result.tax_payable) > tolerance:
         return False, f"tax + rounding lines sum to {rounded}, payable is {result.tax_payable}"

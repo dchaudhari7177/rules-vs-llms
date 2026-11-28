@@ -51,3 +51,11 @@ def test_input_validation():
         TaxInput(gross_salary=-1)
     with pytest.raises(ValueError):
         TaxInput(gross_salary=100, hra_received=200)
+
+
+def test_matches_official_calculator():
+    from project_a.official_checks import compare, engine_calc, oracle_calc
+
+    assert compare(oracle_calc)["summary"]["MISMATCH"] == 0
+    engine = compare(engine_calc, fys=("2024-25",))["summary"]
+    assert engine["MISMATCH"] == 0 and engine["match"] >= 30

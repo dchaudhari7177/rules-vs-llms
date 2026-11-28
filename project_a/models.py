@@ -112,7 +112,7 @@ class RegimeResult:
     rebate_87a: float
     surcharge: float
     cess: float
-    total_tax: int  # rupee-exact (half-up) before Sec 288B rounding
+    total_tax: int  # whole rupees, paise dropped (official calculator convention), before Sec 288B
     tax_payable: int  # after Sec 288B rounding to the nearest ten
     trace: list[TraceLine] = field(default_factory=list)
 

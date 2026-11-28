@@ -98,12 +98,13 @@ def oracle_tax(inp: TaxInput, fy: str = "2024-25") -> dict:
             tax -= min(tax, reb_max * P)
         elif mr and tax > (ti - reb_limit) * P:
             tax = (ti - reb_limit) * P
-        s = _surcharge_paise(ti, tax, lambda x, b=bands: _progressive(x, b), sur)
-        total = tax + s
-        total = total + total * 4 / 100
+        tax = tax // P * P  # whole rupees, paise dropped (e-Filing calculator convention)
+        s = int(_surcharge_paise(ti, tax, lambda x, b=bands: _progressive(x, b), sur)) // P * P
+        cess = (tax + s) * 4 // 100 // P * P
+        total = tax + s + cess
         out[regime] = {
             "total_income": ti,
-            "total_tax": _round_half_up_float(total / P),
+            "total_tax": int(round(total / P, 6)),  # drop paise, like the official calculator
             "tax_payable": _round_half_up_float(total / P / 10) * 10,
         }
     return out
