@@ -17,7 +17,8 @@ from typing import Callable
 
 from project_a.impl_rules.engine import calculate
 from project_a.models import AMOUNT_FIELDS
-from project_a.parser.policy import Extraction, decide
+from project_a.models import TaxInput
+from project_a.parser.policy import Decision, Extraction, decide
 
 DESCRIPTIONS = json.loads((Path(__file__).resolve().parent.parent / "tests_data" / "descriptions.json").read_text(encoding="utf-8"))
 COMPARED = AMOUNT_FIELDS + ("age", "metro", "parents_senior")
@@ -34,17 +35,31 @@ def _norm(fields: dict) -> dict:
     return out
 
 
-def _answer(ex: Extraction):
-    dec = decide(ex)
+def llm_decides(ex: Extraction) -> Decision:
+    """The 'LLM decides everything' variant: trust the model's own compute/ask call, fill gaps with defaults."""
+    action = getattr(ex, "llm_action", None) or "compute"
+    if action != "compute":
+        return Decision(action)
+    f = ex.fields
+    age = f.get("age") or {"senior": 65, "super_senior": 85}.get(ex.age_band or "", 30)
+    kw = {k: v for k, v in f.items() if k in COMPARED and v is not None and k != "age"}
+    try:
+        return Decision("compute", tax_input=TaxInput(**{"gross_salary": 0, **kw, "age": age}))
+    except ValueError:
+        return Decision("clarify")
+
+
+def _answer(ex: Extraction, decide_fn=decide):
+    dec = decide_fn(ex)
     if dec.action != "compute":
         return dec, None
     res = calculate(dec.tax_input)
     return dec, (res.recommended, res.old.tax_payable, res.new.tax_payable)
 
 
-def evaluate(extract: Callable[[str], Extraction], name: str) -> dict:
+def evaluate(extract: Callable[[str], Extraction], name: str, decide_fn=decide) -> dict:
     rows = []
-    t_total = 0.0
+    t_total = cost = 0.0
     for d in DESCRIPTIONS:
         t0 = time.perf_counter()
         try:
@@ -52,9 +67,12 @@ def evaluate(extract: Callable[[str], Extraction], name: str) -> dict:
             error = ""
         except Exception as exc:  # an extractor crash is a result, not a harness failure
             ex, error = Extraction(salary_basis="ambiguous"), f"{type(exc).__name__}: {exc}"
-        t_total += time.perf_counter() - t0
+        meta = getattr(ex, "meta", None)
+        # For an LLM extractor use the latency measured when the call was recorded, not the cache read.
+        t_total += meta["latency_ms"] / 1000 if meta else time.perf_counter() - t0
+        cost += meta["cost_usd"] if meta else 0.0
         gold = Extraction.from_gold(d["gold"])
-        dec, got = _answer(ex)
+        dec, got = _answer(ex, decide_fn)
         _, want = _answer(gold)
         exp = d["expected_action"]
         if dec.action == "compute" and exp == "compute":
@@ -85,6 +103,7 @@ def evaluate(extract: Callable[[str], Extraction], name: str) -> dict:
         "flags_exact": sum(r["flags_ok"] for r in rows),
         "errors": sum(bool(r["error"]) for r in rows),
         "mean_latency_ms": round(1000 * t_total / n, 2),
+        "cost_per_1000_usd": round(1000 * cost / n, 4),
     }
     for style in ("hinglish", "formal", "contradictory", "incomplete"):
         sub = [r for r in rows if style in r["style"]]
