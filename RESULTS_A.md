@@ -82,7 +82,27 @@ DISCUSSION_A_PARSER
 
 ## 4. The law changes: FY 2025-26 (Task 5)
 
-CHANGELOG_A
+The change (Finance Act 2025): new-regime slabs become 0–4 L nil, 4–8 L 5%, 8–12 L 10%, 12–16 L 15%,
+16–20 L 20%, 20–24 L 25%, above 24 L 30%. The new-regime 87A rebate rises to ₹60,000 for total income up to
+₹12 L, with marginal relief above it. The standard deduction (₹75,000), the old regime, surcharge and cess
+are unchanged. The FY 2025-26 suite (255 cases from the oracle, plus 50 official FY 2025-26 values) was written
+**before** any implementation was touched.
+
+| Implementation | What had to change | Time (edit + verify) | What broke | Silent failures |
+|---|---|---|---|---|
+| (a) hand-coded rules | new `law/fy2025_26.json` only (slabs, rebate, clause citations); **no code change** | 12 s | nothing: 255/255, 0 unexplained official mismatches | none possible by default: asking for an FY with no config raises `UnsupportedFinancialYear`. If someone forces a wrong config, the suite catches it (table below). |
+| (b) LLM at query time | new `rule_text/fy2025_26.md` (2 paragraphs) | 1 s to edit; re-scoring the subset takes ~30 min of model time | see the FY 2025-26 table | **all of its errors are silent**: it returns well-formed JSON with wrong numbers and never errors. Given stale rule text it answers just as confidently (table below). |
+| (c) LLM-compiled, reviewed | re-compile (727 s with qwen2.5:7b), then review; or patch the reviewed module from the rule-text diff (2 lines) | re-compile: 12 min plus a review that is again a rewrite; patch: 4 s | the raw re-compile **crashes on all 255 cases** (`KeyError`) | the FY 2024-25 raw compile was the silent one (runs, 4/255 correct). A stale reviewed module asked FY 2025-26 questions also fails silently (table below). |
+
+What the times mean: (a) and patched (c) are minutes for a person, because the change is a diff of
+numbers that a reviewer can check line by line against the Finance Act. (b) needs no code change, but every
+answer after the change is unverifiable until re-scored against the suite, and a regression shows up only
+as wrong numbers. Changing the text "worked" in one second, and that is exactly what makes it dangerous.
+
+**How each design catches a silent failure.** Only the test suite catches wrong numbers, for every design.
+The rules engine adds two structural guards: an effective-year check (no config, no answer) and a trace
+that must reconcile to the total. The LLM designs have neither: the model has no notion of which year's
+law it is applying, and its trace does not reconcile (see the "traced" column).
 
 Silent-failure probes. These are realistic ways the update goes wrong; each is scored against the FY 2025-26
 suite.
@@ -94,4 +114,40 @@ suite.
 
 ## 5. Final design for 100,000 users (Task 6)
 
-FINAL_DESIGN_A
+**Ship (a), with a deterministic decision layer, and use an LLM only to read free text.**
+
+```
+user text ──► [LLM: extraction to a JSON schema]  ──► [RULE: validation + clarification policy] ──┐
+                  (hybrid: schema-constrained,           asks only when an unknown changes          │
+                   output never trusted directly)        the regime or the tax                       ▼
+                                                                                     [RULE: tax engine + law config]
+                                                                                       per-FY JSON, clause-cited trace
+                                                                                                      │
+                                         [RULE: explanation from the trace] ◄────────────────────────┘
+```
+
+| Component | Label | Why (measurement) |
+|---|---|---|
+| Tax computation | **rule** | 255/255 rupee-exact and 0 unexplained official mismatches; 1 distinct answer in 10 runs; ~0.07 ms per request; every rupee traced. The query-time LLM: see the comparison table (well below 100%, more than one distinct answer, tens of seconds, untraceable). Getting the number right is the requirement, so this choice is not close. |
+| Law (slabs, caps, rates) | **rule (config)** | the FY 2025-26 change was a 12 s config diff with no code change; a missing year raises an error instead of guessing |
+| Compiling the law with an LLM (c) | **not used in production; possible authoring aid** | the raw output was 1.6% correct (FY 2024-25) or crashed (FY 2025-26), and review meant rewriting 117 of 122 lines. With a stronger model it could draft the config diff for a human to review, never run unreviewed. |
+| Free-text extraction | **hybrid** | see the parser tables: the regex is free and deterministic but brittle on unseen phrasing (held-out set); the LLM extractor handles phrasing but must not decide. Its output is validated, and anything that changes the answer goes back as a question. |
+| Compute-or-ask decision | **rule** | the policy ran the engine over the unknowns and corrected a gold label I had written by hand (d12). Letting the LLM decide guesses and over-asks more; see the parser table. |
+| Explanation text | **rule (template from the trace)** | fully auditable; an LLM may rephrase the *template output* for tone, with the numbers locked |
+
+**At 100,000 users.** Tax computation runs on CPU at ~0.07 ms per request: 100,000 users × 5 requests is
+≈ 35 s of CPU a year, effectively free. LLM extraction is the only paid step: ≈ 600 input + 150 output tokens
+per description, about $0.0006 at Gemini 2.5 Flash prices, so ≈ $300 for 500k descriptions. Costing every
+computation through the query-time LLM instead would be ≈ $4 per 1,000 requests at those prices, and wrong
+(the comparison table).
+
+**Keeping it correct through the next Budget.**
+1. When the Finance Bill is published, add `law/fyYYYY_YY.json` and the matching clause text. Nothing runs
+   for the new year until both exist (the effective-year guard).
+2. Generate the new suite from the oracle, updated independently by a second person, and capture 30+ values
+   from the official calculator as soon as it supports the new assessment year.
+3. CI blocks release unless all three agree: engine = oracle = official calculator, with zero unexplained
+   mismatches (`test_matches_official_calculator`), and every trace reconciles.
+4. Run the mutation probes (`law_change.py`): a test suite that cannot tell stale from slabs-only from
+   full is too weak. The current one catches even the missing 87A marginal relief (6 cases).
+5. Version the configs by FY, so last year's returns can still be recomputed exactly.

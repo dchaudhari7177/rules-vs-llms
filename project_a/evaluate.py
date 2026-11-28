@@ -104,9 +104,9 @@ def eval_compiled(cases: list[dict], fy: str, allow_unreviewed: bool = False) ->
         t0 = time.perf_counter()
         try:
             out = run(inp, fy, allow_unreviewed=allow_unreviewed)
-        except LookupError:
+        except FileNotFoundError:
             raise
-        except Exception:
+        except Exception:  # generated code crashing is a measured outcome
             errors += 1
             lat.append((time.perf_counter() - t0) * 1000)
             continue

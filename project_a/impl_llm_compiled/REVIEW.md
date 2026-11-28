@@ -46,8 +46,11 @@ against the official calculator.
 Two routes were measured:
 - **Patch the reviewed module** from the rule-text diff (new-regime slabs, 12 L / 60,000 rebate): 2 lines
   changed, 4 s to edit and verify. Result: 255/255, 0 official mismatches.
-- **Re-compile** `rule_text/fy2025_26.md` with qwen2.5:7b → `fy2025_26_raw.py`. Result: see
-  `RESULTS_A.md`, Task 5.
+- **Re-compile** `rule_text/fy2025_26.md` with qwen2.5:7b → `fy2025_26_raw.py`: 2,124 / 2,264 tokens,
+  727 s. Result: it **crashes on all 255 cases** (`KeyError: 3000000`; it looks up slab limits as keys of a
+  `LAW` dict that holds clause names). It also mixes the 1.2 crore / 12 lakh scales (`12000000` for the
+  rebate limit). This time the failure was loud, but only by luck. The FY 2024-25 compile from the same
+  prompt ran cleanly and was 98% wrong.
 
 A reviewer would take the first route: it is one reviewed diff instead of re-reviewing a whole new module.
 

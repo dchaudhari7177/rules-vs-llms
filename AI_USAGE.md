@@ -5,7 +5,7 @@
 | Tool | Used for |
 |---|---|
 | Claude Code (Claude Opus) | Pair-programming the whole repo: engine, oracle, test generators, parsers, detectors, injector, evaluation harnesses, and first drafts of these write-ups. Also drove the e-Filing calculator in a browser to capture the 116 official values. |
-| Gemini (free tier, `gemini-2.5-flash`) | The system under test, not a coding aid: (b) LLM at query time, (c) LLM-compiled rules, the LLM extractor for plain-language input, and LLM review in Project B. Every call is recorded in `llm_cache/`. |
+| Ollama: `qwen2.5:3b`, `qwen2.5:7b` (local) | The system under test, not a coding aid: (b) LLM at query time, (c) LLM-compiled rules (7B), the LLM extractor for plain-language input, and LLM review in Project B. Every call is recorded in `llm_cache/`. Gemini was the intended model, but the available key had a generation quota of 0 on every model, so the measurements were made locally; see README. Costs are still quoted at Gemini 2.5 Flash prices for the same tokens. |
 
 Every design decision was made by me and checked against measurements: rules vs LLM per component, the
 clarification policy, what counts as "clean", and the metrics. I can explain and change every line. The

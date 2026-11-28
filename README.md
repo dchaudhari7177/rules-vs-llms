@@ -22,12 +22,28 @@ python run_all.py
   counts, latency, prompt hash) and is replayed.
 - **NYC 311 data:** the 6% sample is committed as Parquet, and the full-year profile counts are cached.
 
+### Which LLM
+
+The assignment budget was the Gemini free tier. The Gemini key available had a generation quota of **0 on
+every model** (HTTP 429 with `quota_limit_value: 0`, for gemini-2.5-flash, 2.5-pro and every 3.x flash
+model), so no Gemini call could be made. All LLM measurements were therefore recorded with **local models
+via Ollama**:
+- `qwen2.5:3b` (Q4, on a 4 GB GTX 1650) at query time, for the parser, and for data review;
+- `qwen2.5:7b` for the one-off rule compilation.
+
+The Gemini code path is still in `common/llm.py` (`LLM_PROVIDER=gemini`). Costs are reported at
+**Gemini 2.5 Flash paid-tier prices for the same token counts**, so cost comparisons and scale projections
+mean what they would with Gemini. Accuracy figures are for a 3B local model and would improve with a
+frontier model; the conclusions that rely on determinism, latency, traceability and silent failures
+would not change.
+
 To re-run against the live services:
 
 ```bash
-echo GEMINI_API_KEY=... > .env
-python run_all.py --record                 # calls Gemini only for prompts not yet recorded
-LLM_MODE=live python run_all.py            # re-records every call (new, non-identical numbers)
+ollama pull qwen2.5:3b && ollama pull qwen2.5:7b
+python run_all.py --record                 # calls the model only for prompts not yet recorded
+LLM_MODE=live python run_all.py            # re-records every call (new numbers)
+LLM_PROVIDER=gemini python run_all.py --record   # with a Gemini key that has quota, in .env
 python -m project_b.profile --refresh      # re-queries the NYC Open Data API (3.2M rows, server-side)
 python -m project_b.data.download          # re-downloads the sample
 ```

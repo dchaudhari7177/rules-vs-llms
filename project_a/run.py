@@ -22,7 +22,7 @@ from results_util import RESULTS
 def _try(fn, *a, **k):
     try:
         return fn(*a, **k)
-    except (ReplayMiss, LookupError, RuntimeError) as exc:
+    except (ReplayMiss, LookupError, RuntimeError, FileNotFoundError) as exc:
         return {"not_recorded": f"{type(exc).__name__}: {exc}"[:300]}
 
 
