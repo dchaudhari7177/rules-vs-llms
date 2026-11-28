@@ -1,0 +1,870 @@
+{
+ "full_year": {
+  "rows_2023": {
+   "count": 3224723,
+   "where": "",
+   "examples": []
+  },
+  "closed_before_created": {
+   "count": 4313,
+   "where": "closed_date < created_date",
+   "examples": [
+    {
+     "unique_key": "59871154",
+     "created_date": "2023-12-29T09:38:00.000",
+     "closed_date": "2023-12-28T09:37:00.000",
+     "agency": "DOT",
+     "complaint_type": "Street Light Condition",
+     "status": "Pending",
+     "incident_zip": "10471",
+     "borough": "BRONX",
+     "latitude": "40.90027972528665",
+     "longitude": "-73.89703298705624"
+    },
+    {
+     "unique_key": "59871155",
+     "created_date": "2023-12-29T09:36:00.000",
+     "closed_date": "2023-12-28T09:35:00.000",
+     "agency": "DOT",
+     "complaint_type": "Street Light Condition",
+     "status": "Pending",
+     "incident_zip": "10471",
+     "borough": "BRONX",
+     "latitude": "40.90027972528665",
+     "longitude": "-73.89703298705624"
+    },
+    {
+     "unique_key": "59878738",
+     "created_date": "2023-12-29T09:33:00.000",
+     "closed_date": "2023-12-28T09:32:00.000",
+     "agency": "DOT",
+     "complaint_type": "Street Light Condition",
+     "status": "Pending",
+     "incident_zip": "10471",
+     "borough": "BRONX",
+     "latitude": "40.90027972528665",
+     "longitude": "-73.89703298705624"
+    }
+   ]
+  },
+  "closed_equals_created": {
+   "count": 62611,
+   "where": "closed_date = created_date",
+   "examples": [
+    {
+     "unique_key": "59887453",
+     "created_date": "2023-12-31T23:50:00.000",
+     "closed_date": "2023-12-31T23:50:00.000",
+     "agency": "DEP",
+     "complaint_type": "Water System",
+     "status": "Closed",
+     "incident_zip": "11218",
+     "borough": "BROOKLYN",
+     "latitude": "40.642075684165775",
+     "longitude": "-73.99022058604434"
+    },
+    {
+     "unique_key": "59893776",
+     "created_date": "2023-12-31T23:05:41.000",
+     "closed_date": "2023-12-31T23:05:41.000",
+     "agency": "DOHMH",
+     "complaint_type": "Rodent",
+     "status": "Closed",
+     "incident_zip": "11216",
+     "borough": "BROOKLYN",
+     "latitude": "40.683855196486164",
+     "longitude": "-73.95164557951071"
+    },
+    {
+     "unique_key": "59889243",
+     "created_date": "2023-12-31T22:11:00.000",
+     "closed_date": "2023-12-31T22:11:00.000",
+     "agency": "DEP",
+     "complaint_type": "Water System",
+     "status": "Closed",
+     "incident_zip": "11218",
+     "borough": "BROOKLYN",
+     "latitude": "40.642298042441766",
+     "longitude": "-73.99058809345215"
+    }
+   ]
+  },
+  "closed_date_missing": {
+   "count": 61852,
+   "where": "closed_date IS NULL",
+   "examples": [
+    {
+     "unique_key": "56750859",
+     "created_date": "2023-02-08T14:55:48.000",
+     "agency": "DPR",
+     "complaint_type": "Damaged Tree",
+     "status": "In Progress",
+     "borough": "Unspecified"
+    },
+    {
+     "unique_key": "59097697",
+     "created_date": "2023-10-12T23:37:28.000",
+     "agency": "DOT",
+     "complaint_type": "Street Condition",
+     "status": "Pending",
+     "incident_zip": "10451",
+     "borough": "BRONX",
+     "latitude": "40.82282909573844",
+     "longitude": "-73.91656969006738"
+    },
+    {
+     "unique_key": "56423071",
+     "created_date": "2023-01-02T10:44:00.000",
+     "agency": "DEP",
+     "complaint_type": "Sewer",
+     "status": "Open",
+     "incident_zip": "11379",
+     "borough": "QUEENS",
+     "latitude": "40.719431750694206",
+     "longitude": "-73.87916663202044"
+    }
+   ]
+  },
+  "closed_status_without_closed_date": {
+   "count": 20251,
+   "where": "status = 'Closed' AND closed_date IS NULL",
+   "examples": [
+    {
+     "unique_key": "58009063",
+     "created_date": "2023-06-25T19:49:20.000",
+     "agency": "DHS",
+     "complaint_type": "Homeless Person Assistance",
+     "status": "Closed",
+     "borough": "MANHATTAN",
+     "latitude": "40.71371427501245",
+     "longitude": "-73.99017400338403"
+    },
+    {
+     "unique_key": "59759503",
+     "created_date": "2023-12-16T17:26:46.000",
+     "agency": "DHS",
+     "complaint_type": "Homeless Person Assistance",
+     "status": "Closed",
+     "borough": "MANHATTAN",
+     "latitude": "40.72560490078649",
+     "longitude": "-73.99543247751178"
+    },
+    {
+     "unique_key": "59764695",
+     "created_date": "2023-12-16T11:30:45.000",
+     "agency": "DHS",
+     "complaint_type": "Homeless Person Assistance",
+     "status": "Closed",
+     "borough": "MANHATTAN",
+     "latitude": "40.795019793969566",
+     "longitude": "-73.94425134534131"
+    }
+   ]
+  },
+  "open_status_with_closed_date": {
+   "count": 5494,
+   "where": "status IN ('Open', 'In Progress', 'Assigned', 'Pending', 'Started') AND closed_date IS NOT NULL",
+   "examples": [
+    {
+     "unique_key": "58109084",
+     "created_date": "2023-07-05T17:48:49.000",
+     "closed_date": "2023-07-06T00:00:00.000",
+     "agency": "DOB",
+     "complaint_type": "Dept of Investigations",
+     "status": "Assigned",
+     "incident_zip": "10016",
+     "borough": "MANHATTAN",
+     "latitude": "40.74569297455628",
+     "longitude": "-73.98587827438668"
+    },
+    {
+     "unique_key": "58122527",
+     "created_date": "2023-07-06T14:54:17.000",
+     "closed_date": "2023-08-21T00:00:00.000",
+     "agency": "DOB",
+     "complaint_type": "Building/Use",
+     "status": "Assigned",
+     "incident_zip": "11426",
+     "borough": "QUEENS",
+     "latitude": "40.73624014622103",
+     "longitude": "-73.71970156732762"
+    },
+    {
+     "unique_key": "58187714",
+     "created_date": "2023-07-13T16:00:48.000",
+     "closed_date": "2023-08-03T00:00:00.000",
+     "agency": "DOB",
+     "complaint_type": "General Construction/Plumbing",
+     "status": "Assigned",
+     "incident_zip": "11223",
+     "borough": "BROOKLYN",
+     "latitude": "40.60232659658458",
+     "longitude": "-73.977600684797"
+    }
+   ]
+  },
+  "closed_without_resolution_text": {
+   "count": 20475,
+   "where": "status = 'Closed' AND resolution_description IS NULL",
+   "examples": [
+    {
+     "unique_key": "59453258",
+     "created_date": "2023-10-02T20:45:12.000",
+     "closed_date": "2023-10-29T00:00:00.000",
+     "agency": "HPD",
+     "complaint_type": "Water Leak",
+     "status": "Closed",
+     "incident_zip": "11237",
+     "borough": "BROOKLYN",
+     "latitude": "40.699598675882946",
+     "longitude": "-73.91332664641973"
+    },
+    {
+     "unique_key": "59453252",
+     "created_date": "2023-09-29T15:49:20.000",
+     "closed_date": "2023-10-03T00:00:00.000",
+     "agency": "HPD",
+     "complaint_type": "Water Leak",
+     "status": "Closed",
+     "incident_zip": "11214",
+     "borough": "BROOKLYN",
+     "latitude": "40.60252361616561",
+     "longitude": "-73.99682735454735"
+    },
+    {
+     "unique_key": "59453064",
+     "created_date": "2023-10-01T09:33:38.000",
+     "closed_date": "2023-11-02T00:00:00.000",
+     "agency": "HPD",
+     "complaint_type": "Water Leak",
+     "status": "Closed",
+     "incident_zip": "11225",
+     "borough": "BROOKLYN",
+     "latitude": "40.66144175951174",
+     "longitude": "-73.95261698413319"
+    }
+   ]
+  },
+  "resolution_update_before_created": {
+   "count": 72731,
+   "where": "resolution_action_updated_date < created_date",
+   "examples": [
+    {
+     "unique_key": "59889140",
+     "created_date": "2023-12-31T18:04:15.000",
+     "closed_date": "2023-12-31T18:57:36.000",
+     "agency": "HPD",
+     "complaint_type": "HEAT/HOT WATER",
+     "status": "Closed",
+     "incident_zip": "11229",
+     "borough": "BROOKLYN",
+     "latitude": "40.61140861969809",
+     "longitude": "-73.94394726877893"
+    },
+    {
+     "unique_key": "59891197",
+     "created_date": "2023-12-31T17:51:28.000",
+     "closed_date": "2024-01-09T13:22:35.000",
+     "agency": "DSNY",
+     "complaint_type": "Missed Collection",
+     "status": "Closed",
+     "incident_zip": "10037",
+     "borough": "MANHATTAN",
+     "latitude": "40.81111356512806",
+     "longitude": "-73.94161882139585"
+    },
+    {
+     "unique_key": "59888288",
+     "created_date": "2023-12-31T16:24:48.000",
+     "closed_date": "2023-12-31T19:03:30.000",
+     "agency": "HPD",
+     "complaint_type": "HEAT/HOT WATER",
+     "status": "Closed",
+     "incident_zip": "11104",
+     "borough": "QUEENS",
+     "latitude": "40.743160945506446",
+     "longitude": "-73.92534859490677"
+    }
+   ]
+  },
+  "closed_after_2025": {
+   "count": 1719,
+   "where": "closed_date > '2025-12-31T23:59:59'",
+   "examples": [
+    {
+     "unique_key": "59891031",
+     "created_date": "2023-12-31T11:23:11.000",
+     "closed_date": "2026-08-06T07:14:54.000",
+     "agency": "DPR",
+     "complaint_type": "Damaged Tree",
+     "status": "Closed",
+     "incident_zip": "11418",
+     "borough": "QUEENS",
+     "latitude": "40.696971804873044",
+     "longitude": "-73.84115373633878"
+    },
+    {
+     "unique_key": "59879397",
+     "created_date": "2023-12-29T14:09:17.000",
+     "closed_date": "2026-02-17T11:15:39.000",
+     "agency": "DPR",
+     "complaint_type": "Uprooted Stump",
+     "status": "Closed",
+     "incident_zip": "11220",
+     "borough": "BROOKLYN",
+     "latitude": "40.63999229146013",
+     "longitude": "-74.01089610334856"
+    },
+    {
+     "unique_key": "59854278",
+     "created_date": "2023-12-27T21:08:44.000",
+     "closed_date": "2026-08-10T16:51:27.000",
+     "agency": "DPR",
+     "complaint_type": "Maintenance or Facility",
+     "status": "Closed",
+     "incident_zip": "11368",
+     "borough": "QUEENS",
+     "latitude": "40.742377064999275",
+     "longitude": "-73.84215697754966"
+    }
+   ]
+  },
+  "created_exactly_midnight": {
+   "count": 2439,
+   "where": "date_extract_hh(created_date) = 0 AND date_extract_mm(created_date) = 0 AND date_extract_ss(created_date) = 0",
+   "examples": [
+    {
+     "unique_key": "59887511",
+     "created_date": "2023-12-31T00:00:00.000",
+     "closed_date": "2024-01-02T00:00:01.000",
+     "agency": "DOHMH",
+     "complaint_type": "Food Poisoning",
+     "status": "Closed",
+     "incident_zip": "10022",
+     "borough": "MANHATTAN",
+     "latitude": "40.762792823845615",
+     "longitude": "-73.971485778041"
+    },
+    {
+     "unique_key": "59891038",
+     "created_date": "2023-12-31T00:00:00.000",
+     "closed_date": "2024-01-02T09:45:55.000",
+     "agency": "DOHMH",
+     "complaint_type": "Food Poisoning",
+     "status": "Closed",
+     "incident_zip": "10304",
+     "borough": "STATEN ISLAND",
+     "latitude": "40.62882764174764",
+     "longitude": "-74.0744010280417"
+    },
+    {
+     "unique_key": "59883854",
+     "created_date": "2023-12-31T00:00:00.000",
+     "closed_date": "2024-01-04T00:00:01.000",
+     "agency": "DOHMH",
+     "complaint_type": "Food Poisoning",
+     "status": "Closed",
+     "incident_zip": "10002",
+     "borough": "MANHATTAN",
+     "latitude": "40.713988805311466",
+     "longitude": "-73.99083047493826"
+    }
+   ]
+  },
+  "latitude_missing": {
+   "count": 48579,
+   "where": "latitude IS NULL",
+   "examples": [
+    {
+     "unique_key": "56750859",
+     "created_date": "2023-02-08T14:55:48.000",
+     "agency": "DPR",
+     "complaint_type": "Damaged Tree",
+     "status": "In Progress",
+     "borough": "Unspecified"
+    },
+    {
+     "unique_key": "56584414",
+     "created_date": "2023-01-21T08:40:56.000",
+     "closed_date": "2023-01-23T14:19:00.000",
+     "agency": "DOT",
+     "complaint_type": "Street Condition",
+     "status": "Closed",
+     "incident_zip": "11427",
+     "borough": "QUEENS"
+    },
+    {
+     "unique_key": "56594957",
+     "created_date": "2023-01-22T03:55:48.000",
+     "closed_date": "2023-01-23T08:40:00.000",
+     "agency": "DOT",
+     "complaint_type": "Street Condition",
+     "status": "Closed",
+     "incident_zip": "11374",
+     "borough": "QUEENS"
+    }
+   ]
+  },
+  "coordinates_outside_nyc": {
+   "count": 0,
+   "where": "latitude IS NOT NULL AND (latitude < 40.49 OR latitude > 40.92 OR longitude < -74.27 OR longitude > -73.68)",
+   "examples": []
+  },
+  "zip_missing": {
+   "count": 38520,
+   "where": "incident_zip IS NULL",
+   "examples": [
+    {
+     "unique_key": "58342503",
+     "created_date": "2023-07-28T18:28:00.000",
+     "closed_date": "2023-07-28T19:20:00.000",
+     "agency": "DOT",
+     "complaint_type": "Traffic Signal Condition",
+     "status": "Closed",
+     "borough": "BRONX"
+    },
+    {
+     "unique_key": "58352230",
+     "created_date": "2023-07-29T17:03:35.000",
+     "closed_date": "2023-12-20T11:07:10.000",
+     "agency": "DSNY",
+     "complaint_type": "Graffiti",
+     "status": "Closed",
+     "borough": "MANHATTAN"
+    },
+    {
+     "unique_key": "58362097",
+     "created_date": "2023-07-30T04:19:47.000",
+     "closed_date": "2023-07-30T04:42:44.000",
+     "agency": "NYPD",
+     "complaint_type": "Encampment",
+     "status": "Closed",
+     "borough": "BROOKLYN",
+     "latitude": "40.66036275820409",
+     "longitude": "-73.97949508547094"
+    }
+   ]
+  },
+  "zip_not_5_digits": {
+   "count": 3,
+   "where": "incident_zip IS NOT NULL AND incident_zip NOT LIKE '_____'",
+   "examples": [
+    {
+     "unique_key": "57046995",
+     "created_date": "2023-03-15T11:21:44.000",
+     "closed_date": "2023-03-16T10:35:52.000",
+     "agency": "DCWP",
+     "complaint_type": "Consumer Complaint",
+     "status": "Closed",
+     "incident_zip": "na",
+     "borough": "Unspecified"
+    },
+    {
+     "unique_key": "58960408",
+     "created_date": "2023-09-29T17:48:49.000",
+     "closed_date": "2023-11-01T04:05:46.000",
+     "agency": "DCWP",
+     "complaint_type": "Consumer Complaint",
+     "status": "Closed",
+     "incident_zip": "NA",
+     "borough": "Unspecified"
+    },
+    {
+     "unique_key": "56867722",
+     "created_date": "2023-02-22T10:26:14.000",
+     "closed_date": "2023-02-23T10:34:54.000",
+     "agency": "DCWP",
+     "complaint_type": "Consumer Complaint",
+     "status": "Closed",
+     "incident_zip": "N/A",
+     "borough": "Unspecified"
+    }
+   ]
+  },
+  "borough_unspecified": {
+   "count": 5994,
+   "where": "borough = 'Unspecified' OR borough IS NULL",
+   "examples": [
+    {
+     "unique_key": "59893870",
+     "created_date": "2023-12-31T22:45:13.000",
+     "closed_date": "2024-04-11T09:14:22.000",
+     "agency": "TLC",
+     "complaint_type": "Taxi Complaint",
+     "status": "Closed",
+     "borough": "Unspecified"
+    },
+    {
+     "unique_key": "59893790",
+     "created_date": "2023-12-31T18:08:57.000",
+     "agency": "TLC",
+     "complaint_type": "For Hire Vehicle Report",
+     "status": "In Progress",
+     "borough": "Unspecified"
+    },
+    {
+     "unique_key": "59883001",
+     "created_date": "2023-12-30T20:19:50.000",
+     "closed_date": "2024-06-03T11:06:46.000",
+     "agency": "DOHMH",
+     "complaint_type": "Food Establishment",
+     "status": "Closed",
+     "borough": "Unspecified"
+    }
+   ]
+  },
+  "address_missing": {
+   "count": 123347,
+   "where": "incident_address IS NULL",
+   "examples": [
+    {
+     "unique_key": "58347636",
+     "created_date": "2023-07-29T20:52:00.000",
+     "closed_date": "2023-08-08T23:15:00.000",
+     "agency": "DOT",
+     "complaint_type": "Street Light Condition",
+     "status": "Closed",
+     "incident_zip": "11216",
+     "borough": "BROOKLYN",
+     "latitude": "40.68438015401171",
+     "longitude": "-73.94701559837495"
+    },
+    {
+     "unique_key": "58346215",
+     "created_date": "2023-07-29T08:38:00.000",
+     "closed_date": "2023-07-29T08:38:00.000",
+     "agency": "DEP",
+     "complaint_type": "Water System",
+     "status": "Closed",
+     "incident_zip": "10029",
+     "borough": "MANHATTAN",
+     "latitude": "40.78968585497083",
+     "longitude": "-73.94814519357445"
+    },
+    {
+     "unique_key": "58346485",
+     "created_date": "2023-07-29T10:39:00.000",
+     "closed_date": "2023-07-29T11:50:00.000",
+     "agency": "DOT",
+     "complaint_type": "Traffic Signal Condition",
+     "status": "Closed",
+     "incident_zip": "11226",
+     "borough": "BROOKLYN",
+     "latitude": "40.63776759376302",
+     "longitude": "-73.95867257171854"
+    }
+   ]
+  },
+  "latitude_missing_by_agency": [
+   {
+    "agency": "DOT",
+    "rows": 193947,
+    "missing": 26635,
+    "rate": 0.1373
+   },
+   {
+    "agency": "DSNY",
+    "rows": 302029,
+    "missing": 7535,
+    "rate": 0.0249
+   },
+   {
+    "agency": "TLC",
+    "rows": 35814,
+    "missing": 652,
+    "rate": 0.0182
+   },
+   {
+    "agency": "DOE",
+    "rows": 1399,
+    "missing": 23,
+    "rate": 0.0164
+   },
+   {
+    "agency": "DCWP",
+    "rows": 20927,
+    "missing": 280,
+    "rate": 0.0134
+   },
+   {
+    "agency": "DEP",
+    "rows": 170274,
+    "missing": 1853,
+    "rate": 0.0109
+   },
+   {
+    "agency": "DHS",
+    "rows": 47627,
+    "missing": 363,
+    "rate": 0.0076
+   },
+   {
+    "agency": "NYPD",
+    "rows": 1392519,
+    "missing": 9614,
+    "rate": 0.0069
+   },
+   {
+    "agency": "OTI",
+    "rows": 172,
+    "missing": 1,
+    "rate": 0.0058
+   },
+   {
+    "agency": "DOB",
+    "rows": 100958,
+    "missing": 508,
+    "rate": 0.005
+   },
+   {
+    "agency": "DPR",
+    "rows": 127794,
+    "missing": 643,
+    "rate": 0.005
+   },
+   {
+    "agency": "DOHMH",
+    "rows": 85189,
+    "missing": 396,
+    "rate": 0.0046
+   },
+   {
+    "agency": "EDC",
+    "rows": 59127,
+    "missing": 3,
+    "rate": 0.0001
+   },
+   {
+    "agency": "HPD",
+    "rows": 686947,
+    "missing": 73,
+    "rate": 0.0001
+   }
+  ]
+ },
+ "sample": {
+  "sample_rows": 193367,
+  "sampling_fraction": 0.05996,
+  "exact_duplicate_rows_ignoring_key": {
+   "sample_count": 83,
+   "est_full_year": 1384,
+   "sample_rate": 0.00043,
+   "note": "identical in every column except unique_key: the same request filed twice",
+   "examples": [
+    {
+     "unique_key": "56502383",
+     "created_date": "2023-01-11T12:31:26.000",
+     "complaint_type": "FLOORING/STAIRS",
+     "incident_address": "1060 UNION STREET"
+    },
+    {
+     "unique_key": "56520231",
+     "created_date": "2023-01-13T08:37:50.000",
+     "complaint_type": "Street Condition",
+     "incident_address": "BROADWAY"
+    },
+    {
+     "unique_key": "56616331",
+     "created_date": "2023-01-24T11:41:00.000",
+     "complaint_type": "Air Quality",
+     "incident_address": "78-15 PARSONS BOULEVARD"
+    }
+   ]
+  },
+  "same_time_type_address": {
+   "sample_count": 376,
+   "est_full_year": 6270,
+   "sample_rate": 0.00194,
+   "note": "same second, complaint type and address (near-duplicates)",
+   "examples": [
+    {
+     "unique_key": "56429807",
+     "created_date": "2023-01-02T14:38:47.000",
+     "complaint_type": "Encampment",
+     "incident_address": "187 SULLIVAN STREET",
+     "descriptor": "N/A"
+    },
+    {
+     "unique_key": "56460894",
+     "created_date": "2023-01-06T11:51:50.000",
+     "complaint_type": "PAINT/PLASTER",
+     "incident_address": "240 EAST  175 STREET",
+     "descriptor": "CEILING"
+    },
+    {
+     "unique_key": "56462858",
+     "created_date": "2023-01-06T06:46:44.000",
+     "complaint_type": "UNSANITARY CONDITION",
+     "incident_address": "936 EAST   92 STREET",
+     "descriptor": "SEWAGE"
+    }
+   ]
+  },
+  "zip_borough_disagrees_with_modal": {
+   "sample_count": 105,
+   "est_full_year": 1751,
+   "sample_rate": 0.00054,
+   "note": "borough differs from the borough most requests with that ZIP report (some ZIPs straddle boroughs)",
+   "examples": [
+    {
+     "unique_key": "56437217",
+     "incident_zip": "10463",
+     "borough": "MANHATTAN",
+     "city": "NEW YORK"
+    },
+    {
+     "unique_key": "56464617",
+     "incident_zip": "10463",
+     "borough": "MANHATTAN",
+     "city": "NEW YORK"
+    },
+    {
+     "unique_key": "56482931",
+     "incident_zip": "10463",
+     "borough": "MANHATTAN",
+     "city": "NEW YORK"
+    }
+   ]
+  },
+  "mojibake_in_text": {
+   "sample_count": 3631,
+   "est_full_year": 60553,
+   "sample_rate": 0.01878,
+   "note": "UTF-8 decoded as Latin-1, e.g. '\u00c2' before a space",
+   "examples": [
+    {
+     "unique_key": "56412907",
+     "agency": "EDC",
+     "resolution_description": "The New York City Economic Development Corporation determined that this issue is not within its jurisdiction because the helicopter did not belong to a tour company departing from a NYC heliport.\u00c2\u00a0 Instead, it was most likely a law enforcement or news gathering helicopter not subject to the routing protocols established for tour helicopters. It may also have been a helicopter that departed as a charter or tour from another City but flew over NYC airspace. Helicopter tours originating from outside NYC are not subject to the same City regulations as tours departing from heliports managed by NYCEDC. Any City regulation of these flights is pre-empted by federal law and subject only to the jurisdiction of the Federal Aviation Administration. To file a complaint with the FAA, you can contact the New York Flight Standards District Office at the following web address:\u00c2\u00a0https://www.faa.gov/about/office_org/field_offices/fsdo/"
+    },
+    {
+     "unique_key": "56413117",
+     "agency": "EDC",
+     "resolution_description": "The New York City Economic Development Corporation determined that this issue is not within its jurisdiction because the helicopter did not belong to a tour company departing from a NYC heliport.\u00c2\u00a0 Instead, it was most likely a law enforcement or news gathering helicopter not subject to the routing protocols established for tour helicopters. It may also have been a helicopter that departed as a charter or tour from another City but flew over NYC airspace. Helicopter tours originating from outside NYC are not subject to the same City regulations as tours departing from heliports managed by NYCEDC. Any City regulation of these flights is pre-empted by federal law and subject only to the jurisdiction of the Federal Aviation Administration. To file a complaint with the FAA, you can contact the New York Flight Standards District Office at the following web address:\u00c2\u00a0https://www.faa.gov/about/office_org/field_offices/fsdo/"
+    },
+    {
+     "unique_key": "56414083",
+     "agency": "DEP",
+     "resolution_description": "The Department of Environmental Protection will keep the location under observation for idling commercial vehicles.\u00c2\u00a0Summonses will be issued when warranted."
+    }
+   ]
+  },
+  "phone_like_in_text": {
+   "sample_count": 6545,
+   "est_full_year": 109149,
+   "sample_rate": 0.03385,
+   "note": "mostly agency hotline numbers, not personal data; see examples",
+   "examples": [
+    {
+     "unique_key": "56416858",
+     "agency": "DEP",
+     "resolution_description": "The status of this Service Request is currently not available online. Please call 311 for further assistance. If you are outside of New York City, please call (212) NEW-YORK (212-639-9675)."
+    },
+    {
+     "unique_key": "56416883",
+     "agency": "DOB",
+     "resolution_description": "The Department of Buildings reviewed this complaint and closed it. If the problem still exists, please call 311 and file a new complaint. If you are outside of New York City, please call (212) NEW-YORK (212-639-9675)."
+    },
+    {
+     "unique_key": "56417207",
+     "agency": "DEP",
+     "resolution_description": "The Department of Environmental Protection (DEP) didn't observe a violation of the NYC Air or Noise Code at the time of inspection and couldn't issue a summons.  If the problem still exists, please go to nyc.gov/311 or call 311 to file a new Service Request. If you're outside of New York City, please call (212) NEW-YORK (212-639-9675)."
+    }
+   ]
+  },
+  "email_in_text": {
+   "sample_count": 267,
+   "est_full_year": 4453,
+   "sample_rate": 0.00138,
+   "note": "",
+   "examples": [
+    {
+     "unique_key": "56430094",
+     "agency": "DOHMH",
+     "resolution_description": "The NYC Health Department has responded to your service request. For inspection results, please call (212) 676-1600 or email infobfscs@health.nyc.gov to request an inspection report. This service request has been closed."
+    },
+    {
+     "unique_key": "56431183",
+     "agency": "DOHMH",
+     "resolution_description": "The NYC Health Department has responded to your service request. For inspection results, please call (212) 676-1600 or email infobfscs@health.nyc.gov to request an inspection report. This service request has been closed."
+    },
+    {
+     "unique_key": "56453217",
+     "agency": "DOHMH",
+     "resolution_description": "The NYC Health Department has responded to your service request. For inspection results, please call (212) 676-1600 or email infobfscs@health.nyc.gov to request an inspection report. This service request has been closed."
+    }
+   ]
+  },
+  "complaint_types": 193,
+  "complaint_descriptor_pairs": 953,
+  "pairs_seen_once": 136,
+  "complaint_type_case_variants": {
+   "appliance": [
+    "APPLIANCE",
+    "Appliance"
+   ],
+   "door/window": [
+    "DOOR/WINDOW",
+    "Door/Window"
+   ],
+   "electric": [
+    "ELECTRIC",
+    "Electric"
+   ],
+   "elevator": [
+    "ELEVATOR",
+    "Elevator"
+   ],
+   "flooring/stairs": [
+    "FLOORING/STAIRS",
+    "Flooring/Stairs"
+   ],
+   "general": [
+    "GENERAL",
+    "General"
+   ],
+   "heat/hot water": [
+    "HEAT/HOT WATER",
+    "Heat/Hot Water"
+   ],
+   "paint/plaster": [
+    "PAINT/PLASTER",
+    "Paint/Plaster"
+   ],
+   "plumbing": [
+    "PLUMBING",
+    "Plumbing"
+   ],
+   "safety": [
+    "SAFETY",
+    "Safety"
+   ]
+  },
+  "duration_hours_quantiles": {
+   "0.01": 0.0,
+   "0.25": 0.76,
+   "0.5": 7.63,
+   "0.75": 100.53,
+   "0.99": 12383.08
+  },
+  "status_values": {
+   "Closed": 190490,
+   "In Progress": 2285,
+   "Pending": 269,
+   "Open": 134,
+   "Unspecified": 87,
+   "Assigned": 79,
+   "Started": 23
+  },
+  "city_spellings_for_borough_queens_top": {
+   "JAMAICA": 4242,
+   "ASTORIA": 3338,
+   "FLUSHING": 2780,
+   "RIDGEWOOD": 2438,
+   "QUEENS": 2085,
+   "CORONA": 1811,
+   "FRESH MEADOWS": 1708,
+   "LONG ISLAND CITY": 1572
+  }
+ }
+}

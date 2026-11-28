@@ -329,22 +329,34 @@ class PIIStatistical(Detector):
         ref_text = " ".join(ref[self.TEXT].dropna().sample(min(20000, ref[self.TEXT].notna().sum()), random_state=0))
         common = {w for w in re.findall(r"\b[A-Z][a-z]+\b", ref_text)}
         self.names = {n for n in names if n not in common}
-        r = ref[self.TEXT].dropna().map(lambda s: max((len(m) for m in re.findall(r"\d+", re.sub(r"[\s().-]", "", s))), default=0))
+        # strings that recur across many reference texts are agency boilerplate (hotlines, emails, sentences);
+        # remove them before measuring how unusual a text is
+        from project_b.detectors.rules import boilerplate_contacts
+        self.allow = boilerplate_contacts(ref)
+        r = ref[self.TEXT].dropna().map(self._digit_run)
         self.max_digits = int(r.quantile(0.999))
         return self
+
+    def _digit_run(self, s: str) -> int:
+        from project_b.detectors.rules import PHONE, is_public_contact
+        for m in PHONE.findall(s):
+            if is_public_contact(m, getattr(self, "allow", set())):
+                s = s.replace(m, " ")
+        return max((len(m) for m in re.findall(r"\d+", re.sub(r"[\s().-]", "", s))), default=0)
 
     def detect(self, batch):
         if self.TEXT not in batch.columns:
             return Result(False)
+        from project_b.detectors.rules import EMAIL, contact_key
         why = {}
         for i, s in batch[self.TEXT].fillna("").items():
-            run = max((len(m) for m in re.findall(r"\d+", re.sub(r"[\s().-]", "", s))), default=0)
+            run = self._digit_run(s)
+            emails = [e for e in EMAIL.findall(s) if contact_key(e) not in self.allow]
             if run >= max(self.max_digits + 1, 10):
-                why[i] = f"a {run}-digit run (reference 99.9th pct: {self.max_digits})"
-            elif "@" in s:
-                why[i] = "an '@' sign, never seen in reference resolution text"
+                why[i] = f"a {run}-digit run not seen in reference text (reference 99.9th pct: {self.max_digits})"
+            elif emails:
+                why[i] = f"an email address {emails[0]!r} that is not agency boilerplate"
             else:
-                m = re.search(r"\b([A-Z][a-z]+)\s+(?:[A-Z]\.?\s+)?([A-Z][a-z']+)\b", s)
                 for m in re.finditer(r"\b([A-Z][a-z]+)\s+([A-Z][a-z']+(?:\s[A-Z][a-z]+)?)\b", s):
                     if m.group(1) in self.names:
                         why[i] = f"a likely person name {m.group(0)!r} (first name in NYC name list, rare in 311 text)"

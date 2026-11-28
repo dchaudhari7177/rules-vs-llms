@@ -82,7 +82,8 @@ def clean_rows(df: pd.DataFrame, valid_pairs: set | None = None, zip_borough: di
     ok &= t["incident_zip"].fillna("").str.fullmatch(r"\d{5}") & t["borough"].notna() & (t["borough"] != "Unspecified")
     ok &= t["status"].eq("Closed") & t["resolution_description"].notna()
     ok &= t["complaint_type"].notna() & t["descriptor"].notna() & t["agency"].notna()
-    ok &= ~t["resolution_description"].fillna("").str.contains(r"\d{3}[\s.-]?\d{3}[\s.-]?\d{4}|@", regex=True)
+    # Agency hotline numbers/emails in resolution text are kept on purpose: they are normal 2023 data
+    # (~3% of rows) and a PII detector must not alarm on them.
     if zip_borough is not None:
         ok &= t["incident_zip"].map(zip_borough).eq(t["borough"])
     if valid_pairs is not None:

@@ -208,11 +208,39 @@ class StatusKeywords(Detector):
                                            f"{txt[i][:90]!r}")
 
 
+TOLL_FREE = ("800", "888", "877", "866", "855", "844", "833")
+
+
+def contact_key(s: str) -> str:
+    return re.sub(r"\D", "", s)[-10:] if "@" not in s else s.lower()
+
+
+def is_public_contact(s: str, allow: set[str]) -> bool:
+    """Agency boilerplate seen in reference data, or a toll-free number (never a private line)."""
+    k = contact_key(s)
+    return k in allow or ("@" not in s and k[:3] in TOLL_FREE)
+
+
+def boilerplate_contacts(ref: pd.DataFrame, min_rows: int = 3) -> set[str]:
+    """Phone numbers and emails that recur across reference rows: agency hotlines, not personal data."""
+    counts: dict[str, int] = {}
+    for v in ref["resolution_description"].dropna():
+        for m in set(PHONE.findall(v)) | set(EMAIL.findall(v)):
+            k = contact_key(m)
+            counts[k] = counts.get(k, 0) + 1
+    return {k for k, n in counts.items() if n >= min_rows}
+
+
 class PIIRegex(Detector):
-    problem, family, name = "l", "rule", "regex: phone numbers and emails"
+    problem, family, name = "l", "rule", "regex: phones/emails not on the agency-hotline allowlist"
     TEXT = ["resolution_description", "descriptor", "incident_address"]
 
+    def fit(self, ref, lookups):
+        self.allow = boilerplate_contacts(ref) if ref is not None else set()
+        return self
+
     def detect(self, batch):
+        allow = getattr(self, "allow", set())
         flags = pd.Series(False, index=batch.index)
         found = {}
         for c in self.TEXT:
@@ -220,10 +248,11 @@ class PIIRegex(Detector):
                 continue
             s = batch[c].fillna("")
             for i, v in s.items():
-                m = PHONE.search(v) or EMAIL.search(v)
-                if m:
-                    flags[i] = True
-                    found.setdefault(i, (c, m.group(0)))
+                for m in list(PHONE.finditer(v)) + list(EMAIL.finditer(v)):
+                    if not is_public_contact(m.group(0), allow):
+                        flags[i] = True
+                        found.setdefault(i, (c, m.group(0)))
+                        break
         return flags_result(flags, lambda i: f"Row {i}: {found[i][0]} contains personal data {found[i][1]!r}")
 
 

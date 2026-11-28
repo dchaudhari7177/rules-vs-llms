@@ -29,7 +29,7 @@ import pandas as pd
 from project_b.common import RESULTS, SCHEMA
 from project_b.injector import PROBLEMS, BATCH_LEVEL, clean_rows, inject, make_batches, reference_lookups, split_reference
 
-BATCH, N_CLEAN, N_BAD, RATE = 2000, 10, 10, 0.02
+BATCH, N_CLEAN, N_BAD, RATE, N_RAW = 2000, 10, 10, 0.02, 5
 CPU_USD_PER_HOUR = 0.05
 
 
@@ -39,6 +39,7 @@ class Setup:
     lookups: dict
     clean: list[pd.DataFrame]
     bad: dict  # problem -> list[Injected]
+    raw: list[pd.DataFrame]  # unfiltered July-December batches: real-world alert volume
 
 
 _SETUP: Setup | None = None
@@ -53,7 +54,8 @@ def setup() -> Setup:
         clean = make_batches(pool, N_CLEAN, BATCH, seed=1)
         bad = {p: [inject(b, p, RATE, seed=100 + k, ref=lookups) for k, b in enumerate(make_batches(pool, N_BAD, BATCH, seed=2))]
                for p in PROBLEMS}
-        _SETUP = Setup(ref, lookups, clean, bad)
+        raw = make_batches(ev.reset_index(drop=True), N_RAW, BATCH, seed=4)
+        _SETUP = Setup(ref, lookups, clean, bad, raw)
     return _SETUP
 
 
@@ -112,6 +114,13 @@ def measure(det, problem: str, s: Setup | None = None, n_bad: int | None = None,
         if r.row_flags is not None:
             fp_clean += int(r.row_flags.sum())
             clean_rows_n += len(b)
+    raw_alert = raw_flag = raw_rows = 0
+    for b in s.raw:
+        r = det.detect(b)
+        raw_alert += r.batch_alert
+        if r.row_flags is not None:
+            raw_flag += int(r.row_flags.sum())
+            raw_rows += len(b)
     rows_reviewed = getattr(det, "rows_reviewed", None)
     llm_rows = rows_reviewed() if callable(rows_reviewed) else rows
     cpu_cost_per_m = t_cpu / 3600 * CPU_USD_PER_HOUR * 1e6 / rows
@@ -125,6 +134,8 @@ def measure(det, problem: str, s: Setup | None = None, n_bad: int | None = None,
         "rows_per_s": rows / (t_cpu + llm["lat"] / 1000) if (t_cpu + llm["lat"]) else None,
         "usd_per_m_rows": round(cpu_cost_per_m + llm_cost_per_m, 4),
         "llm_calls": llm["calls"],
+        "raw_batch_alert": raw_alert / len(s.raw),
+        "raw_row_flag_rate": raw_flag / raw_rows if raw_rows else None,
         "explain": explain_score(alerts_all),
         "example_alert": next((a for a in alerts_all if not a.startswith("...")), ""),
     }
@@ -150,7 +161,7 @@ def main() -> None:
     df = pd.DataFrame(rows)
     with pd.option_context("display.width", 200, "display.max_columns", 20):
         print(df[["problem", "family", "batch_detection", "batch_false_alarm", "row_recall", "row_precision",
-                  "row_fpr", "rows_per_s", "explain"]].round(4).to_string(index=False))
+                  "row_fpr", "raw_batch_alert", "raw_row_flag_rate", "explain"]].round(4).to_string(index=False))
 
 
 if __name__ == "__main__":
