@@ -45,29 +45,31 @@ def _month_where(m: int) -> str:
 def fetch() -> pd.DataFrame:
     """One month at a time: the indexed date filter keeps each query small (a year-wide
     'like' scan with large offsets took >10 minutes per page)."""
+    from concurrent.futures import ThreadPoolExecutor
+
     suffix = " AND (" + " OR ".join(f"unique_key like '%{s}'" for s in SUFFIXES) + ")"
-    frames = []
-    for m in range(1, 13):
-        offset = 0
-        while True:
-            params = {"$select": ",".join(COLUMNS), "$where": _month_where(m) + suffix, "$order": "unique_key",
-                      "$limit": PAGE, "$offset": offset}
-            for attempt in range(5):
-                try:
-                    r = requests.get(API, params=params, timeout=600)
-                    if r.ok:
-                        break
-                except requests.RequestException:
-                    pass
-                time.sleep(10 * (attempt + 1))
-            r.raise_for_status()
-            page = pd.read_csv(io.StringIO(r.text), dtype=str, keep_default_na=False)
-            frames.append(page)
-            print(f"  2023-{m:02d} offset {offset}: {len(page)} rows", file=sys.stderr, flush=True)
-            if len(page) < PAGE:
-                break
-            offset += PAGE
-    return pd.concat(frames, ignore_index=True)
+
+    def month(m: int) -> pd.DataFrame:
+        # one month of the 6% sample is ~16k rows, so one page; a server-side sort was the slow part
+        params = {"$select": ",".join(COLUMNS), "$where": _month_where(m) + suffix, "$limit": PAGE}
+        for attempt in range(5):
+            try:
+                r = requests.get(API, params=params, timeout=900)
+                if r.ok:
+                    break
+            except requests.RequestException:
+                pass
+            time.sleep(10 * (attempt + 1))
+        r.raise_for_status()
+        page = pd.read_csv(io.StringIO(r.text), dtype=str, keep_default_na=False)
+        assert len(page) < PAGE, "month exceeded one page; add pagination"
+        print(f"  2023-{m:02d}: {len(page)} rows", file=sys.stderr, flush=True)
+        return page
+
+    with ThreadPoolExecutor(max_workers=6) as pool:
+        frames = list(pool.map(month, range(1, 13)))
+    df = pd.concat(frames, ignore_index=True)
+    return df.sort_values("unique_key", key=lambda s: s.astype("int64")).reset_index(drop=True)
 
 
 def main() -> None:

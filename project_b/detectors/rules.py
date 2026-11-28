@@ -21,9 +21,9 @@ LAT, LON = (40.49, 40.92), (-74.27, -73.68)
 PHONE = re.compile(r"(?<![\d-])(?:\+?1[\s.-]?)?\(?\d{3}\)?[\s.-]?\d{3}[\s.-]?\d{4}(?![\d-])")
 EMAIL = re.compile(r"[\w.+-]+@[\w-]+\.[a-zA-Z]{2,}")
 OPEN = {"Open", "In Progress", "Assigned", "Pending", "Started", "Unspecified"}
-DONE_WORDS = re.compile(r"\b(resolved|closed|completed|took action|repaired|fixed|no evidence|observed|"
+DONE_WORDS = re.compile(r"\b(?:resolved|closed|completed|took action|repaired|fixed|no evidence|observed|"
                         r"determined|has been addressed|was inspected|issued a)\b", re.I)
-PENDING_WORDS = re.compile(r"\b(will be (?:inspected|assigned|reviewed)|being reviewed|has been received|"
+PENDING_WORDS = re.compile(r"\b(?:will be (?:inspected|assigned|reviewed)|being reviewed|has been received|"
                            r"no action has been taken|will inspect|an inspector will)\b", re.I)
 
 
