@@ -1,0 +1,14 @@
+{
+ "model": "qwen2.5:3b",
+ "provider": "ollama",
+ "namespace": "b_llm_rows/i1",
+ "key": "eac383fde7bd53103282ff6f",
+ "repeat": 0,
+ "temperature": 0.0,
+ "prompt_sha256": "249621e0f95ce43007ea395dcd0eb83a7cc0a9567247b70a6f3546e9a25feef2",
+ "text": "{\n  \"issues\": [\n    {\n      \"row_id\": 1400,\n      \"problem\": \"closed_before_created\",\n      \"explanation\": \"closed_date (2023-11-27T09:27:51.000) is earlier than created_date (2023-11-03T10:33:23.000)\"\n    }\n  ]\n}",
+ "input_tokens": 9229,
+ "output_tokens": 97,
+ "latency_ms": 64110.1,
+ "recorded_at": "2026-11-28T17:55:16"
+}

@@ -120,6 +120,22 @@ def report_b() -> None:
                                          ("ex", "Explains (0-3)")],
                                   {"bd": pct0, "fa": pct0, "rr": pct, "rp": pct, "fpr": lambda v: f"{100 * v:.3f}%",
                                    "cost": lambda v: f"${v:,.2f}", "tput": lambda v: f"{v:,.0f}", "ex": lambda v: f"{v:.1f}"})
+    det = []
+    for p, m in llm_pp.items():
+        if "recall" in m:
+            det.append({"p": f"{p}. {PROBLEMS[p]}", "rs": m["recall"], "ra": m.get("recall_any_type"), "fs": m["fpr"],
+                        "fa": m.get("fpr_any_type")})
+    s_ = llm.get("summary") or {}
+    blocks["b_llm_detail"] = (table(det, [("p", "Problem"), ("rs", "Recall, right label"), ("ra", "Recall, any label"),
+                                          ("fs", "FPR, right label"), ("fa", "FPR, any label")],
+                                    {"rs": pct, "ra": pct, "fs": pct, "fa": pct}) +
+                              "\n\n" +
+                              f"Model {s_.get('model')}: {s_.get('calls')} calls, {s_.get('rows_reviewed')} rows reviewed, "
+                              f"{s_.get('input_tokens'):,} input / {s_.get('output_tokens'):,} output tokens "
+                              f"(≈{s_.get('input_tokens', 0) / max(s_.get('rows_reviewed', 1), 1):.0f} input tokens per row), "
+                              f"{s_.get('rows_per_s_sequential', 0):.2f} rows/s on this laptop, "
+                              f"${s_.get('usd_per_m_rows_row_review', 0):,.0f} per million rows at Gemini 2.5 Flash prices."
+                              if det else "_not recorded_")
     ex = []
     for fam in ("rules", "stats"):
         for m in b[fam]:

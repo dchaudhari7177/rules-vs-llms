@@ -1,0 +1,14 @@
+{
+ "model": "qwen2.5:3b",
+ "provider": "ollama",
+ "namespace": "b_llm_rows/e1",
+ "key": "2dfc9b40cac45281b9303807",
+ "repeat": 0,
+ "temperature": 0.0,
+ "prompt_sha256": "6a7c595bfe0e781870d9aa38446c93dfd338cb9f66415bccd4354333f9dadb5c",
+ "text": "{\n  \"issues\": [\n    {\n      \"row_id\": 2016,\n      \"problem\": \"null_spike_one_agency\",\n      \"explanation\": \"NYC Parks (agency) suddenly has a field missing far more than usual (resolution_description)\"\n    },\n    {\n      \"row_id\": 2037,\n      \"problem\": \"null_spike_one_agency\",\n      \"explanation\": \"NYC Parks (agency) suddenly has a field missing far more than usual (resolution_description)\"\n    }\n  ]\n}",
+ "input_tokens": 9266,
+ "output_tokens": 114,
+ "latency_ms": 84499.5,
+ "recorded_at": "2026-11-28T17:47:57"
+}

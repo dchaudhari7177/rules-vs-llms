@@ -1,0 +1,14 @@
+{
+ "model": "qwen2.5:3b",
+ "provider": "ollama",
+ "namespace": "b_llm_batch/g0",
+ "key": "49b81f63b5ea3e0c78e54e21",
+ "repeat": 0,
+ "temperature": 0.0,
+ "prompt_sha256": "9e06505bd88bfe79b16ce9413e1c0a01e93687a6905dac35a2ee971ccaf28d88",
+ "text": "{ \"issues\": [ { \"problem\": \"null_spike_one_agency\", \"explanation\": \"The HPD agency has a significant number of rows with missing latitude and longitude values compared to other agencies. This could indicate a data entry issue or a specific data collection pattern for this agency.\" } ] }",
+ "input_tokens": 9567,
+ "output_tokens": 64,
+ "latency_ms": 87260.1,
+ "recorded_at": "2026-11-28T18:13:20"
+}

@@ -1,0 +1,14 @@
+{
+ "model": "qwen2.5:3b",
+ "provider": "ollama",
+ "namespace": "b_llm_rows/j1",
+ "key": "c8ea63d95daafc1ff161c18a",
+ "repeat": 0,
+ "temperature": 0.0,
+ "prompt_sha256": "c4432308ead0898e0b447ced14a5f012f1d088b99941e1721b24a1ad1c0620aa",
+ "text": "{\n  \"issues\": [\n    {\n      \"row_id\": 1513,\n      \"problem\": \"lat_lon_swapped\",\n      \"explanation\": \"Latitude and longitude are swapped (NYC latitude is ~40.5-40.9, longitude ~-73.7)\"\n    },\n    {\n      \"row_id\": 1978,\n      \"problem\": \"lat_lon_swapped\",\n      \"explanation\": \"Latitude and longitude are swapped (NYC latitude is ~40.5-40.9, longitude ~-73.7)\"\n    },\n    {\n      \"row_id\": 1932,\n      \"problem\": \"lat_lon_swapped\",\n      \"explanation\": \"Latitude and longitude are swapped (NYC latitude is ~40.5-40.9, longitude ~-73.7)\"\n    }\n  ]\n}",
+ "input_tokens": 9297,
+ "output_tokens": 190,
+ "latency_ms": 86644.0,
+ "recorded_at": "2026-11-28T17:57:57"
+}

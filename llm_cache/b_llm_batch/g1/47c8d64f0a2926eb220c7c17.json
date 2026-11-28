@@ -1,0 +1,14 @@
+{
+ "model": "qwen2.5:3b",
+ "provider": "ollama",
+ "namespace": "b_llm_batch/g1",
+ "key": "47c8d64f0a2926eb220c7c17",
+ "repeat": 0,
+ "temperature": 0.0,
+ "prompt_sha256": "8e137992212bd63fa9168311d70eaf3756ce1f7da3b652e9e91393f958871799",
+ "text": "{ \"issues\": [ { \"problem\": \"null_spike_one_agency\", \"explanation\": \"The latitude and longitude values for the DOT agency are null, which is a significant issue as these are expected to contain geographical coordinates.\" } ] }",
+ "input_tokens": 9466,
+ "output_tokens": 52,
+ "latency_ms": 83944.7,
+ "recorded_at": "2026-11-28T18:14:44"
+}

@@ -1,0 +1,14 @@
+{
+ "model": "qwen2.5:3b",
+ "provider": "ollama",
+ "namespace": "b_llm_rows/h1",
+ "key": "2cb38e20d372ec936b94d83b",
+ "repeat": 0,
+ "temperature": 0.0,
+ "prompt_sha256": "ea86aaf2b925deb826e24ada86cdfa8698c0714af565636d511cf8c25a949e71",
+ "text": "{\n  \"issues\": [\n    {\n      \"row_id\": 1935,\n      \"problem\": \"null_spike_one_agency\",\n      \"explanation\": \"One agency's rows suddenly have a field missing far more than usual (HPD)\"\n    }\n  ]\n}",
+ "input_tokens": 9181,
+ "output_tokens": 61,
+ "latency_ms": 63435.9,
+ "recorded_at": "2026-11-28T17:52:58"
+}

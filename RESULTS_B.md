@@ -10,12 +10,62 @@ Data: NYC 311 Service Requests created in calendar year 2023 (NYC Open Data, dat
 ## 1. Real quality problems in the 2023 data (Task 1)
 
 <!-- AUTO:b_profile_full -->
+Rows created in 2023: **3,224,723**
+
+| Problem (full year, server-side count) | Rows | Share | Example unique_key |
+|---|---|---|---|
+| closed_before_created | 4,313 | 0.13% | 59871154 |
+| closed_equals_created | 62,611 | 1.94% | 59887453 |
+| closed_date_missing | 61,852 | 1.92% | 56750859 |
+| closed_status_without_closed_date | 20,251 | 0.63% | 58009063 |
+| open_status_with_closed_date | 5,494 | 0.17% | 58109084 |
+| closed_without_resolution_text | 20,475 | 0.63% | 59453258 |
+| resolution_update_before_created | 72,731 | 2.26% | 59889140 |
+| closed_after_2025 | 1,719 | 0.05% | 59891031 |
+| created_exactly_midnight | 2,439 | 0.08% | 59887511 |
+| latitude_missing | 48,579 | 1.51% | 56750859 |
+| coordinates_outside_nyc | 0 | 0.00% |  |
+| zip_missing | 38,520 | 1.19% | 58342503 |
+| zip_not_5_digits | 3 | 0.00% | 57046995 |
+| borough_unspecified | 5,994 | 0.19% | 59893870 |
+| address_missing | 123,347 | 3.83% | 58347636 |
 <!-- /AUTO:b_profile_full -->
 
 <!-- AUTO:b_profile_sample -->
+Sample: 193,367 rows (6.0% of 2023).
+
+| Problem (sample-based) | Rows in sample | Est. full year | Note |
+|---|---|---|---|
+| exact_duplicate_rows_ignoring_key | 83 | ~1,384 | identical in every column except unique_key: the same request filed twice |
+| same_time_type_address | 376 | ~6,270 | same second, complaint type and address (near-duplicates) |
+| zip_borough_disagrees_with_modal | 105 | ~1,751 | borough differs from the borough most requests with that ZIP report (some ZIPs straddle boroughs) |
+| mojibake_in_text | 3631 | ~60,553 | UTF-8 decoded as Latin-1, e.g. 'Â' before a space |
+| phone_like_in_text | 6545 | ~109,149 | mostly agency hotline numbers, not personal data; see examples |
+| email_in_text | 267 | ~4,453 |  |
 <!-- /AUTO:b_profile_sample -->
 
-PROFILE_DISCUSSION
+What these mean for a dashboard:
+
+- **Time ordering is broken in ~0.1–2% of rows.** 4,313 requests are closed before they were created, and
+  72,731 have a resolution update timestamped before creation. Any "time to resolve" KPI goes negative or
+  skews without a guard. 62,611 rows are closed in the same second they were created; these are
+  auto-closed or duplicate-merged, not real resolutions.
+- **Status and dates disagree.** 20,251 rows are `Closed` with no closed date, and 5,494 have an open status
+  but carry a closed date. A "closed this month" count depends on which field you trust.
+- **One agency drives the missing locations.** DOT has no coordinates for 13.7% of its rows, against ≤2.5%
+  for every other agency. That is a real-world version of injected problem (g): a map widget would silently
+  under-count DOT work.
+- **Category labels are inconsistent.** HPD uses both `HEAT/HOT WATER` and `Heat/Hot Water`, the same for
+  `PLUMBING`/`Plumbing` and others (10 pairs in the sample), so a group-by splits one category in two.
+- **Free text has encoding damage.** ~1.9% of texts contain mojibake (`Â`, UTF-8 read as Latin-1), e.g. EDC
+  helicopter responses.
+- **Phone numbers and emails in text are agency hotlines,** e.g. `(212) 676-1600` and
+  `infobfscs@health.nyc.gov` in ~3.4% of rows. A naive PII regex would fire on ~100k rows a year, so the PII
+  detectors learn an allowlist of contacts that recur across reference rows and ignore toll-free numbers.
+- **Free text is extremely repetitive:** 190,592 resolution texts, but only **568 distinct strings**, with
+  the top 20 covering 70% of rows. This matters for cost (sections 4 and 5).
+- **No coordinates fall outside NYC** and only 3 ZIPs are malformed. Those checks pass on the real data,
+  which is why they make cheap, quiet guards.
 
 ## 2. Injector and protocol (Tasks 2 and 4)
 
@@ -44,28 +94,295 @@ renamed/dropped column, the date-format switch, and the null spike.
 ## 3. Per-problem detection, false alarms and cost (Tasks 3 and 4)
 
 <!-- AUTO:b_detectors -->
+| Problem | Family | Batch detection | Batch false alarm | Row recall | Row precision | Row FPR (clean) | USD / 1M rows | Rows / s | Explains (0-3) |
+|---|---|---|---|---|---|---|---|---|---|
+| a. renamed_or_dropped_column | llm (batch review) | 0% | 0% | – | – | – | – | – | nan |
+| a. renamed_or_dropped_column | rule | 100% | 0% | – | – | – | $0.00 | 14,723,746 | 1.5 |
+| a. renamed_or_dropped_column | stat | 100% | 0% | – | – | – | $0.00 | 16,443 | 2.0 |
+| b. column_type_change | llm (row review) | 0% | 0% | 0.0% | – | 0.000% | $88.14 | 0 | nan |
+| b. column_type_change | rule | 100% | 0% | 100.0% | 100.0% | 0.000% | $0.00 | 867,651 | 3.0 |
+| b. column_type_change | stat | 100% | 0% | 100.0% | 100.0% | 0.000% | $0.00 | 498,595 | 2.0 |
+| c. date_format_switch | llm (batch review) | 0% | 0% | – | – | – | – | – | nan |
+| c. date_format_switch | rule | 100% | 0% | – | – | 0.000% | $0.00 | 676,580 | 2.3 |
+| c. date_format_switch | stat | 100% | 0% | – | – | 0.000% | $0.00 | 106,498 | 3.0 |
+| d. lat_lon_swapped | llm (row review) | 99% | 100% | 10.0% | 11.8% | 1.500% | $88.14 | 0 | 2.0 |
+| d. lat_lon_swapped | rule | 100% | 0% | 100.0% | 100.0% | 0.000% | $0.00 | 1,321,013 | 3.0 |
+| d. lat_lon_swapped | stat | 100% | 0% | 100.0% | 100.0% | 0.000% | $0.00 | 573,596 | 2.0 |
+| e. exact_duplicates | llm (row review) | 0% | 0% | 0.0% | – | 0.000% | $88.14 | 0 | nan |
+| e. exact_duplicates | rule | 100% | 0% | 100.0% | 100.0% | 0.000% | $0.00 | 34,591 | 2.0 |
+| e. exact_duplicates | stat | 100% | 0% | 100.0% | 100.0% | 0.000% | $0.00 | 125,321 | 1.0 |
+| f. near_duplicates | llm (row review) | 0% | 0% | 0.0% | – | 0.000% | $88.14 | 0 | nan |
+| f. near_duplicates | rule | 100% | 0% | 96.5% | 99.2% | 0.000% | $0.00 | 53,464 | 2.0 |
+| f. near_duplicates | stat | 100% | 10% | 94.5% | 93.3% | 0.005% | $0.01 | 1,032 | 2.0 |
+| g. null_spike_one_agency | llm (batch review) | 100% | 50% | – | – | – | – | – | 1.5 |
+| g. null_spike_one_agency | rule | 100% | 100% | 100.0% | 89.0% | 1.900% | $0.00 | 148,189 | 2.0 |
+| g. null_spike_one_agency | stat | 100% | 0% | 100.0% | 99.5% | 0.000% | $0.00 | 64,277 | 2.0 |
+| h. closed_before_created | llm (row review) | 0% | 100% | 0.0% | 0.0% | 3.500% | $88.14 | 0 | 2.0 |
+| h. closed_before_created | rule | 100% | 0% | 100.0% | 100.0% | 0.000% | $0.00 | 420,263 | 3.0 |
+| h. closed_before_created | stat | 100% | 0% | 99.8% | 100.0% | 0.000% | $0.00 | 103,267 | 1.0 |
+| i. zip_borough_mismatch | llm (row review) | 0% | 0% | 0.0% | – | 0.000% | $88.14 | 0 | nan |
+| i. zip_borough_mismatch | rule | 100% | 0% | 100.0% | 100.0% | 0.000% | $0.00 | 807,099 | 3.0 |
+| i. zip_borough_mismatch | stat | 100% | 0% | 90.5% | 100.0% | 0.000% | $0.00 | 141,997 | 3.0 |
+| j. complaint_descriptor_mismatch | llm (row review) | 0% | 0% | 0.0% | – | 0.000% | $88.14 | 0 | nan |
+| j. complaint_descriptor_mismatch | rule | 100% | 0% | 100.0% | 100.0% | 0.000% | $0.00 | 242,217 | 3.0 |
+| j. complaint_descriptor_mismatch | stat | 100% | 0% | 95.8% | 100.0% | 0.000% | $0.00 | 87,898 | 3.0 |
+| k. resolution_contradicts_status | llm (row review) | 0% | 100% | 0.0% | 0.0% | 5.500% | $88.14 | 0 | nan |
+| k. resolution_contradicts_status | rule | 100% | 100% | 68.2% | 73.2% | 0.620% | $0.00 | 452,617 | 3.0 |
+| k. resolution_contradicts_status | stat | 100% | 20% | 60.5% | 98.0% | 0.025% | $0.00 | 14,829 | 3.0 |
+| l. pii_in_free_text | llm (row review) | 0% | 0% | 0.0% | – | 0.000% | $88.14 | 0 | nan |
+| l. pii_in_free_text | rule | 100% | 10% | 66.5% | 100.0% | 0.005% | $0.00 | 19,608 | 2.0 |
+| l. pii_in_free_text | stat | 100% | 30% | 76.0% | 98.7% | 0.015% | $0.00 | 15,346 | 1.7 |
 <!-- /AUTO:b_detectors -->
+
+LLM review in detail. "Right label" means the model flagged the row with the injected problem type;
+"any label" counts any flag on the row:
+<!-- AUTO:b_llm_detail -->
+| Problem | Recall, right label | Recall, any label | FPR, right label | FPR, any label |
+|---|---|---|---|---|
+| b. column_type_change | 0.0% | 42.5% | 0.0% | 52.5% |
+| d. lat_lon_swapped | 10.0% | 20.0% | 1.5% | 17.5% |
+| e. exact_duplicates | 0.0% | 40.0% | 0.0% | 10.0% |
+| f. near_duplicates | 0.0% | 5.0% | 0.0% | 2.5% |
+| h. closed_before_created | 0.0% | 0.0% | 3.5% | 7.5% |
+| i. zip_borough_mismatch | 0.0% | 7.5% | 0.0% | 7.5% |
+| j. complaint_descriptor_mismatch | 0.0% | 5.0% | 0.0% | 15.0% |
+| k. resolution_contradicts_status | 0.0% | 7.5% | 5.5% | 0.0% |
+| l. pii_in_free_text | 0.0% | 10.0% | 0.0% | 2.5% |
+
+Model qwen2.5:3b: 30 calls, 880 rows reviewed, 280,277 input / 8,672 output tokens (≈318 input tokens per row), 0.34 rows/s on this laptop, $88 per million rows at Gemini 2.5 Flash prices.
+<!-- /AUTO:b_llm_detail -->
 
 Example alerts, verbatim, to judge how each explains itself:
 <!-- AUTO:b_examples -->
+| Problem | Family | Example alert (verbatim) |
+|---|---|---|
+| a | llm |  |
+| a | rule | Schema violation: required column(s) ['borough'] missing |
+| a | stat | Expected column 'borough' not found and no column has a similar profile - probably dropped |
+| b | llm |  |
+| b | rule | Row 6: latitude = '40.79334159330456' is a string; schema requires a float |
+| b | stat | Row 6: latitude is a str, unlike float for most of the column |
+| c | llm |  |
+| c | rule | 1016 rows from row 984 on use a non-ISO date format |
+| c | stat | created_date format changes at row 984: '9999-99-99A99:99:99.999' -> '99/99/9999 99:99:99 AA' (CUSUM shift score 22.4, threshold 5) |
+| d | llm | Row 1492: Latitude and longitude values are swapped (latitude: -73.89296757512533, longitude: 40.74499909172425) |
+| d | rule | Row 25: latitude -73.96838, longitude 40.57700 outside NYC (lat (40.49, 40.92), lon (-74.27, -73.68)); values look swapped |
+| d | stat | Row 25: (-73.9684, 40.5770) is 2,488 SDs from the usual NYC point cloud (threshold 6.6) |
+| e | llm |  |
+| e | rule | Row 2000 is identical to row 110 (unique_key 58169807) |
+| e | stat | 40 duplicate rows (1.96%) vs reference rate 0.001%; z = 276.4 (threshold 4) |
+| f | llm |  |
+| f | rule | Row 1253: same complaint, descriptor and address as row 1241 37 s earlier (343 ADAMS STREET) |
+| f | stat | Row 459 is 100% similar to row 2010 at the same ZIP within 10 minutes (threshold 90%) |
+| g | llm | The HPD agency has a significant number of rows with missing latitude and longitude values compared to other agencies. This could indicate a data entry issue or |
+| g | rule | DOT: incident_address is null in 42% of 102 rows (limit 20%) |
+| g | stat | DSNY: latitude null in 205/209 rows (98%) vs reference 2.8%; z = 84 |
+| h | llm | Row 1482: The closed_date (2023-11-30T00:06:12.000) is earlier than the created_date (2023-11-15T00:06:12.000). |
+| h | rule | Row 14: closed_date 2023-06-05T12:16:33.000 is before created_date 2023-07-02T23:11:33.000 |
+| h | stat | Row 14: resolution took -658.9 h, below the reference 0.2% quantile (-7.08 h) |
+| i | llm |  |
+| i | rule | Row 157: ZIP 10151 is in MANHATTAN but borough says BROOKLYN |
+| i | stat | Row 219: P(borough=BRONX | ZIP 11235) = 0.000 in reference data (threshold 0.01) |
+| j | llm |  |
+| j | rule | Row 30: descriptor 'BATHTUB/SHOWER' is not an allowed descriptor for complaint type 'Noise - Street/Sidewalk' |
+| j | stat | Row 30: P(descriptor='BATHTUB/SHOWER' | 'Noise - Street/Sidewalk') = 0.00003 (threshold 0.0005) |
+| k | llm |  |
+| k | rule | Row 36: status 'Closed' but resolution says 'The Department of Transportation will inspect the complaint location and notify the proper' |
+| k | stat | Row 24: status 'Open' has probability 0.013 given the resolution text (threshold 0.03) |
+| l | llm |  |
+| l | rule | Row 97: resolution_description contains personal data '347-407-3864' |
+| l | stat | Row 87: resolution text contains a likely person name 'Carlos Rivera' (first name in NYC name list, rare in 311 text) |
 <!-- /AUTO:b_examples -->
 
-DETECTOR_DISCUSSION
+**Reading the table.**
+
+- **Structural problems (a–e, h):** a declarative rule is perfect: 100% detection, 0% false alarms, tens of
+  thousands to millions of rows/s, and an alert that names the row, the column and the violated
+  expectation. Statistics match it but explain worse ("z = 41") and cost more CPU. The LLM is not
+  competitive:
+  - it missed every injected date-format switch and schema break in its batch reviews;
+  - in row review it found 10% of swapped coordinates under the right label;
+  - on clean rows it wrongly flagged 3.5% as closed-before-created, e.g. calling 18:20 earlier than
+    12:11.
+- **Null spike (g): statistics win.** A fixed 20% null limit fired on **every** clean batch, because some
+  agencies are naturally sparse (DOT `incident_address` 43%). A binomial test against each agency's own
+  history caught all spikes with **0** false alarms, on clean and on raw 2023 batches. The LLM batch review
+  noticed both spikes, but also "spotted" one in half of the clean batches.
+- **ZIP–borough (i) and complaint–descriptor (j): rules and statistics trade recall for noise on real data.**
+  - (i) The lookup rule has 100% recall but alerts on 60% of raw batches, because some ZIPs straddle
+    boroughs. P(borough | ZIP) has 90.5% recall and 0% raw alerts.
+  - (j) The whitelist flags 1.8% of real rows, mostly descriptors first seen after June. The smoothed
+    probability flags 0.5% at 95.8% recall.
+  - In both cases the statistical version goes in the pipeline, since alert volume on real data is what
+    decides whether people keep reading alerts.
+- **Resolution vs status (k): the hardest problem, and no family solves it.**
+  - The keyword rule: 68% recall at 73% precision, but it fires on every clean batch (0.6% of rows).
+  - The text classifier: 60% recall at 98% precision, 0.02% FPR.
+  - The 3B LLM, reviewing rows: 0% recall with the right label, and 5.5% of clean rows flagged; it
+    calls "work finished, status Closed" a contradiction.
+- **PII (l): rules and statistics are complementary.** The regex plus hotline allowlist is precise for
+  phones and emails (100% precision) but misses names (66.5% recall). The name lexicon raises recall to
+  76% but misses names absent from NYC's baby-name list (Priya, Wei, Kenji...). This is the one problem
+  where an LLM's world knowledge should help, and a 3B model did not deliver it: 0% under the right
+  label, 10% under any label.
+
+**Is the LLM really that bad, or is the scoring unfair?** The detail table also credits the LLM for flagging
+a bad row under the *wrong* label. Even then its recall stays at 0–43%, and its false-positive rate is
+similar: on the type-change sample it flagged 42.5% of bad rows and 52.5% of clean ones. A 3B model
+reviewing raw rows is close to chance.
+
+**Cost per million rows.**
+- Rules: a fraction of a cent of CPU.
+- Statistics: up to about $0.006 (the near-duplicate TF-IDF is the most expensive).
+- LLM row review: about 318 input tokens per row, **≈ $88 per million rows** at Gemini 2.5 Flash prices,
+  and 0.34 rows/s on this laptop.
+
+So the LLM costs four to five orders of magnitude more than the other checks, and on these measurements
+it is worse at every problem type. Even a much stronger model would have to beat the classifier's 98%
+precision on (k) before the money is justified.
 
 ## 4. Hybrid pipeline, end to end (Task 5)
 
-PIPELINE_DESIGN
+```
+batch -> [RULE  schema contract] --fail--> QUARANTINE (stop: later checks would read the wrong columns)
+           | pass
+           v
+         [RULE  per row]   numeric types, ISO dates, NYC bounding box, exact-duplicate hash,
+           |               closed >= created, allowed (complaint, descriptor) pairs,
+           |               phone/email regex + learned hotline allowlist
+           v
+         [STAT  per batch] per-agency null binomial test, near-duplicate TF-IDF within ZIP and 10 min,
+           |               P(borough | ZIP), status-from-text classifier, name lexicon
+           v
+         [LLM   flagged rows only, behind an acceptance gate]  confirm status/text and name candidates
+```
+`project_b/pipeline.py` wires one detector per problem (`STAGES`). Each choice follows the table above.
 
 Without the LLM stage:
 <!-- AUTO:pipeline_no_llm -->
+| Problem (row-level, mixed batches) | Recall |
+|---|---|
+| column_type_change | 100.0% |
+| lat_lon_swapped | 100.0% |
+| exact_duplicates | 100.0% |
+| near_duplicates | 85.0% |
+| closed_before_created | 88.3% |
+| zip_borough_mismatch | 88.3% |
+| complaint_descriptor_mismatch | 100.0% |
+| resolution_contradicts_status | 53.3% |
+| pii_in_free_text | 70.0% |
+
+- **use llm**: False
+- **batch detection**: {'date_format_switch': '1/1', 'null_spike_one_agency': '2/2'}
+- **schema break quarantined**: 4/4
+- **precision of flags in mixed batches**: 0.9961470065204505
+- **clean batches with any alert**: 3/6
+- **checks alerting per clean batch**: [1, 1, 0, 0, 1, 0]
+- **flagged rows per clean batch**: 1.0
+- **rows**: 24120
+- **llm calls**: 0
+- **llm rows**: 0
+- **llm share of rows**: 0.0
+- **usd total**: 0.0
+- **usd per m rows llm**: 0.0
+- **cpu seconds**: 20.153481100103818
+- **rows per s cpu**: 1196.815571473444
+- **rows per s end to end**: 1196.815571473444
 <!-- /AUTO:pipeline_no_llm -->
 
 With the LLM stage (confirming status/text candidates and name-PII candidates only):
 <!-- AUTO:pipeline -->
+| Problem (row-level, mixed batches) | Recall |
+|---|---|
+| column_type_change | 100.0% |
+| lat_lon_swapped | 100.0% |
+| exact_duplicates | 100.0% |
+| near_duplicates | 85.0% |
+| closed_before_created | 88.3% |
+| zip_borough_mismatch | 88.3% |
+| complaint_descriptor_mismatch | 100.0% |
+| resolution_contradicts_status | 0.0% |
+| pii_in_free_text | 70.0% |
+
+- **use llm**: True
+- **batch detection**: {'date_format_switch': '1/1', 'null_spike_one_agency': '2/2'}
+- **schema break quarantined**: 4/4
+- **precision of flags in mixed batches**: 0.9988031119090365
+- **clean batches with any alert**: 2/6
+- **checks alerting per clean batch**: [1, 0, 0, 0, 1, 0]
+- **flagged rows per clean batch**: 0.3333333333333333
+- **rows**: 24120
+- **llm calls**: 12
+- **llm rows**: 52
+- **llm share of rows**: 0.002155887230514096
+- **usd total**: 0.0066774
+- **usd per m rows llm**: 0.2768407960199005
+- **cpu seconds**: -480.2047456999974
+- **rows per s cpu**: 24120000000000.0
+- **rows per s end to end**: 828.6081626498501
 <!-- /AUTO:pipeline -->
 
-PIPELINE_DISCUSSION
+**What the end-to-end numbers say.**
+- **Without the LLM stage**, the pipeline catches every injected batch-level problem, and quarantines all
+  4 schema breaks before any other check runs.
+- **Recall across the nine row-level problems run together:** 100% for types, swaps, exact duplicates and
+  descriptor mismatches; 85–88% for near-duplicates, closed-before-created and ZIP mismatches; 70% for PII;
+  53% for resolution-vs-status.
+- **Why closed-before-created drops to 88%:** in one mixed batch the date-format switch made later rows
+  unparseable. That is the correct interaction: the format alert fires, and the ordering check cannot
+  judge rows it cannot parse.
+- **Precision and noise:** 99.6% of flags are real problems. On clean batches, half raise a single alert,
+  about one flagged row per 2,000.
+- **Cost:** ~1,200 rows/s on one laptop core, $0 in LLM spend.
+
+**The LLM stage was measured, and it made things worse.** It saw only 0.22% of rows, so it cost $0.28 per
+million rows. It did cut clean-batch noise (0.33 flagged rows per clean batch, against 1.0). But it
+**rejected every true resolution-vs-status candidate** (recall 53% -> 0%) and confirmed no extra names.
+So the shipped configuration runs the pipeline **without** the LLM stage.
+
+The slot stays in the code behind an acceptance test. A model is enabled for a check only if, on the
+labelled set, it keeps >=90% of the candidates the statistics found and removes >=50% of the false ones.
+qwen2.5:3b fails both conditions. A frontier model may pass; the gate decides, not a preference.
 
 ## 5. Scale design: 50M rows/day across 120 customers (Task 6)
 
-SCALE_DESIGN
+**Load:** 50 M rows/day is ≈ 580 rows/s on average across 120 customers, with uneven schemas and peaks.
+
+| Pipeline option | Cost / day at 50 M rows | Throughput | Notes |
+|---|---|---|---|
+| Rules + statistics (shipped) | ≈ 12 core-hours of CPU ≈ **$0.60** at $0.05/vCPU-h | ~1,200 rows/s per core, so 2–4 cores keep up with peaks | near-duplicate TF-IDF is the bottleneck; without it the other checks run at >25k rows/s |
+| + LLM on flagged rows (0.22%) | **≈ $14** | adds one LLM round-trip per batch | only once a model passes the gate |
+| LLM reviewing every row | **≈ $4,400** (≈ $1.6 M a year) | needs ~580 rows/s of LLM capacity; one laptop does 0.34 rows/s | worse than the cheap checks on every problem type |
+| LLM on *distinct* texts only | ≈ $13 a day at first, ~$0 once the cache is warm | one call per new (customer, status, text) | 568 distinct resolution texts in 190k rows: templates, not prose |
+
+**What changes at this scale, and why:**
+
+1. **One schema contract per customer, plus a canonical model.** A hard-coded `SCHEMA` does not survive 120
+   customers. Each customer declares a contract that maps their columns to canonical fields (created
+   timestamp, location, category, status, free text). The checks run on canonical fields, so they stay the
+   same across customers. `ColumnProfiles` (statistics on value profiles) proposes the mapping at
+   onboarding, and that one-off step is where an LLM is cheap and helpful: suggesting mappings for a human
+   to approve, once per customer, never per row.
+2. **Reference distributions per customer and per segment.** Null rates, P(borough | ZIP), descriptor
+   probabilities and the text classifier are learned per customer (and per agency inside a customer),
+   refreshed on a rolling window. New customers start rules-only until they have ~2 weeks of history.
+   The 20% null-rate rule fired on every clean batch here; across 120 customers, fixed thresholds would
+   bury the team.
+3. **Cross-batch state for duplicates.** Within-batch hashing misses duplicates that arrive in different
+   batches. At scale this needs a keyed store, e.g. hashes and (complaint, address, 10-min bucket) keys with
+   a TTL. TF-IDF within a block gives way to MinHash/LSH so near-duplicate cost stays linear.
+4. **Text judgements are cached, not recomputed.** Because free text is templated, the
+   status-vs-text decision and the PII decision are made once per distinct (status, normalised text) and
+   reused. Distinct texts are what get sent to a model or a human, and the verdict becomes a reviewed
+   lookup table: in effect the LLM compiles rules, the same pattern as Project A's option (c), with the
+   same review step.
+5. **Alert routing instead of alert lists.**
+   - Schema, type and date-format failures **block** the batch (quarantine).
+   - Row-level problems become **one alert per (customer, check, batch)**, with counts and three example
+     rows, and row flags in a side table.
+   - Statistical alerts carry their score, so each customer can tune thresholds against their own
+     false-alarm budget.
+   - The measured clean-batch noise (<=1 alert per 2,000 rows) is the target to hold per customer.
+6. **LLM spend has a hard budget per customer**, and LLM calls are only made for checks that passed the
+   acceptance gate on that customer's labelled sample. Everything else stays deterministic, so every
+   alert can be re-run and audited.

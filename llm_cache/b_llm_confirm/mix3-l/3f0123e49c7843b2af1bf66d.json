@@ -1,0 +1,14 @@
+{
+ "model": "qwen2.5:3b",
+ "provider": "ollama",
+ "namespace": "b_llm_confirm/mix3-l",
+ "key": "3f0123e49c7843b2af1bf66d",
+ "repeat": 0,
+ "temperature": 0.0,
+ "prompt_sha256": "2c74ab68c1ef90d22f888368f8533c3075896a2982f77ae28f0728d88b801e04",
+ "text": "{\"verdicts\": [{\"row_id\": 683, \"has_problem\": false, \"explanation\": \"The complaint_type 'Food Establishment' and descriptor 'Toilet Facility' do not suggest personal information in the free text field.\"}]}",
+ "input_tokens": 855,
+ "output_tokens": 56,
+ "latency_ms": 40970.8,
+ "recorded_at": "2026-11-28T18:19:47"
+}

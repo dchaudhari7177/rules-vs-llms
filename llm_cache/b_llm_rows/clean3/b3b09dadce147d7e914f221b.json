@@ -1,0 +1,14 @@
+{
+ "model": "qwen2.5:3b",
+ "provider": "ollama",
+ "namespace": "b_llm_rows/clean3",
+ "key": "b3b09dadce147d7e914f221b",
+ "repeat": 0,
+ "temperature": 0.0,
+ "prompt_sha256": "4ec4e3f74e225fdbd8e07fdf06fff2f5c47d8a0357bb5994ab6ad9fdaf1d1225",
+ "text": "{\n  \"issues\": [\n    {\n      \"row_id\": 1436,\n      \"problem\": \"resolution_contradicts_status\",\n      \"explanation\": \"The resolution_description says the work is finished while the status is still 'Closed', indicating the issue may still exist.\"\n    },\n    {\n      \"row_id\": 1467,\n      \"problem\": \"resolution_contradicts_status\",\n      \"explanation\": \"The resolution_description says the work is finished while the status is still 'Closed', indicating the issue may still exist.\"\n    },\n    {\n      \"row_id\": 1720,\n      \"problem\": \"resolution_contradicts_status\",\n      \"explanation\": \"The resolution_description says the work is finished while the status is still 'Closed', indicating the issue may still exist.\"\n    },\n    {\n      \"row_id\": 1934,\n      \"problem\": \"resolution_contradicts_status\",\n      \"explanation\": \"The resolution_description says the work is finished while the status is still 'Closed', indicating the issue may still exist.\"\n    }\n  ]\n}",
+ "input_tokens": 9378,
+ "output_tokens": 230,
+ "latency_ms": 89644.1,
+ "recorded_at": "2026-11-28T17:37:42"
+}

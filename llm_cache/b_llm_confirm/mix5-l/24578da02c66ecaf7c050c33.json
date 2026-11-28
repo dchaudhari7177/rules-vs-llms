@@ -1,0 +1,14 @@
+{
+ "model": "qwen2.5:3b",
+ "provider": "ollama",
+ "namespace": "b_llm_confirm/mix5-l",
+ "key": "24578da02c66ecaf7c050c33",
+ "repeat": 0,
+ "temperature": 0.0,
+ "prompt_sha256": "beb7d7989861fb198589c18faa99be25bf2cc4ed51addce1b2b836b383bb3aa5",
+ "text": "{\"verdicts\": [{\"row_id\": 801, \"has_problem\": false, \"explanation\": \"The resolution_description field contains a phone number (718 286 - 0823) which is not personal data and does not violate the 'pii_in_free_text' rule.\"}]}",
+ "input_tokens": 844,
+ "output_tokens": 72,
+ "latency_ms": 48417.6,
+ "recorded_at": "2026-11-28T18:22:12"
+}

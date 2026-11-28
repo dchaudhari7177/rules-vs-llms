@@ -1,0 +1,14 @@
+{
+ "model": "qwen2.5:3b",
+ "provider": "ollama",
+ "namespace": "b_llm_batch/a0",
+ "key": "02d376e61f6eb4ab32757b4d",
+ "repeat": 0,
+ "temperature": 0.0,
+ "prompt_sha256": "15e6de1c7eae85c1e8f6da2a377e257c1786ca86d9a56e428251ab069a29414e",
+ "text": "{ \"issues\": [ { \"problem\": \"null_spike_one_agency\", \"explanation\": \"The HPD agency has a significantly higher percentage of missing values (100%) compared to other agencies, which is unusual and could indicate a data quality issue.\" } ] }",
+ "input_tokens": 9273,
+ "output_tokens": 59,
+ "latency_ms": 89128.8,
+ "recorded_at": "2026-11-28T18:05:14"
+}

@@ -1,0 +1,14 @@
+{
+ "model": "qwen2.5:3b",
+ "provider": "ollama",
+ "namespace": "b_llm_rows/k0",
+ "key": "1157758996a5e80a2564a73c",
+ "repeat": 0,
+ "temperature": 0.0,
+ "prompt_sha256": "1fa526dee06d6acef7bf7c44fbfb4933240a3f93ceee3ec666caff34e5709d37",
+ "text": "{\n  \"issues\": [\n    {\n      \"row_id\": 1449,\n      \"problem\": \"lat_lon_swapped\",\n      \"explanation\": \"The latitude and longitude values are swapped (latitude should be ~40.63681412369008, longitude should be ~-74.00713401358979)\"\n    },\n    {\n      \"row_id\": 1556,\n      \"problem\": \"lat_lon_swapped\",\n      \"explanation\": \"The latitude and longitude values are swapped (latitude should be ~40.80671783223256, longitude should be ~-73.91319438308068)\"\n    }\n  ]\n}",
+ "input_tokens": 9096,
+ "output_tokens": 178,
+ "latency_ms": 83905.0,
+ "recorded_at": "2026-11-28T17:59:21"
+}

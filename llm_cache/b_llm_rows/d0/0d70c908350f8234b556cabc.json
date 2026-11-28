@@ -1,0 +1,14 @@
+{
+ "model": "qwen2.5:3b",
+ "provider": "ollama",
+ "namespace": "b_llm_rows/d0",
+ "key": "0d70c908350f8234b556cabc",
+ "repeat": 0,
+ "temperature": 0.0,
+ "prompt_sha256": "b3b36e72dca53a38d3f2fb83494588966badf9f47cd165b597a90da1fcedb78c",
+ "text": "{\n  \"issues\": [\n    {\n      \"row_id\": 1492,\n      \"problem\": \"lat_lon_swapped\",\n      \"explanation\": \"Latitude and longitude values are swapped (latitude: -73.89296757512533, longitude: 40.74499909172425)\"\n    },\n    {\n      \"row_id\": 1948,\n      \"problem\": \"lat_lon_swapped\",\n      \"explanation\": \"Latitude and longitude values are swapped (latitude: -73.89453002205781, longitude: 40.710932595519296)\"\n    },\n    {\n      \"row_id\": 1969,\n      \"problem\": \"lat_lon_swapped\",\n      \"explanation\": \"Latitude and longitude values are swapped (latitude: -73.93447136609144, longitude: 40.66269270775408)\"\n    },\n    {\n      \"row_id\": 25,\n      \"problem\": \"lat_lon_swapped\",\n      \"explanation\": \"Latitude and longitude values are swapped (latitude: -73.96838286444817, longitude: 40.57699815831079)\"\n    },\n    {\n      \"row_id\": 1280,\n      \"problem\": \"lat_lon_swapped\",\n      \"explanation\": \"Latitude and longitude values are swapped (latitude: 40.77341539117291, longitude: -73.96327833692494)\"\n    }\n  ]}",
+ "input_tokens": 9498,
+ "output_tokens": 409,
+ "latency_ms": 93884.0,
+ "recorded_at": "2026-11-28T17:43:12"
+}

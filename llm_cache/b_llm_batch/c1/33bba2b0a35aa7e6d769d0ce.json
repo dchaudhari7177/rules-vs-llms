@@ -1,0 +1,14 @@
+{
+ "model": "qwen2.5:3b",
+ "provider": "ollama",
+ "namespace": "b_llm_batch/c1",
+ "key": "33bba2b0a35aa7e6d769d0ce",
+ "repeat": 0,
+ "temperature": 0.0,
+ "prompt_sha256": "ebe950edbd0558cb3c6637f33a1c4f88e885cee55a0feed67cc519ed1e946f3f",
+ "text": "{\n  \"issues\": [\n    {\n      \"problem\": \"renamed_or_dropped_column\",\n      \"explanation\": \"The 'agency_name' column is missing from today's batch. It was present in the reference data.\"\n    },\n    {\n      \"problem\": \"null_spike_one_agency\",\n      \"explanation\": \"For the agency 'HPD', there are significantly more null values in the 'latitude' and 'longitude' columns compared to other agencies. This is a spike that needs investigation.\"\n    }\n  ]\n}",
+ "input_tokens": 9450,
+ "output_tokens": 111,
+ "latency_ms": 90171.8,
+ "recorded_at": "2026-11-28T18:11:52"
+}

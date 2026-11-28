@@ -1,0 +1,14 @@
+{
+ "model": "qwen2.5:3b",
+ "provider": "ollama",
+ "namespace": "b_llm_batch/c0",
+ "key": "00b55a431cce4a39d0e43ef0",
+ "repeat": 0,
+ "temperature": 0.0,
+ "prompt_sha256": "88d895baf7c25ae54972229049341039156e4937c6b77887f47edb5e3198d1f5",
+ "text": "{ \"issues\": [ { \"problem\": \"lat_lon_swapped\", \"explanation\": \"The latitude and longitude values are provided as floats, which could indicate swapped values. For example, the latitude value 40.68926895544534 is a float, which should be the longitude value, not the latitude.\" } ] }",
+ "input_tokens": 9489,
+ "output_tokens": 79,
+ "latency_ms": 74837.6,
+ "recorded_at": "2026-11-28T18:10:22"
+}

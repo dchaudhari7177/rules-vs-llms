@@ -1,0 +1,14 @@
+{
+ "model": "qwen2.5:3b",
+ "provider": "ollama",
+ "namespace": "b_llm_confirm/clean2-l",
+ "key": "2c42998247f556b0fc678fad",
+ "repeat": 0,
+ "temperature": 0.0,
+ "prompt_sha256": "b42837b2d5cdd208cc3464692c3ed7c1708d46667be3bcbaf769628f202b326d",
+ "text": "{\"verdicts\": [{\"row_id\": 601, \"has_problem\": false, \"explanation\": \"The resolution_description field contains a public contact number, which is not considered personal information and does not violate the 'pii_in_free_text' rule.\"}]}",
+ "input_tokens": 628,
+ "output_tokens": 60,
+ "latency_ms": 41260.7,
+ "recorded_at": "2026-11-28T18:24:26"
+}

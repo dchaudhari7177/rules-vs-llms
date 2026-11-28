@@ -1,0 +1,14 @@
+{
+ "model": "qwen2.5:3b",
+ "provider": "ollama",
+ "namespace": "b_llm_batch/a1",
+ "key": "1b50aaeee973477761607f82",
+ "repeat": 0,
+ "temperature": 0.0,
+ "prompt_sha256": "9db0ba40df08030bf2532a1df72677fe1f7a83e2081765195a432c5f7cfc1ae6",
+ "text": "{ \"issues\": [ { \"problem\": \"null_spike_one_agency\", \"explanation\": \"The DOT agency has a high percentage of null values in the latitude and longitude columns, which is unusual and could indicate a data quality issue.\" } ] }",
+ "input_tokens": 9264,
+ "output_tokens": 54,
+ "latency_ms": 72375.2,
+ "recorded_at": "2026-11-28T18:06:26"
+}

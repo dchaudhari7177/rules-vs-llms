@@ -1,0 +1,14 @@
+{
+ "model": "qwen2.5:3b",
+ "provider": "ollama",
+ "namespace": "b_llm_rows/b1",
+ "key": "e7bc990c5ed6937da0b0ad08",
+ "repeat": 0,
+ "temperature": 0.0,
+ "prompt_sha256": "7f68f369adacae5e4c50bb464e3c21382a326fb3d5a0b65889b3c604b545751b",
+ "text": "{\n  \"issues\": [\n    {\n      \"row_id\": 1968,\n      \"problem\": \"null_spike_one_agency\",\n      \"explanation\": \"One agency's rows suddenly have a field missing far more than usual (DEP)\"\n    },\n    {\n      \"row_id\": 1956,\n      \"problem\": \"null_spike_one_agency\",\n      \"explanation\": \"One agency's rows suddenly have a field missing far more than usual (NYPD)\"\n    },\n    {\n      \"row_id\": 195,\n      \"problem\": \"null_spike_one_agency\",\n      \"explanation\": \"One agency's rows suddenly have a field missing far more than usual (NYPD)\"\n    },\n    {\n      \"row_id\": 1383,\n      \"problem\": \"null_spike_one_agency\",\n      \"explanation\": \"One agency's rows suddenly have a field missing far more than usual (HPD)\"\n    },\n    {\n      \"row_id\": 1112,\n      \"problem\": \"null_spike_one_agency\",\n      \"explanation\": \"One agency's rows suddenly have a field missing far more than usual (EDC)\"\n    },\n    {\n      \"row_id\": 1860,\n      \"problem\": \"null_spike_one_agency\",\n      \"explanation\": \"One agency's rows suddenly have a field missing far more than usual (HPD)\"\n    }\n  ]\n\n}",
+ "input_tokens": 9173,
+ "output_tokens": 310,
+ "latency_ms": 90590.7,
+ "recorded_at": "2026-11-28T17:41:38"
+}

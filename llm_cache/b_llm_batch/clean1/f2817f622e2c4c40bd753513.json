@@ -1,0 +1,14 @@
+{
+ "model": "qwen2.5:3b",
+ "provider": "ollama",
+ "namespace": "b_llm_batch/clean1",
+ "key": "f2817f622e2c4c40bd753513",
+ "repeat": 0,
+ "temperature": 0.0,
+ "prompt_sha256": "f2de519e090b3100288fa0f64db509640f13fe2e38dd0c21b6b6abb1b4138842",
+ "text": "{ \"issues\": [ { \"problem\": \"lat_lon_swapped\", \"explanation\": \"The latitude and longitude values are provided as floats, which is expected. However, the presence of latitude and longitude values is crucial for the data quality. Missing latitude and longitude values for some rows could indicate a problem.\" } ] }",
+ "input_tokens": 9523,
+ "output_tokens": 67,
+ "latency_ms": 84574.7,
+ "recorded_at": "2026-11-28T18:09:06"
+}

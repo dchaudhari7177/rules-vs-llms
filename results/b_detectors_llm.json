@@ -1,0 +1,145 @@
+{
+ "summary": {
+  "model": "qwen2.5:3b",
+  "calls": 30,
+  "rows_reviewed": 880,
+  "input_tokens": 280277,
+  "output_tokens": 8672,
+  "usd_per_m_rows_row_review": 88.13591666666666,
+  "rows_per_s_sequential": 0.3422927953901251,
+  "clean_chunk_fp_by_type": {
+   "renamed_or_dropped_column": 0,
+   "column_type_change": 0,
+   "date_format_switch": 0,
+   "lat_lon_swapped": 0,
+   "exact_duplicates": 0,
+   "near_duplicates": 0,
+   "null_spike_one_agency": 1,
+   "closed_before_created": 5,
+   "zip_borough_mismatch": 0,
+   "complaint_descriptor_mismatch": 0,
+   "resolution_contradicts_status": 11,
+   "pii_in_free_text": 0
+  },
+  "clean_rows_seen": 160
+ },
+ "per_problem": {
+  "b": {
+   "recall": 0.0,
+   "fpr": 0.0,
+   "explain": NaN,
+   "example": "",
+   "recall_any_type": 0.425,
+   "fpr_any_type": 0.525,
+   "precision_at_2pct": null,
+   "batch_detection_full_review": 0.0,
+   "batch_false_alarm_full_review": 0.0
+  },
+  "d": {
+   "recall": 0.1,
+   "fpr": 0.015,
+   "explain": 2.0,
+   "example": "Row 1492: Latitude and longitude values are swapped (latitude: -73.89296757512533, longitude: 40.74499909172425)",
+   "recall_any_type": 0.2,
+   "fpr_any_type": 0.175,
+   "precision_at_2pct": 0.11764705882352941,
+   "batch_detection_full_review": 0.9852191170585654,
+   "batch_false_alarm_full_review": 0.9999999999999254
+  },
+  "e": {
+   "recall": 0.0,
+   "fpr": 0.0,
+   "explain": NaN,
+   "example": "",
+   "recall_any_type": 0.4,
+   "fpr_any_type": 0.1,
+   "precision_at_2pct": null,
+   "batch_detection_full_review": 0.0,
+   "batch_false_alarm_full_review": 0.0
+  },
+  "f": {
+   "recall": 0.0,
+   "fpr": 0.0,
+   "explain": NaN,
+   "example": "",
+   "recall_any_type": 0.05,
+   "fpr_any_type": 0.025,
+   "precision_at_2pct": null,
+   "batch_detection_full_review": 0.0,
+   "batch_false_alarm_full_review": 0.0
+  },
+  "h": {
+   "recall": 0.0,
+   "fpr": 0.035,
+   "explain": 2.0,
+   "example": "Row 1482: The closed_date (2023-11-30T00:06:12.000) is earlier than the created_date (2023-11-15T00:06:12.000).",
+   "recall_any_type": 0.0,
+   "fpr_any_type": 0.075,
+   "precision_at_2pct": 0.0,
+   "batch_detection_full_review": 0.0,
+   "batch_false_alarm_full_review": 1.0
+  },
+  "i": {
+   "recall": 0.0,
+   "fpr": 0.0,
+   "explain": NaN,
+   "example": "",
+   "recall_any_type": 0.075,
+   "fpr_any_type": 0.075,
+   "precision_at_2pct": null,
+   "batch_detection_full_review": 0.0,
+   "batch_false_alarm_full_review": 0.0
+  },
+  "j": {
+   "recall": 0.0,
+   "fpr": 0.0,
+   "explain": NaN,
+   "example": "",
+   "recall_any_type": 0.05,
+   "fpr_any_type": 0.15,
+   "precision_at_2pct": null,
+   "batch_detection_full_review": 0.0,
+   "batch_false_alarm_full_review": 0.0
+  },
+  "k": {
+   "recall": 0.0,
+   "fpr": 0.055,
+   "explain": NaN,
+   "example": "",
+   "recall_any_type": 0.075,
+   "fpr_any_type": 0.0,
+   "precision_at_2pct": 0.0,
+   "batch_detection_full_review": 0.0,
+   "batch_false_alarm_full_review": 1.0
+  },
+  "l": {
+   "recall": 0.0,
+   "fpr": 0.0,
+   "explain": NaN,
+   "example": "",
+   "recall_any_type": 0.1,
+   "fpr_any_type": 0.025,
+   "precision_at_2pct": null,
+   "batch_detection_full_review": 0.0,
+   "batch_false_alarm_full_review": 0.0
+  },
+  "a": {
+   "batch_detection": 0.0,
+   "batch_false_alarm": 0.0,
+   "explain": NaN,
+   "example": ""
+  },
+  "c": {
+   "batch_detection": 0.0,
+   "batch_false_alarm": 0.0,
+   "explain": NaN,
+   "example": ""
+  },
+  "g": {
+   "batch_detection": 1.0,
+   "batch_false_alarm": 0.5,
+   "explain": 1.5,
+   "example": "The HPD agency has a significant number of rows with missing latitude and longitude values compared to other agencies. This could indicate a data entry issue or a specific data collection pattern for this agency."
+  }
+ }
+}

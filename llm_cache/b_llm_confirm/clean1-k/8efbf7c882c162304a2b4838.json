@@ -1,0 +1,14 @@
+{
+ "model": "qwen2.5:3b",
+ "provider": "ollama",
+ "namespace": "b_llm_confirm/clean1-k",
+ "key": "8efbf7c882c162304a2b4838",
+ "repeat": 0,
+ "temperature": 0.0,
+ "prompt_sha256": "d7bb51971997043e82b77649594a10f8706abb68486fbb99f6acf4f782029ccb",
+ "text": "{\"verdicts\": [{\"row_id\": 465, \"has_problem\": false, \"explanation\": \"Both rows have a resolution_description that advises waiting 35 days for DCWP to complete an inspection, which is consistent with the closed_date being after the created_date.\"}]}",
+ "input_tokens": 1409,
+ "output_tokens": 63,
+ "latency_ms": 43998.4,
+ "recorded_at": "2026-11-28T18:23:43"
+}

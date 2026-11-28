@@ -83,6 +83,7 @@ def eval_pipeline(use_llm: bool = True) -> dict:
         "flagged_rows_per_clean_batch": clean_flagged / N_MIX_CLEAN,
         "rows": rows, "llm_calls": calls, "llm_rows": llm_rows, "llm_share_of_rows": llm_rows / rows,
         "usd_total": cost, "usd_per_m_rows_llm": cost / rows * 1e6,
+        # replay mode: secs is pure CPU (cached LLM answers are instant); add the recorded LLM latency
         "cpu_seconds": secs, "rows_per_s_cpu": rows / secs,
         "rows_per_s_end_to_end": rows / (secs + lat / 1000),
     }

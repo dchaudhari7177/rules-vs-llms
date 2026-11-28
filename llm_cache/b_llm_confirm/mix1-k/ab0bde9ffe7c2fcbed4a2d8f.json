@@ -1,0 +1,14 @@
+{
+ "model": "qwen2.5:3b",
+ "provider": "ollama",
+ "namespace": "b_llm_confirm/mix1-k",
+ "key": "ab0bde9ffe7c2fcbed4a2d8f",
+ "repeat": 0,
+ "temperature": 0.0,
+ "prompt_sha256": "356c4b08b3fe74c45f77e81839363d9a11706760b180a32da10d3abb21be7deb",
+ "text": "{\"verdicts\": [{\"row_id\": 1055, \"has_problem\": false, \"explanation\": \"The status is 'In Progress', but the resolution_description indicates the Police Department took action, which contradicts the 'In Progress' status.\"}]}",
+ "input_tokens": 1825,
+ "output_tokens": 58,
+ "latency_ms": 44932.1,
+ "recorded_at": "2026-11-28T18:17:34"
+}

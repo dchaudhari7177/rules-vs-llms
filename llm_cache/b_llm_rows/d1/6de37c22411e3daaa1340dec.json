@@ -1,0 +1,14 @@
+{
+ "model": "qwen2.5:3b",
+ "provider": "ollama",
+ "namespace": "b_llm_rows/d1",
+ "key": "6de37c22411e3daaa1340dec",
+ "repeat": 0,
+ "temperature": 0.0,
+ "prompt_sha256": "55ffdebb4bebe8bda8189d140b16a5b2de873048513642839517b477bc7ea82c",
+ "text": "{\n  \"issues\": [\n    {\n      \"row_id\": 1055,\n      \"problem\": \"lat_lon_swapped\",\n      \"explanation\": \"Latitude and longitude are swapped (NYC latitude is ~40.5-40.9, longitude ~-74.3 to -73.7)\"\n    },\n    {\n      \"row_id\": 1068,\n      \"problem\": \"lat_lon_swapped\",\n      \"explanation\": \"Latitude and longitude are swapped (NYC latitude is ~40.5-40.9, longitude ~-74.3 to -73.7)\"\n    },\n    {\n      \"row_id\": 1172,\n      \"problem\": \"closed_before_created\",\n      \"explanation\": \"closed_date (2023-10-19T11:47:59.000) is earlier than created_date (2023-10-05T11:23:30.000)\"\n    },\n    {\n      \"row_id\": 1279,\n      \"problem\": \"closed_before_created\",\n      \"explanation\": \"closed_date (2023-10-26T16:25:05.000) is earlier than created_date (2023-10-24T00:04:30.000)\"\n    },\n    {\n      \"row_id\": 149,\n      \"problem\": \"closed_before_created\",\n      \"explanation\": \"closed_date (2023-07-15T07:06:49.000) is earlier than created_date (2023-07-13T13:14:17.000)\"\n    },\n    {\n      \"row_id\": 1589,\n      \"problem\": \"closed_before_created\",\n      \"explanation\": \"closed_date (2023-11-27T17:40:38.000) is earlier than created_date (2023-11-20T12:09:06.000)\"\n    },\n    {\n      \"row_id\": 1519,\n      \"problem\": \"closed_before_created\",\n      \"explanation\": \"closed_date (2023-11-15T20:50:03.000) is earlier than created_date (2023-11-14T17:09:56.000)\"\n    },\n    {\n      \"row_id\": 1571,\n      \"problem\": \"closed_before_created\",\n      \"explanation\": \"closed_date (2023-11-18T02:07:19.000) is earlier than created_date (2023-11-18T01:40:29.000)\"\n    },\n    {\n      \"row_id\": 1867,\n      \"problem\": \"closed_before_created\",\n      \"explanation\": \"closed_date (2024-01-02T18:22:22.000) is earlier than created_date (2023-12-18T10:36:38.000)\"\n    },\n    {\n      \"row_id\": 1853,\n      \"problem\": \"closed_before_created\",\n      \"explanation\": \"closed_date (2023-12-17T18:42:45.000) is earlier than created_date (2023-12-17T17:16:33.000)\"\n    }\n  ]\n}",
+ "input_tokens": 9302,
+ "output_tokens": 838,
+ "latency_ms": 99752.0,
+ "recorded_at": "2026-11-28T17:44:52"
+}

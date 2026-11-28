@@ -1,0 +1,14 @@
+{
+ "model": "qwen2.5:3b",
+ "provider": "ollama",
+ "namespace": "b_llm_confirm/mix3-k",
+ "key": "2f10f472011d483d7f514f58",
+ "repeat": 0,
+ "temperature": 0.0,
+ "prompt_sha256": "e085cf094ac2f0a7214ea44f83955e5e99bc96b62898e9366f03e54cf37226bf",
+ "text": "{\"verdicts\": [{\"row_id\": 1073, \"has_problem\": false, \"explanation\": \"The status is 'Closed' but the resolution description indicates ongoing action, which contradicts the status.\"}]}",
+ "input_tokens": 1486,
+ "output_tokens": 50,
+ "latency_ms": 41743.0,
+ "recorded_at": "2026-11-28T18:19:06"
+}

@@ -1,0 +1,14 @@
+{
+ "model": "qwen2.5:3b",
+ "provider": "ollama",
+ "namespace": "b_llm_batch/clean0",
+ "key": "a3b1e1e57305ec94d9a64098",
+ "repeat": 0,
+ "temperature": 0.0,
+ "prompt_sha256": "e3f1a8716f240c7fd7f12d0cd5182bb92f11b0d71773ca26c2ec888bde6b6e65",
+ "text": "{ \"issues\": [ { \"problem\": \"null_spike_one_agency\", \"explanation\": \"The DOT agency has a significant number of rows with missing latitude and longitude values compared to other agencies. This could indicate a data entry issue or a specific data collection problem for DOT.\" } ] }",
+ "input_tokens": 9697,
+ "output_tokens": 62,
+ "latency_ms": 75075.1,
+ "recorded_at": "2026-11-28T18:07:42"
+}

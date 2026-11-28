@@ -70,6 +70,7 @@ def run(model: str | None = None) -> dict:
     for p in ROW_PROBLEMS:
         name = PROBLEMS[p]
         tp = fn = fp = n_clean = 0
+        any_tp = any_fp = 0
         alerts = []
         for k in range(LLM_BATCHES):
             inj = s.bad[p][k]
@@ -84,12 +85,16 @@ def run(model: str | None = None) -> dict:
             calls += 1; tokens_in += resp.input_tokens; tokens_out += resp.output_tokens
             latency_ms += resp.latency_ms; rows_reviewed += len(ids)
             hit = {it["row_id"] for it in issues if it["problem"] == name}
+            hit_any = {it["row_id"] for it in issues}
+            any_tp += len(hit_any & set(bad_ids)); any_fp += len(hit_any & set(clean_ids))
             tp += len(hit & set(bad_ids)); fn += len(set(bad_ids) - hit)
             fp += len(hit & set(clean_ids)); n_clean += len(clean_ids)
             alerts += [f"Row {it['row_id']}: {it['explanation']}" for it in issues if it["problem"] == name][:3]
         recall = tp / (tp + fn) if tp + fn else None
         fpr = (fp + fp_by_type[p]) / (n_clean + clean_rows_seen)
-        results[p] = {"recall": recall, "fpr": fpr, "explain": explain_score(alerts), "example": alerts[0] if alerts else ""}
+        results[p] = {"recall": recall, "fpr": fpr, "explain": explain_score(alerts), "example": alerts[0] if alerts else "",
+                      "recall_any_type": any_tp / (tp + fn) if tp + fn else None,
+                      "fpr_any_type": any_fp / n_clean if n_clean else None}
 
     for p in BATCH_PROBLEMS:
         name = PROBLEMS[p]

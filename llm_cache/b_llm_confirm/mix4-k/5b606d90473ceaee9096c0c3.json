@@ -1,0 +1,14 @@
+{
+ "model": "qwen2.5:3b",
+ "provider": "ollama",
+ "namespace": "b_llm_confirm/mix4-k",
+ "key": "5b606d90473ceaee9096c0c3",
+ "repeat": 0,
+ "temperature": 0.0,
+ "prompt_sha256": "b14fb3d6dd3d644d8b9e811526d5f4a42ce1a3a7f94fab755747addb2cf79116",
+ "text": "{\"verdicts\": [{\"row_id\": 13, \"has_problem\": false, \"explanation\": \"The status is 'Pending' and the resolution description indicates action was taken, which does not contradict the 'Pending' status.\"}]}",
+ "input_tokens": 1399,
+ "output_tokens": 53,
+ "latency_ms": 44812.4,
+ "recorded_at": "2026-11-28T18:20:34"
+}

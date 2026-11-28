@@ -1,0 +1,14 @@
+{
+ "model": "qwen2.5:3b",
+ "provider": "ollama",
+ "namespace": "b_llm_rows/clean0",
+ "key": "e9adcb2333ba480a6df6a186",
+ "repeat": 0,
+ "temperature": 0.0,
+ "prompt_sha256": "f181308e873981e9537849abaaf2c5e8c544a86938f2d86055dd01e93beca40f",
+ "text": "{\n  \"issues\": [\n    {\n      \"row_id\": 1941,\n      \"problem\": \"null_spike_one_agency\",\n      \"explanation\": \"One NYPD agency's rows suddenly have a field missing far more than usual (Noise - Residential)\"\n    }\n  ]\n}",
+ "input_tokens": 9319,
+ "output_tokens": 62,
+ "latency_ms": 78312.0,
+ "recorded_at": "2026-11-28T17:33:06"
+}
