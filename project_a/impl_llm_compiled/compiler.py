@@ -86,13 +86,10 @@ def _load(path: Path):
 
 
 def run(inp: TaxInput, fy: str = "2024-25", allow_unreviewed: bool = False) -> dict:
-    path = _module_path(fy, reviewed=True)
+    """Run the reviewed module, or with ``allow_unreviewed=True`` the raw LLM output (to measure it)."""
+    path = _module_path(fy, reviewed=not allow_unreviewed)
     if not path.exists():
-        if not allow_unreviewed:
-            raise LookupError(f"no reviewed compiled rules for FY {fy}")
-        path = _module_path(fy, reviewed=False)
-        if not path.exists():
-            raise LookupError(f"no compiled rules for FY {fy}")
+        raise LookupError(f"no {'raw' if allow_unreviewed else 'reviewed'} compiled rules for FY {fy}")
     return _load(path).compute(inp.to_dict())
 
 

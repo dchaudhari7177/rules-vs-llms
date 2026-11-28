@@ -23,8 +23,8 @@ from project_a.impl_rules.engine import calculate as rules_calculate, reconcile_
 from project_a.models import TaxInput
 
 DATA = Path(__file__).resolve().parent / "tests_data"
-SUBSET_SIZE = 60
-DETERMINISM_INPUTS = 5
+SUBSET_SIZE = 30  # a local 3B model takes ~50 s per request with the full rule text
+DETERMINISM_INPUTS = 3
 REPEATS = 10
 CPU_USD_PER_HOUR = 0.05
 

@@ -103,7 +103,7 @@ def trace_ok(regime: dict, fy: str) -> tuple[bool, str]:
     steps = regime.get("steps") or []
     if not steps:
         return False, "no steps"
-    bad = [s.get("clause") for s in steps if s.get("clause") not in ids]
+    bad = [s.get("clause") for s in steps if str(s.get("clause", "")).strip("[] ") not in ids]
     if bad:
         return False, f"unknown clauses {bad[:3]}"
     inc = sum(s["amount"] for s in steps if s.get("kind") == "income")
