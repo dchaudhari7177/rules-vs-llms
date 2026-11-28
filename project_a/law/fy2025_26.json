@@ -1,0 +1,234 @@
+{
+  "fy": "2025-26",
+  "ay": "2026-27",
+  "enacted_by": "Finance Act, 2025 (Act 7 of 2025), read with the Income-tax Act, 1961",
+  "sources": [
+    "https://www.incometax.gov.in/iec/foportal/help/individual/return-applicable-1",
+    "https://incometaxindia.gov.in/Pages/acts/income-tax-act.aspx",
+    "https://incometaxindia.gov.in/Pages/acts/finance-acts.aspx"
+  ],
+  "standard_deduction": {
+    "old": {
+      "amount": 50000,
+      "clause": "Sec 16(ia)"
+    },
+    "new": {
+      "amount": 75000,
+      "clause": "Sec 16(ia) proviso (unchanged by Finance Act 2025)"
+    }
+  },
+  "hra": {
+    "clause": "Sec 10(13A) read with Rule 2A",
+    "metro_pct": "0.50",
+    "non_metro_pct": "0.40",
+    "rent_excess_over_pct_of_salary": "0.10",
+    "metro_cities": [
+      "Delhi",
+      "Mumbai",
+      "Kolkata",
+      "Chennai"
+    ],
+    "allowed_in": [
+      "old"
+    ]
+  },
+  "house_property": {
+    "self_occupied_interest_cap": 200000,
+    "clause": "Sec 24(b) read with Sec 23(2) and Sec 71(3A)",
+    "allowed_in": [
+      "old"
+    ],
+    "new_regime_clause": "Sec 115BAC(2)(ii)"
+  },
+  "deductions": {
+    "80C": {
+      "cap": 150000,
+      "clause": "Sec 80C read with Sec 80CCE",
+      "allowed_in": [
+        "old"
+      ]
+    },
+    "80CCD(1B)": {
+      "cap": 50000,
+      "clause": "Sec 80CCD(1B)",
+      "allowed_in": [
+        "old"
+      ]
+    },
+    "80D_self": {
+      "cap": 25000,
+      "cap_if_senior": 50000,
+      "clause": "Sec 80D(2)(a), (4)",
+      "allowed_in": [
+        "old"
+      ]
+    },
+    "80D_parents": {
+      "cap": 25000,
+      "cap_if_senior": 50000,
+      "clause": "Sec 80D(2)(b), (4)",
+      "allowed_in": [
+        "old"
+      ]
+    },
+    "overall_limit_clause": "Sec 80A(2)"
+  },
+  "senior_age": 60,
+  "super_senior_age": 80,
+  "slabs": {
+    "old": {
+      "clause": "Finance Act 2025, First Schedule, Part III, Para A",
+      "below_60": [
+        [
+          250000,
+          "0.00"
+        ],
+        [
+          500000,
+          "0.05"
+        ],
+        [
+          1000000,
+          "0.20"
+        ],
+        [
+          null,
+          "0.30"
+        ]
+      ],
+      "60_to_79": [
+        [
+          300000,
+          "0.00"
+        ],
+        [
+          500000,
+          "0.05"
+        ],
+        [
+          1000000,
+          "0.20"
+        ],
+        [
+          null,
+          "0.30"
+        ]
+      ],
+      "80_plus": [
+        [
+          500000,
+          "0.00"
+        ],
+        [
+          1000000,
+          "0.20"
+        ],
+        [
+          null,
+          "0.30"
+        ]
+      ]
+    },
+    "new": {
+      "clause": "Sec 115BAC(1A)(iii), as amended by Finance Act 2025",
+      "all_ages": [
+        [
+          400000,
+          "0.00"
+        ],
+        [
+          800000,
+          "0.05"
+        ],
+        [
+          1200000,
+          "0.10"
+        ],
+        [
+          1600000,
+          "0.15"
+        ],
+        [
+          2000000,
+          "0.20"
+        ],
+        [
+          2400000,
+          "0.25"
+        ],
+        [
+          null,
+          "0.30"
+        ]
+      ]
+    }
+  },
+  "rebate_87a": {
+    "old": {
+      "income_limit": 500000,
+      "max_rebate": 12500,
+      "marginal_relief": false,
+      "clause": "Sec 87A"
+    },
+    "new": {
+      "income_limit": 1200000,
+      "max_rebate": 60000,
+      "marginal_relief": true,
+      "clause": "Sec 87A, second and third provisos, as amended by Finance Act 2025"
+    }
+  },
+  "surcharge": {
+    "clause": "Finance Act 2025, First Schedule, Part III, Para A (surcharge and marginal-relief provisos)",
+    "old": [
+      [
+        5000000,
+        "0.10"
+      ],
+      [
+        10000000,
+        "0.15"
+      ],
+      [
+        20000000,
+        "0.25"
+      ],
+      [
+        50000000,
+        "0.37"
+      ]
+    ],
+    "new": [
+      [
+        5000000,
+        "0.10"
+      ],
+      [
+        10000000,
+        "0.15"
+      ],
+      [
+        20000000,
+        "0.25"
+      ]
+    ],
+    "new_regime_cap_clause": "Proviso capping surcharge at 25% for Sec 115BAC(1A) income"
+  },
+  "cess": {
+    "rate": "0.04",
+    "clause": "Finance Act 2025, Sec 2 (Health and Education Cess)"
+  },
+  "rounding": {
+    "components": {
+      "mode": "drop_paise",
+      "clause": "Whole-rupee computation of tax, surcharge and cess (e-Filing calculator convention; Sec 288B governs the final figure)"
+    },
+    "total_income": {
+      "nearest": 10,
+      "clause": "Sec 288A"
+    },
+    "tax": {
+      "nearest": 10,
+      "clause": "Sec 288B"
+    }
+  }
+}
