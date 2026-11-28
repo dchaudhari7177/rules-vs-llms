@@ -36,25 +36,38 @@ OUT = Path(__file__).resolve().parent / "nyc311_2023_sample.parquet"
 PAGE = 50000
 
 
+def _month_where(m: int) -> str:
+    start = f"2023-{m:02d}-01T00:00:00"
+    end = f"2024-01-01T00:00:00" if m == 12 else f"2023-{m + 1:02d}-01T00:00:00"
+    return f"created_date >= '{start}' AND created_date < '{end}'"
+
+
 def fetch() -> pd.DataFrame:
-    where = WHERE_2023 + " AND (" + " OR ".join(f"unique_key like '%{s}'" for s in SUFFIXES) + ")"
-    frames, offset = [], 0
-    while True:
-        params = {"$select": ",".join(COLUMNS), "$where": where, "$order": "unique_key", "$limit": PAGE, "$offset": offset}
-        for attempt in range(5):
-            r = requests.get(API, params=params, timeout=300)
-            if r.ok:
+    """One month at a time: the indexed date filter keeps each query small (a year-wide
+    'like' scan with large offsets took >10 minutes per page)."""
+    suffix = " AND (" + " OR ".join(f"unique_key like '%{s}'" for s in SUFFIXES) + ")"
+    frames = []
+    for m in range(1, 13):
+        offset = 0
+        while True:
+            params = {"$select": ",".join(COLUMNS), "$where": _month_where(m) + suffix, "$order": "unique_key",
+                      "$limit": PAGE, "$offset": offset}
+            for attempt in range(5):
+                try:
+                    r = requests.get(API, params=params, timeout=600)
+                    if r.ok:
+                        break
+                except requests.RequestException:
+                    pass
+                time.sleep(10 * (attempt + 1))
+            r.raise_for_status()
+            page = pd.read_csv(io.StringIO(r.text), dtype=str, keep_default_na=False)
+            frames.append(page)
+            print(f"  2023-{m:02d} offset {offset}: {len(page)} rows", file=sys.stderr, flush=True)
+            if len(page) < PAGE:
                 break
-            time.sleep(5 * (attempt + 1))
-        r.raise_for_status()
-        page = pd.read_csv(io.StringIO(r.text), dtype=str, keep_default_na=False)
-        frames.append(page)
-        print(f"  offset {offset}: {len(page)} rows", file=sys.stderr)
-        if len(page) < PAGE:
-            break
-        offset += PAGE
-    df = pd.concat(frames, ignore_index=True)
-    return df
+            offset += PAGE
+    return pd.concat(frames, ignore_index=True)
 
 
 def main() -> None:

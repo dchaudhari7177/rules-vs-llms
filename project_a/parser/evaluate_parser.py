@@ -57,10 +57,10 @@ def _answer(ex: Extraction, decide_fn=decide):
     return dec, (res.recommended, res.old.tax_payable, res.new.tax_payable)
 
 
-def evaluate(extract: Callable[[str], Extraction], name: str, decide_fn=decide) -> dict:
+def evaluate(extract: Callable[[str], Extraction], name: str, decide_fn=decide, descriptions=None) -> dict:
     rows = []
     t_total = cost = 0.0
-    for d in DESCRIPTIONS:
+    for d in (descriptions or DESCRIPTIONS):
         t0 = time.perf_counter()
         try:
             ex = extract(d["text"])
